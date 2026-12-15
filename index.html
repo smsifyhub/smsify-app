@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SMSIFYHUB — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg: #0e131a;
+      --card: #151b24;
+      --card2: #1b2330;
+      --border: #263142;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --blue: #2f80ed;
+      --blue-soft: rgba(47, 128, 237, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(14, 19, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; letter-spacing: 0.4px; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .brand span { color: #60a5fa; }
+    .live-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--green-soft); border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80; font-size: 11px; font-weight: 700;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+
+    .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; font-size: 14px; font-weight: 700;
+    }
+    .hidden { display: none !important; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 90;
+    }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 265px;
+      background: var(--card); border-right: 1px solid var(--border);
+      z-index: 100; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .drawer-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+      border-radius: 10px; color: var(--text); font-size: 14px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; background: transparent; text-align: left; width: 100%;
+    }
+    .drawer-item.active { background: var(--blue-soft); border-color: rgba(47,128,237,0.4); color: #60a5fa; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(17, 23, 32, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 600; padding: 5px 2px; cursor: pointer;
+    }
+    .nav-btn.active { color: #60a5fa; }
+    .nav-btn span.ico { font-size: 18px; }
+
+    /* Profile & Payments */
+    .profile-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .profile-left { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+      background: var(--blue-soft); border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #60a5fa;
+    }
+    .level-row { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; }
+    .level-badge {
+      background: var(--blue); color: #fff; font-size: 12px; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .pay-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid rgba(38, 49, 66, 0.55);
+    }
+    .pay-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pay-left { display: flex; align-items: center; gap: 11px; }
+    .pay-ico {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .pay-title { font-size: 14px; font-weight: 600; }
+    .pay-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pay-val { font-size: 15px; font-weight: 700; text-align: right; }
+    .pay-val-sub { font-size: 11px; color: var(--muted); text-align: right; }
+
+    /* Chips & Inputs */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip.active { background: var(--blue-soft); border-color: var(--blue); color: #60a5fa; }
+    .chip.ok { background: var(--green-soft); border-color: rgba(34,197,94,0.4); color: #4ade80; }
+    .chip.err { background: var(--red-soft); border-color: rgba(239,68,68,0.4); color: #f87171; }
+    .chip .cnt {
+      background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 999px; font-size: 11px;
+    }
+    .search-box {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; margin-bottom: 12px; outline: none;
+    }
+    .search-box:focus { border-color: var(--blue); }
+
+    /* Live SMS Card */
+    .sms-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 11px;
+    }
+    .sms-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .app-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--blue-soft); color: #60a5fa;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;
+    }
+    .panel-tag {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 6px; background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; font-size: 12px;
+    }
+    .copy-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .sms-body {
+      background: #0b0f15; border-left: 3px solid var(--blue);
+      border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; word-break: break-word;
+    }
+    .otp-hl {
+      background: var(--amber-soft); color: #fbbf24; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px; cursor: pointer; display: inline-block;
+    }
+
+    /* CLI Range Finder */
+    .hero-blue {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+    }
+    .range-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; margin-top: 8px; font-size: 13px;
+    }
+
+    /* Gateway Price List */
+    .gw-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
+    .gw-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+    .gw-country { display: flex; align-items: center; gap: 10px; }
+    .flag-circle {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--card2);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .code-pill {
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--blue-soft); border: 1px solid rgba(47,128,237,0.35); color: #60a5fa;
+    }
+    .price-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: var(--green-soft); border: 1px solid rgba(34,197,94,0.45); color: #4ade80;
+    }
+
+    /* Withdraw */
+    .pause-banner {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+    }
+    .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0 14px; }
+    .method-btn {
+      display: flex; align-items: center; gap: 9px; padding: 11px;
+      border-radius: 11px; background: var(--card2); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .method-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+    .label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+    .primary-btn {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff;
+      font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; border: 1px solid var(--blue); color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>SMSIFY<span>HUB</span></div>
+    </div>
+    <div class="live-pill"><div class="live-dot"></div> CLI LIVE</div>
+  </div>
+
+  <!-- Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <div id="drawer" class="drawer hidden">
+    <div class="brand" style="margin-bottom: 12px;">
+      <div class="brand-icon">⚡</div>
+      <div>SMSIFY<span>HUB</span></div>
+    </div>
+    <button class="drawer-item active" data-tab="profile" onclick="switchTab('profile')">👤 Profile & Payments</button>
+    <button class="drawer-item" data-tab="live" onclick="switchTab('live')">📡 CLI LIVE (All OTPs)</button>
+    <button class="drawer-item" data-tab="finder" onclick="switchTab('finder')">🔍 CLI Range Finder</button>
+    <button class="drawer-item" data-tab="prices" onclick="switchTab('prices')">💲 Gateway Price List</button>
+    <button class="drawer-item" data-tab="withdraw" onclick="switchTab('withdraw')">💳 Withdraw</button>
+  </div>
+
+  <!-- Access Gate (Admin Approval Required) -->
+  <div id="accessGate" class="container hidden">
+    <div class="card" style="text-align:center; padding: 26px 18px; margin-top: 24px;">
+      <div style="font-size: 46px; margin-bottom: 10px;">🔐</div>
+      <h2 style="font-size: 18px; margin-bottom: 6px;">Open App Access Required</h2>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px;">
+        এই অ্যাপে প্রবেশ করার জন্য অ্যাডমিনের অ্যাপ্রুভাল প্রয়োজন। নিচের বাটনে ক্লিক করে রিকোয়েস্ট পাঠান—অ্যাপ্রুভ হলেই অটোমেটিক অ্যাপ খুলে যাবে।
+      </p>
+      <div class="card" style="background: var(--card2); text-align:left; margin-bottom: 14px;">
+        <div style="font-size: 13px;">👤 <b>User:</b> <span id="gateName">Loading...</span></div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">🆔 <b>ID:</b> <span id="gateId">—</span></div>
+        <div style="font-size: 12px; margin-top: 6px;">📌 <b>Status:</b> <span id="gateStatus">Not Requested</span></div>
+      </div>
+      <button id="reqAccessBtn" class="primary-btn" onclick="requestAppAccess()">📩 Request Open App Access</button>
+    </div>
+  </div>
+
+  <!-- Main App Content -->
+  <div id="mainApp" class="container hidden">
+    <!-- TAB 1: PROFILE & PAYMENTS -->
+    <div id="tab-profile">
+      <div class="card">
+        <div class="profile-row">
+          <div class="profile-left">
+            <div id="profAvatar" class="avatar">U</div>
+            <div>
+              <div id="profName" style="font-size:16px; font-weight:700;">User</div>
+              <div id="profId" style="font-size:12px; color:var(--muted);">—</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);">›</span>
+        </div>
+        <div class="level-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="pay-ico" style="background:rgba(245,158,11,0.18); color:#fbbf24;">🏅</div>
+            <div>
+              <div style="font-size:14px; font-weight:700;">Level</div>
+              <div id="profPoints" style="font-size:12px; color:var(--muted);">0 points</div>
+            </div>
+          </div>
+          <div id="profLevel" class="level-badge">Level 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span style="color:#60a5fa;">Payments overview</span>
+          <button class="copy-btn" onclick="togglePayOverview()" id="payToggleBtn">Hide ⌃</button>
+        </div>
+        <div id="payOverviewBody">
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(34,197,94,0.18); color:#4ade80;">$</div>
+              <div>
+                <div class="pay-title">Balance</div>
+                <div class="pay-sub">Money you can withdraw now</div>
+              </div>
+            </div>
+            <div>
+              <div id="valBalance" class="pay-val">৳0.00</div>
+              <div id="valBalanceUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(245,158,11,0.18); color:#fbbf24;">⏳</div>
+              <div>
+                <div class="pay-title">Pending</div>
+                <div class="pay-sub">Money waiting for processing</div>
+              </div>
+            </div>
+            <div>
+              <div id="valPending" class="pay-val">৳0.00</div>
+              <div id="valPendingUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(59,130,246,0.18); color:#60a5fa;">💎</div>
+              <div>
+                <div class="pay-title">Income</div>
+                <div class="pay-sub">Total money you've earned</div>
+              </div>
+            </div>
+            <div>
+              <div id="valIncome" class="pay-val">৳0.00</div>
+              <div id="valIncomeUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(6,182,212,0.18); color:#22d3ee;">📅</div>
+              <div>
+                <div class="pay-title">Today</div>
+                <div class="pay-sub">Money earned from today's OTPs</div>
+              </div>
+            </div>
+            <div>
+              <div id="valToday" class="pay-val">৳0.00</div>
+              <div id="valTodayUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(99,102,241,0.18); color:#818cf8;">📆</div>
+              <div>
+                <div class="pay-title">Week</div>
+                <div class="pay-sub">Money earned from this week's OTPs</div>
+              </div>
+            </div>
+            <div>
+              <div id="valWeek" class="pay-val">৳0.00</div>
+              <div id="valWeekUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+          <div class="pay-item">
+            <div class="pay-left">
+              <div class="pay-ico" style="background:rgba(168,85,247,0.18); color:#c084fc;">🗓</div>
+              <div>
+                <div class="pay-title">Month</div>
+                <div class="pay-sub">Money earned from this month's OTPs</div>
+              </div>
+            </div>
+            <div>
+              <div id="valMonth" class="pay-val">৳0.00</div>
+              <div id="valMonthUsd" class="pay-val-sub">$0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>📩 My SMS & OTP History (<span id="myOtpCount">0</span>)</span>
+        </div>
+        <div id="myOtpList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CLI LIVE -->
+    <div id="tab-live" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <span>🖥️ API সার্ভার স্ট্যাটাস</span>
+          <span style="color:#4ade80; font-size:12px;">🟢 লাইভ সিঙ্ক সক্রিয়</span>
+        </div>
+        <div id="panelStatusChips" class="chips" style="margin-bottom:12px;"></div>
+        <div style="border-top:1px dashed var(--border); padding-top:10px;">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">📊 অ্যাপ হিট:</div>
+          <div id="appHitChips" class="chips"></div>
+        </div>
+      </div>
+
+      <input id="liveSearch" class="search-box" placeholder="🔍 App, Range অথবা Number দিয়ে খুঁজুন..." oninput="renderLiveFeed()" />
+      <div id="liveFeedList"></div>
+    </div>
+
+    <!-- TAB 3: CLI RANGE FINDER -->
+    <div id="tab-finder" class="hidden">
+      <div class="hero-blue">
+        <div style="font-size:17px; font-weight:800; margin-bottom:4px;">🔍 CLI Range Finder</div>
+        <div style="font-size:12px; opacity:0.9;">Search by Service Name or CLI Range to view available routes</div>
+      </div>
+      <input id="finderSearch" class="search-box" placeholder="🔍 Search service or range (e.g. WhatsApp, 1XBet...)" oninput="renderRangeFinder()" />
+      <div id="finderServiceChips" class="chips" style="margin-bottom:12px;"></div>
+      <div id="finderList"></div>
+    </div>
+
+    <!-- TAB 4: GATEWAY PRICE LIST -->
+    <div id="tab-prices" class="hidden">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <span>🏷️ GATEWAY PRICE LIST</span>
+          <span id="gwRouteCount" class="code-pill">0 Routes</span>
+        </div>
+        <input id="priceSearch" class="search-box" style="margin-bottom:0;" placeholder="🔍 Search country, ISO, code or route..." oninput="renderPriceList()" />
+      </div>
+      <div id="priceList"></div>
+    </div>
+
+    <!-- TAB 5: WITHDRAW -->
+    <div id="tab-withdraw" class="hidden">
+      <div id="wdPausedBanner" class="pause-banner hidden">
+        <span>🔒</span>
+        <span>Withdraw system is temporarily paused by Admin.</span>
+      </div>
+      <div class="card">
+        <div class="card-header"><span>💳 Request Withdrawal</span></div>
+        <span class="label">1. SELECT PAYMENT METHOD</span>
+        <div class="methods-grid">
+          <button class="method-btn active" data-method="BKash" onclick="selectMethod('BKash', 'Enter BKash Personal/Agent Number')">📱 BKash</button>
+          <button class="method-btn" data-method="Nagad" onclick="selectMethod('Nagad', 'Enter Nagad Personal/Agent Number')">💸 Nagad</button>
+          <button class="method-btn" data-method="Binance UID" onclick="selectMethod('Binance UID', 'Enter Your Binance Pay UID')">🪪 Binance UID</button>
+          <button class="method-btn" data-method="BEP20 Address" onclick="selectMethod('BEP20 Address', 'Enter USDT BEP20 Wallet Address')">🪙 BEP20 Address</button>
+          <button class="method-btn" data-method="TRC20 Address" onclick="selectMethod('TRC20 Address', 'Enter USDT TRC20 Wallet Address')">🔗 TRC20 Address</button>
+        </div>
+
+        <span class="label">2. ACCOUNT NUMBER / UID / ADDRESS</span>
+        <input id="wdAccount" class="search-box" placeholder="Enter BKash Personal/Agent Number" />
+
+        <span class="label">3. WITHDRAW AMOUNT (৳ BDT)</span>
+        <input id="wdAmount" type="number" step="0.01" class="search-box" placeholder="Enter amount (e.g. 50.00)" />
+
+        <button id="wdSubmitBtn" class="primary-btn" onclick="submitWithdraw()">✈️ Submit Withdraw Request</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span>🕒 Withdrawal History (<span id="wdHistCount">0</span>)</span></div>
+        <div id="wdHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-tab="profile" onclick="switchTab('profile')"><span class="ico">👤</span>Profile</button>
+    <button class="nav-btn" data-tab="live" onclick="switchTab('live')"><span class="ico">📡</span>CLI LIVE</button>
+    <button class="nav-btn" data-tab="finder" onclick="switchTab('finder')"><span class="ico">🔍</span>Finder</button>
+    <button class="nav-btn" data-tab="prices" onclick="switchTab('prices')"><span class="ico">💲</span>Prices</button>
+    <button class="nav-btn" data-tab="withdraw" onclick="switchTab('withdraw')"><span class="ico">💳</span>Withdraw</button>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    // Optional fallback if NOT hosted on Firebase Hosting (auto-loads /__/firebase/init.json on Firebase Hosting)
+    const FIREBASE_WEB_CONFIG = {
+      apiKey: "AIzaSyBPeVYzPKxzvkwKeYgGxXZ9A1cqeJjgrFA",
+      authDomain: "smsify-hub.firebaseapp.com",
+      projectId: "smsify-hub",
+      storageBucket: "smsify-hub.firebasestorage.app",
+      messagingSenderId: "990188713226",
+      appId: "1:990188713226:web:69813c520f5404bcaff6f3",
+      measurementId: "G-8WJSWEJME8"
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : { id: 7343636699, first_name: "SMSify User" };
+    const UID = String(tgUser.id);
+    const FULL_NAME = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "User";
+
+    let db = null;
+    let userDoc = {};
+    let liveDoc = { panels: [], live_otps: [], cli_ranges: {}, gateway_prices: [], withdraw_on: true, min_withdraw: 10, usdt_bdt_rate: 130, miniapp_approval_required: true };
+    let userWithdrawals = [];
+    let selectedAppFilter = "ALL";
+    let selectedFinderApp = "ALL";
+    let selectedMethod = "BKash";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(String(txt)).then(() => showToast("Copied: " + txt)).catch(() => showToast("Copy failed"));
+    }
+
+    function toggleDrawer(show) {
+      document.getElementById("drawer").classList.toggle("hidden", !show);
+      document.getElementById("drawerBackdrop").classList.toggle("hidden", !show);
+    }
+
+    function switchTab(tab) {
+      ["profile", "live", "finder", "prices", "withdraw"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn, .drawer-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      toggleDrawer(false);
+    }
+
+    function togglePayOverview() {
+      const body = document.getElementById("payOverviewBody");
+      const btn = document.getElementById("payToggleBtn");
+      const isHidden = body.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Show ⌄" : "Hide ⌃";
+    }
+
+    function selectMethod(method, placeholder) {
+      selectedMethod = method;
+      document.getElementById("wdAccount").placeholder = placeholder;
+      document.querySelectorAll(".method-btn").forEach(b => b.classList.toggle("active", b.dataset.method === method));
+    }
+
+    async function initFirebase() {
+      let cfg = FIREBASE_WEB_CONFIG;
+      try {
+        const res = await fetch("/__/firebase/init.json");
+        if (res.ok) cfg = await res.json();
+      } catch (e) {}
+      if (!firebase.apps.length) firebase.initializeApp(cfg);
+      db = firebase.firestore();
+
+      // Listen to live settings
+      db.collection("settings").doc("miniapp_live").onSnapshot(snap => {
+        if (snap.exists) liveDoc = Object.assign({}, liveDoc, snap.data());
+        checkAccessAndRender();
+      });
+
+      // Listen to user doc
+      db.collection("users").doc(UID).onSnapshot(snap => {
+        userDoc = snap.exists ? snap.data() : { user_id: Number(UID), first_name: FULL_NAME, balance: 0, total_otps: 0, total_earn: 0, miniapp_status: "none" };
+        checkAccessAndRender();
+      });
+
+      // Listen to user's withdrawals
+      db.collection("withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
+        userWithdrawals = [];
+        snap.forEach(d => userWithdrawals.push(Object.assign({ id: d.id }, d.data())));
+        renderWithdrawals();
+      });
+    }
+
+    function checkAccessAndRender() {
+      const needApproval = liveDoc.miniapp_approval_required !== false;
+      const status = userDoc.miniapp_status || "none";
+      const isOwner = UID === "7343636699";
+      const approved = !needApproval || status === "approved" || isOwner;
+
+      document.getElementById("accessGate").classList.toggle("hidden", approved);
+      document.getElementById("mainApp").classList.toggle("hidden", !approved);
+      document.getElementById("bottomNav").classList.toggle("hidden", !approved);
+
+      if (!approved) {
+        document.getElementById("gateName").textContent = FULL_NAME;
+        document.getElementById("gateId").textContent = UID;
+        const stEl = document.getElementById("gateStatus");
+        const btn = document.getElementById("reqAccessBtn");
+        if (status === "pending") {
+          stEl.innerHTML = "<span style='color:#fbbf24;'>⏳ Pending Admin Approval</span>";
+          btn.disabled = true;
+          btn.textContent = "⏳ Request Sent (Waiting for Admin)";
+        } else if (status === "rejected") {
+          stEl.innerHTML = "<span style='color:#f87171;'>❌ Rejected by Admin</span>";
+          btn.disabled = false;
+          btn.textContent = "🔄 Request Access Again";
+        } else {
+          stEl.textContent = "Not Requested";
+          btn.disabled = false;
+          btn.textContent = "📩 Request Open App Access";
+        }
+        return;
+      }
+
+      renderProfile();
+      renderLiveFeed();
+      renderRangeFinder();
+      renderPriceList();
+      renderWithdrawals();
+    }
+
+    async function requestAppAccess() {
+      if (!db) return;
+      try {
+        await db.collection("miniapp_requests").doc(UID).set({
+          user_id: Number(UID),
+          first_name: FULL_NAME,
+          status: "pending",
+          requested_at: Date.now()
+        });
+        await db.collection("users").doc(UID).set({ user_id: Number(UID), first_name: FULL_NAME, miniapp_status: "pending" }, { merge: true });
+        showToast("Access request sent to Admin!");
+      } catch (e) {
+        showToast("Failed to send request");
+      }
+    }
+
+    function fmtMoney(bdt) {
+      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const val = Number(bdt || 0);
+      return { bdt: "৳" + val.toFixed(2), usd: "$" + (val / rate).toFixed(4) };
+    }
+
+    function renderProfile() {
+      document.getElementById("profName").textContent = userDoc.first_name || FULL_NAME;
+      document.getElementById("profId").textContent = UID;
+      const av = document.getElementById("profAvatar");
+      if (tgUser.photo_url) {
+        av.innerHTML = `<img src="${tgUser.photo_url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      } else {
+        av.textContent = (FULL_NAME[0] || "U").toUpperCase();
+      }
+
+      const totOtps = Number(userDoc.total_otps || 0);
+      const lvl = Math.floor(totOtps / 25);
+      document.getElementById("profLevel").textContent = `Level ${lvl}`;
+      document.getElementById("profPoints").textContent = `${totOtps} points`;
+
+      const bal = fmtMoney(userDoc.balance || 0);
+      document.getElementById("valBalance").textContent = bal.bdt;
+      document.getElementById("valBalanceUsd").textContent = bal.usd;
+
+      const pendingSum = userWithdrawals.filter(w => w.status === "pending").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const pen = fmtMoney(pendingSum);
+      document.getElementById("valPending").textContent = pen.bdt;
+      document.getElementById("valPendingUsd").textContent = pen.usd;
+
+      const inc = fmtMoney(userDoc.total_earn || 0);
+      document.getElementById("valIncome").textContent = inc.bdt;
+      document.getElementById("valIncomeUsd").textContent = inc.usd;
+
+      const daily = userDoc.daily_stats || {};
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayEarn = daily[todayKey] ? Number(daily[todayKey].earn || 0) : 0;
+      let weekEarn = 0, monthEarn = 0;
+      const nowMs = Date.now();
+      Object.entries(daily).forEach(([k, v]) => {
+        const diffDays = (nowMs - new Date(k).getTime()) / 86400000;
+        if (diffDays <= 7) weekEarn += Number(v.earn || 0);
+        if (diffDays <= 30) monthEarn += Number(v.earn || 0);
+      });
+      const td = fmtMoney(todayEarn), wk = fmtMoney(weekEarn), mo = fmtMoney(monthEarn);
+      document.getElementById("valToday").textContent = td.bdt; document.getElementById("valTodayUsd").textContent = td.usd;
+      document.getElementById("valWeek").textContent = wk.bdt; document.getElementById("valWeekUsd").textContent = wk.usd;
+      document.getElementById("valMonth").textContent = mo.bdt; document.getElementById("valMonthUsd").textContent = mo.usd;
+
+      const otpNums = userDoc.otp_numbers || [];
+      document.getElementById("myOtpCount").textContent = otpNums.length;
+      const listEl = document.getElementById("myOtpList");
+      if (!otpNums.length) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">No OTP history yet.</div>`;
+      } else {
+        listEl.innerHTML = otpNums.map(x => `
+          <div class="meta-row" style="margin-bottom:8px;">
+            <div>
+              <div style="font-weight:700;">${x.app || "SMS"} · <code>+${String(x.num || "").replace(/^\+/, "")}</code></div>
+              <div style="font-size:11px; color:var(--muted);">${x.time || ""}</div>
+            </div>
+            <span class="otp-hl" onclick="copyText('${x.last_otp || ""}')">${x.last_otp || ""}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderLiveFeed() {
+      const panels = liveDoc.panels || [];
+      document.getElementById("panelStatusChips").innerHTML = panels.length
+        ? panels.map(p => `<div class="chip ${p.error ? 'err' : 'ok'}">${p.error ? '✕' : '✓'} ${p.name} <span class="cnt">${p.error ? 'ERR' : p.count + ' টি'}</span></div>`).join("")
+        : `<span style="font-size:12px; color:var(--muted);">No active panels</span>`;
+
+      const otps = liveDoc.live_otps || [];
+      const appCounts = {};
+      otps.forEach(o => { appCounts[o.app || "Other"] = (appCounts[o.app || "Other"] || 0) + 1; });
+
+      let appHtml = `<button class="chip ${selectedAppFilter === 'ALL' ? 'active' : ''}" onclick="selectedAppFilter='ALL';renderLiveFeed()">সবগুলো <span class="cnt">${otps.length}</span></button>`;
+      Object.entries(appCounts).sort((a,b) => b[1]-a[1]).forEach(([app, cnt]) => {
+        appHtml += `<button class="chip ${selectedAppFilter === app ? 'active' : ''}" onclick="selectedAppFilter='${app.replace(/'/g,"\\'")}';renderLiveFeed()">${app} <span class="cnt">${cnt}</span></button>`;
+      });
+      document.getElementById("appHitChips").innerHTML = appHtml;
+
+      const q = (document.getElementById("liveSearch").value || "").toLowerCase();
+      const filtered = otps.filter(o => {
+        if (selectedAppFilter !== "ALL" && o.app !== selectedAppFilter) return false;
+        if (!q) return true;
+        return (o.app || "").toLowerCase().includes(q) || (o.range || "").toLowerCase().includes(q) || (o.masked_num || "").toLowerCase().includes(q);
+      });
+
+      const listEl = document.getElementById("liveFeedList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">No live OTPs matching your filter.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(o => {
+        const safeMsg = (o.message || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const hlMsg = o.otp ? safeMsg.replace(o.otp, `<span class="otp-hl" onclick="copyText('${o.otp}')">${o.otp}</span>`) : safeMsg;
+        return `
+          <div class="sms-card">
+            <div class="sms-head">
+              <div class="app-ico">💬</div>
+              <div>
+                <div style="font-weight:700; font-size:15px;">${o.app || "SMS"}</div>
+                <div style="display:flex; align-items:center; gap:7px; margin-top:2px;">
+                  <span class="panel-tag">${(o.panel || "PANEL").toUpperCase()}</span>
+                  <span style="font-size:11px; color:var(--muted);">🕒 ${o.time || ""}</span>
+                </div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <span>🌐 <b>Range:</b> ${o.range || "Global"}</span>
+              <button class="copy-btn" onclick="copyText('${(o.range || '').replace(/'/g,"\\'")}')">📋 কপি</button>
+            </div>
+            <div class="meta-row">
+              <span>📞 <b>Number:</b> ${o.masked_num || ""}</span>
+              <button class="copy-btn" onclick="copyText('${o.masked_num || ""}')">📋 কপি</button>
+            </div>
+            <div class="sms-body">${hlMsg}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRangeFinder() {
+      const ranges = liveDoc.cli_ranges || {};
+      const apps = Object.keys(ranges).sort();
+      let chipsHtml = `<button class="chip ${selectedFinderApp === 'ALL' ? 'active' : ''}" onclick="selectedFinderApp='ALL';renderRangeFinder()">All Services</button>`;
+      apps.forEach(a => {
+        chipsHtml += `<button class="chip ${selectedFinderApp === a ? 'active' : ''}" onclick="selectedFinderApp='${a.replace(/'/g,"\\'")}';renderRangeFinder()">${a}</button>`;
+      });
+      document.getElementById("finderServiceChips").innerHTML = chipsHtml;
+
+      const q = (document.getElementById("finderSearch").value || "").toLowerCase();
+      const listEl = document.getElementById("finderList");
+      let html = "";
+      apps.forEach(app => {
+        if (selectedFinderApp !== "ALL" && app !== selectedFinderApp) return;
+        const rList = (ranges[app] || []).filter(r => !q || app.toLowerCase().includes(q) || r.toLowerCase().includes(q));
+        if (!rList.length) return;
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <span>📦 ${app}</span>
+              <span class="chip ok" style="padding:3px 9px;">${rList.length} Ranges</span>
+            </div>
+            ${rList.map(r => `
+              <div class="range-row">
+                <span>📡 ${r}</span>
+                <button class="copy-btn" onclick="copyText('${r.replace(/'/g,"\\'")}')">📋 Copy</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+      listEl.innerHTML = html || `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">No matching ranges found.</div>`;
+    }
+
+    function renderPriceList() {
+      const prices = liveDoc.gateway_prices || [];
+      document.getElementById("gwRouteCount").textContent = `${prices.length} Routes`;
+      const q = (document.getElementById("priceSearch").value || "").toLowerCase();
+      const filtered = prices.filter(p => !q || (p.country||"").toLowerCase().includes(q) || (p.iso||"").toLowerCase().includes(q) || (p.code||"").toLowerCase().includes(q) || (p.range||"").toLowerCase().includes(q));
+      const listEl = document.getElementById("priceList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">No gateway price routes configured yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(p => `
+        <div class="gw-card">
+          <div class="gw-top">
+            <div class="gw-country">
+              <div class="flag-circle">🌐</div>
+              <div>
+                <div style="font-weight:700; font-size:15px;">${p.country || ""}</div>
+                <div style="font-size:11px; color:var(--muted);">ISO: ${p.iso || ""}</div>
+              </div>
+            </div>
+            <span class="code-pill">${p.code || ""}</span>
+          </div>
+          <div class="meta-row" style="margin-bottom:0;">
+            <span>📡 ${p.range || ""}</span>
+            <span class="price-pill">${p.price || ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderWithdrawals() {
+      const paused = liveDoc.withdraw_on === false;
+      document.getElementById("wdPausedBanner").classList.toggle("hidden", !paused);
+      document.getElementById("wdSubmitBtn").disabled = paused;
+      document.getElementById("wdHistCount").textContent = userWithdrawals.length;
+      const listEl = document.getElementById("wdHistoryList");
+      if (!userWithdrawals.length) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--muted);">No withdrawal history yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = userWithdrawals.map(w => `
+        <div class="meta-row" style="margin-bottom:8px;">
+          <div>
+            <div style="font-weight:700;">🏦 ${w.method || ""} — ৳${Number(w.amount || 0).toFixed(2)}</div>
+            <div style="font-size:11px; color:var(--muted);">${w.number || w.id}</div>
+          </div>
+          <span class="chip ${w.status === 'approved' ? 'ok' : (w.status === 'rejected' ? 'err' : '')}">${(w.status || 'pending').toUpperCase()}</span>
+        </div>
+      `).join("");
+    }
+
+    async function submitWithdraw() {
+      if (liveDoc.withdraw_on === false) return showToast("Withdrawals are paused by Admin");
+      const acc = (document.getElementById("wdAccount").value || "").trim();
+      const amt = parseFloat(document.getElementById("wdAmount").value || "0");
+      const minW = Number(liveDoc.min_withdraw || 10);
+      const bal = Number(userDoc.balance || 0);
+      if (!acc) return showToast("Please enter Account / UID / Address");
+      if (!amt || amt < minW) return showToast(`Minimum withdraw is ৳${minW}`);
+      if (amt > bal) return showToast("Insufficient balance!");
+
+      try {
+        await db.collection("miniapp_withdrawals").add({
+          user_id: UID,
+          full_name: FULL_NAME,
+          method: selectedMethod,
+          number: acc,
+          amount: amt,
+          status: "pending_bot",
+          created_at: Date.now()
+        });
+        document.getElementById("wdAccount").value = "";
+        document.getElementById("wdAmount").value = "";
+        showToast("Withdraw request submitted!");
+      } catch (e) {
+        showToast("Error submitting withdrawal");
+      }
+    }
+
+    initFirebase();
+  </script>
+</body>
+</html>
