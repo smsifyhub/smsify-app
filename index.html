@@ -17,7 +17,12 @@
       --muted: #94a3b8;
       --accent1: #3b82f6;
       --accent2: #06b6d4;
-      --glow: rgba(59, 130, 246, 0.35);
+      --glow: rgba(59, 130, 246, 0.45);
+      --glow-soft: rgba(59, 130, 246, 0.16);
+      --border-glow: rgba(59, 130, 246, 0.32);
+      --bg-glow-1: rgba(59, 130, 246, 0.28);
+      --bg-glow-2: rgba(6, 182, 212, 0.22);
+      --bg-glow-3: rgba(99, 102, 241, 0.16);
       --blue: #3b82f6;
       --blue-soft: rgba(59, 130, 246, 0.16);
       --green: #10b981;
@@ -29,13 +34,29 @@
       --purple: #a855f7;
     }
     body.theme-emerald {
-      --accent1: #10b981; --accent2: #06b6d4; --glow: rgba(16, 185, 129, 0.35);
+      --accent1: #10b981; --accent2: #06b6d4;
+      --glow: rgba(16, 185, 129, 0.48); --glow-soft: rgba(16, 185, 129, 0.18); --border-glow: rgba(16, 185, 129, 0.36);
+      --bg-glow-1: rgba(16, 185, 129, 0.28); --bg-glow-2: rgba(6, 182, 212, 0.22); --bg-glow-3: rgba(52, 211, 153, 0.16);
     }
     body.theme-purple {
-      --accent1: #8b5cf6; --accent2: #ec4899; --glow: rgba(139, 92, 246, 0.38);
+      --accent1: #8b5cf6; --accent2: #ec4899;
+      --glow: rgba(168, 85, 247, 0.50); --glow-soft: rgba(236, 72, 153, 0.18); --border-glow: rgba(168, 85, 247, 0.38);
+      --bg-glow-1: rgba(139, 92, 246, 0.30); --bg-glow-2: rgba(236, 72, 153, 0.24); --bg-glow-3: rgba(168, 85, 247, 0.16);
     }
     body.theme-gold {
-      --accent1: #f59e0b; --accent2: #ef4444; --glow: rgba(245, 158, 11, 0.35);
+      --accent1: #f59e0b; --accent2: #ef4444;
+      --glow: rgba(245, 158, 11, 0.48); --glow-soft: rgba(245, 158, 11, 0.18); --border-glow: rgba(245, 158, 11, 0.36);
+      --bg-glow-1: rgba(245, 158, 11, 0.28); --bg-glow-2: rgba(239, 68, 68, 0.22); --bg-glow-3: rgba(251, 191, 36, 0.15);
+    }
+    body.theme-cyan {
+      --accent1: #06b6d4; --accent2: #22d3ee;
+      --glow: rgba(6, 182, 212, 0.50); --glow-soft: rgba(34, 211, 238, 0.18); --border-glow: rgba(34, 211, 238, 0.38);
+      --bg-glow-1: rgba(6, 182, 212, 0.30); --bg-glow-2: rgba(59, 130, 246, 0.22); --bg-glow-3: rgba(34, 211, 238, 0.16);
+    }
+    body.theme-rose {
+      --accent1: #f43f5e; --accent2: #fb7185;
+      --glow: rgba(244, 63, 94, 0.50); --glow-soft: rgba(244, 63, 94, 0.18); --border-glow: rgba(244, 63, 94, 0.38);
+      --bg-glow-1: rgba(244, 63, 94, 0.28); --bg-glow-2: rgba(236, 72, 153, 0.22); --bg-glow-3: rgba(251, 113, 133, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -43,14 +64,29 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(6, 182, 212, 0.14), transparent 48%);
+        radial-gradient(circle at 0% 25%, var(--bg-glow-1), transparent 46%),
+        radial-gradient(circle at 100% 35%, var(--bg-glow-2), transparent 46%),
+        radial-gradient(circle at 50% 92%, var(--bg-glow-3), transparent 52%);
       background-attachment: fixed;
       color: var(--text);
       padding-bottom: 84px;
       min-height: 100vh;
+      transition: background-image 0.35s ease;
     }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      pointer-events: none;
+      z-index: 45;
+      background: linear-gradient(180deg, transparent 4%, var(--accent1) 35%, var(--accent2) 65%, transparent 96%);
+      box-shadow: 0 0 18px 2px var(--glow);
+      opacity: 0.72;
+    }
+    body::before { left: 0; }
+    body::after { right: 0; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -82,12 +118,39 @@
     }
     .menu-btn:active { transform: scale(0.94); }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; letter-spacing: 0.5px; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent1), var(--accent2));
-      box-shadow: 0 4px 14px var(--glow);
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 14px var(--glow), 0 0 28px var(--glow-soft), inset 0 0 10px var(--glow-soft); }
+      50% { box-shadow: 0 0 22px var(--glow), 0 0 40px var(--glow), inset 0 0 14px var(--glow); }
     }
+    .brand-icon {
+      position: relative;
+      width: 44px; height: 44px; border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      animation: logoPulse 2.8s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      overflow: hidden; flex-shrink: 0;
+      transition: background 0.35s ease;
+    }
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22), transparent 55%),
+                  linear-gradient(135deg, var(--accent1), var(--accent2));
+      mix-blend-mode: color;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .brand-icon img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+      filter: contrast(1.08) saturate(1.15);
+    }
+    .card { box-shadow: 0 8px 24px rgba(0,0,0,0.42), 0 0 16px var(--glow-soft); border-color: var(--border-glow); }
+    .topbar { border-bottom-color: var(--border-glow); box-shadow: 0 4px 20px var(--glow-soft); }
+    .bottom-nav { border-top-color: var(--border-glow); box-shadow: 0 -4px 22px var(--glow-soft); }
+    .quick-tile { border-color: var(--border-glow); box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 12px var(--glow-soft); }
     .brand-text {
       background: linear-gradient(90deg, #ffffff 30%, var(--accent2) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -366,7 +429,7 @@
   <div class="topbar">
     <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
     <div class="brand">
-      <div class="brand-icon" id="brandIcon">⚡</div>
+      <div class="brand-icon" id="brandIcon"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
       <div style="text-align:center;">
         <div class="brand-text">SMSIFYHUB</div>
         <div id="adminBadgePill" class="admin-subpill hidden">ADMIN CONSOLE</div>
@@ -386,7 +449,7 @@
     <div id="userDrawerMenu">
       <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 11px; border-radius:14px; background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(59,130,246,0.1)); border:1px solid rgba(56,189,248,0.32); margin-bottom:10px;">
         <div class="brand" style="gap:9px;">
-          <div class="brand-icon" style="box-shadow:0 0 14px rgba(56,189,248,0.45);">⚡</div>
+          <div class="brand-icon" id="drawerBrandIcon" style="box-shadow:0 0 14px var(--glow);"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
           <div>
             <div class="brand-text" style="font-size:15px;">SMSIFYHUB</div>
             <div style="font-size:10px; color:#6ee7b7; font-weight:800;">● DIGITAL OTP HUB</div>
@@ -395,20 +458,21 @@
         <button class="menu-btn" style="width:32px; height:32px; font-size:14px;" onclick="toggleDrawer(false)">✕</button>
       </div>
 
-      <div class="drawer-sec">⚡ MAIN NAVIGATION</div>
-      <button class="drawer-item active" data-utab="profile" onclick="switchUserTab('profile')"><span class="d-left"><span class="d-ico">👤</span><span data-i18n="nav_profile_full">Profile &amp; Payments</span></span></button>
-      <button class="drawer-item" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="d-left"><span class="d-ico">📱</span><span data-i18n="nav_getnum_full">Get Number</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">FAST</span></button>
-      <button class="drawer-item" data-utab="live" onclick="switchUserTab('live')"><span class="d-left"><span class="d-ico">📡</span><span data-i18n="nav_live_full">CLI LIVE (All OTPs)</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● LIVE</span></button>
-      <button class="drawer-item" data-utab="finder" onclick="switchUserTab('finder')"><span class="d-left"><span class="d-ico">🔍</span><span data-i18n="nav_finder_full">CLI Range Finder</span></span></button>
-      <button class="drawer-item" data-utab="prices" onclick="switchUserTab('prices')"><span class="d-left"><span class="d-ico">💲</span><span data-i18n="nav_prices_full">Gateway Price List</span></span></button>
-      <button class="drawer-item" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="d-left"><span class="d-ico">💳</span><span data-i18n="nav_withdraw_full">Withdraw</span></span></button>
+      <div class="drawer-sec" data-i18n="nav_sec_main">⚡ MAIN NAVIGATION</div>
+      <button class="drawer-item active" data-utab="profile" onclick="switchUserTab('profile')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#3b82f6,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="nav_profile_full">Profile &amp; Payments</span></span></button>
+      <button class="drawer-item" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#0284c7); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span><span data-i18n="nav_getnum_full">Get Number</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">FAST</span></button>
+      <button class="drawer-item" data-utab="live" onclick="switchUserTab('live')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></span><span data-i18n="nav_live_full">CLI LIVE (All OTPs)</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● LIVE</span></button>
+      <button class="drawer-item" data-utab="finder" onclick="switchUserTab('finder')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#3b82f6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="nav_finder_full">CLI Range Finder</span></span></button>
+      <button class="drawer-item" data-utab="prices" onclick="switchUserTab('prices')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#22c55e,#16a34a); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span data-i18n="nav_prices_full">Gateway Price List</span></span></button>
+      <button class="drawer-item" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#d97706); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="nav_withdraw_full">Withdraw</span></span></button>
 
-      <div class="drawer-sec">🚀 TOOLS &amp; COMMUNITY</div>
-      <button class="drawer-item" onclick="toggleDrawer(false); openPoolModal();"><span class="d-left"><span class="d-ico" style="background:rgba(16,185,129,0.16); border-color:rgba(16,185,129,0.35);">👥</span><span>User Balance Pool</span></span></button>
-      <button class="drawer-item" onclick="toggleDrawer(false); openModal('calcModal');"><span class="d-left"><span class="d-ico" style="background:rgba(168,85,247,0.16); border-color:rgba(168,85,247,0.35);">🧮</span><span>Earning Calculator</span></span></button>
-      <button class="drawer-item" onclick="toggleDrawer(false); switchUserTab('profile'); setTimeout(()=>{const el=document.getElementById('profAppGuideCard'); if(el) el.scrollIntoView({behavior:'smooth'});},120);"><span class="d-left"><span class="d-ico" style="background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.35);">🎬</span><span>App Video Guides</span></span></button>
-      <button class="drawer-item" onclick="toggleDrawer(false); openLeaderboardModal();"><span class="d-left"><span class="d-ico" style="background:rgba(234,179,8,0.16); border-color:rgba(234,179,8,0.35);">🏆</span><span>Top Earners</span></span></button>
-      <button class="drawer-item" data-utab="support" onclick="switchUserTab('support')"><span class="d-left"><span class="d-ico">💬</span><span data-i18n="nav_support_full">Live Support Chat</span></span></button>
+      <div class="drawer-sec" data-i18n="nav_sec_tools">🚀 TOOLS &amp; COMMUNITY</div>
+      <button class="drawer-item" onclick="toggleDrawer(false); openPoolModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#14b8a6,#0d9488); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3.5 3.5 0 0 1 0 6.75"/></svg></span><span data-i18n="nav_pool">User Balance Pool</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openModal('calcModal');"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#a855f7,#7c3aed); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h4M8 14h2M12 14h2M8 18h2M12 18h4"/></svg></span><span data-i18n="nav_calc">Earning Calculator</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); switchUserTab('profile'); setTimeout(()=>{const el=document.getElementById('profAppGuideCard'); if(el) el.scrollIntoView({behavior:'smooth'});},120);"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f97316,#ef4444); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="#fff"/></svg></span><span data-i18n="nav_guides">App Video Guides</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openLeaderboardModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#eab308,#ca8a04); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span><span data-i18n="nav_top">Top Earners</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openApiModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#3b82f6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span data-i18n="nav_api">API Access</span></span><span id="drawerApiBadge" class="chip warn" style="padding:1px 7px; font-size:9.5px;">🔒 Locked</span></button>
+      <button class="drawer-item" data-utab="support" onclick="switchUserTab('support')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#ec4899,#8b5cf6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h4"/></svg></span><span data-i18n="nav_support_full">Live Support Chat</span></span></button>
 
       <div class="drawer-sec" data-i18n="lang_sec">🌐 LANGUAGE</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
@@ -417,14 +481,14 @@
         <button class="chip lang-btn" data-lang="hi" style="justify-content:center; padding:8px 6px; font-weight:800;" onclick="setLanguage('hi')">🇮🇳 हिन्दी</button>
         <button class="chip lang-btn" data-lang="ur" style="justify-content:center; padding:8px 6px; font-weight:800;" onclick="setLanguage('ur')">🇵🇰 اردو</button>
       </div>
-      <button id="drawerGoAdminBtn" class="drawer-item hidden" style="margin-top:10px; background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(5,150,105,0.12)); border-color:rgba(16,185,129,0.5); color:#6ee7b7;" onclick="switchMode('admin','dashboard')"><span class="d-left"><span class="d-ico" style="background:rgba(16,185,129,0.22); border-color:rgba(16,185,129,0.45);">🛡️</span><span>Open Admin Console</span></span><span>→</span></button>
+      <button id="drawerGoAdminBtn" class="drawer-item hidden" style="margin-top:10px; background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(5,150,105,0.12)); border-color:rgba(16,185,129,0.5); color:#6ee7b7;" onclick="switchMode('admin','dashboard')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#10b981,#047857); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span data-i18n="nav_admin">Open Admin Console</span></span><span>→</span></button>
     </div>
 
     <!-- Admin Drawer -->
     <div id="adminDrawerMenu" class="hidden">
       <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 11px; border-radius:14px; background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(139,92,246,0.14)); border:1px solid rgba(96,165,250,0.35); margin-bottom:10px;">
         <div style="display:flex; align-items:center; gap:10px;">
-          <div class="menu-btn" style="background:linear-gradient(135deg,#0284c7,#7c3aed); border:none; box-shadow:0 0 14px rgba(59,130,246,0.45);">🛡️</div>
+          <div class="menu-btn" style="background:linear-gradient(135deg,#0284c7,#7c3aed); border:none; box-shadow:0 0 14px rgba(59,130,246,0.45);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <div>
             <div style="font-weight:900; font-size:15px;">Administrator</div>
             <div style="font-size:10.5px; color:#6ee7b7; font-weight:800;">● SUPER ADMIN CONSOLE</div>
@@ -434,22 +498,22 @@
       </div>
 
       <div class="drawer-sec">⚡ CORE CONTROLS</div>
-      <button class="drawer-item active" data-atab="dashboard" onclick="switchAdminTab('dashboard')"><span class="d-left"><span class="d-ico">⏱️</span><span>Dashboard</span></span></button>
-      <button class="drawer-item" data-atab="pending" onclick="switchAdminTab('pending')"><span class="d-left"><span class="d-ico">⏳</span><span>User Pending</span></span><span id="admPendBadge" class="chip warn" style="padding:1px 8px; font-size:10px; font-weight:800;">0</span></button>
-      <button class="drawer-item" data-atab="users" onclick="switchAdminTab('users')"><span class="d-left"><span class="d-ico">👥</span><span>User Management</span></span></button>
-      <button class="drawer-item" data-atab="search" onclick="switchAdminTab('search')"><span class="d-left"><span class="d-ico">🔍</span><span>Search User Info</span></span></button>
+      <button class="drawer-item active" data-atab="dashboard" onclick="switchAdminTab('dashboard')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#2563eb); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span>Dashboard</span></span></button>
+      <button class="drawer-item" data-atab="pending" onclick="switchAdminTab('pending')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#ea580c); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>User Pending</span></span><span id="admPendBadge" class="chip warn" style="padding:1px 8px; font-size:10px; font-weight:800;">0</span></button>
+      <button class="drawer-item" data-atab="users" onclick="switchAdminTab('users')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#6366f1,#4f46e5); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3.5 3.5 0 0 1 0 6.75"/></svg></span><span>User Management</span></span></button>
+      <button class="drawer-item" data-atab="search" onclick="switchAdminTab('search')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#0284c7); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span>Search User Info</span></span></button>
 
       <div class="drawer-sec">📡 NUMBERS &amp; SUPPORT</div>
-      <button class="drawer-item" data-atab="upload" onclick="switchAdminTab('upload')"><span class="d-left"><span class="d-ico" style="background:rgba(16,185,129,0.16); border-color:rgba(16,185,129,0.35);">☁️</span><span>Upload Number</span></span></button>
-      <button class="drawer-item" data-atab="chat" onclick="switchAdminTab('chat')"><span class="d-left"><span class="d-ico" style="background:rgba(168,85,247,0.16); border-color:rgba(168,85,247,0.35);">🎧</span><span>Live Chat</span></span><span class="chip ok" style="padding:1px 8px; font-size:10px; font-weight:800;">● Live</span></button>
+      <button class="drawer-item" data-atab="upload" onclick="switchAdminTab('upload')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V8m0 0-3.5 3.5M12 8l3.5 3.5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-.3A7 7 0 1 0 4 14.5"/></svg></span><span>Upload Number</span></span></button>
+      <button class="drawer-item" data-atab="chat" onclick="switchAdminTab('chat')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#a855f7,#ec4899); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span>Live Chat</span></span><span class="chip ok" style="padding:1px 8px; font-size:10px; font-weight:800;">● Live</span></button>
 
       <div class="drawer-sec">💎 SYSTEM &amp; FINANCIALS</div>
-      <button class="drawer-item" data-atab="withdraw" onclick="switchAdminTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:rgba(16,185,129,0.16); border-color:rgba(16,185,129,0.35);">💸</span><span>Withdraw</span></span></button>
-      <button class="drawer-item" data-atab="prices" onclick="switchAdminTab('prices')"><span class="d-left"><span class="d-ico" style="background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.35);">🪙</span><span>Price Update</span></span></button>
-      <button class="drawer-item" data-atab="botctrl" onclick="switchAdminTab('botctrl')"><span class="d-left"><span class="d-ico" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.35);">🤖</span><span>Bot Controls</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">ALL</span></button>
-      <button class="drawer-item" data-atab="system" onclick="switchAdminTab('system')"><span class="d-left"><span class="d-ico">⚙️</span><span>System &amp; Broadcast</span></span></button>
+      <button class="drawer-item" data-atab="withdraw" onclick="switchAdminTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#22c55e,#15803d); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><span>Withdraw</span></span></button>
+      <button class="drawer-item" data-atab="prices" onclick="switchAdminTab('prices')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#b45309); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M14.5 9.5c0-1-1-1.5-2.5-1.5s-2.5.5-2.5 1.5 1 1.5 2.5 2 2.5 1 2.5 2-1 1.5-2.5 1.5-2.5-.5-2.5-1.5"/></svg></span><span>Price Update</span></span></button>
+      <button class="drawer-item" data-atab="botctrl" onclick="switchAdminTab('botctrl')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span>Bot Controls</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">ALL</span></button>
+      <button class="drawer-item" data-atab="system" onclick="switchAdminTab('system')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#64748b,#475569); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>System &amp; Broadcast</span></span></button>
 
-      <button class="drawer-item" style="margin-top:14px; background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(30,58,138,0.15)); border-color:rgba(59,130,246,0.5); color:#93c5fd;" onclick="switchMode('user','profile')"><span class="d-left"><span class="d-ico" style="background:rgba(59,130,246,0.22); border-color:rgba(59,130,246,0.45);">↩️</span><span>Back to User App</span></span><span>→</span></button>
+      <button class="drawer-item" style="margin-top:14px; background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(30,58,138,0.15)); border-color:rgba(59,130,246,0.5); color:#93c5fd;" onclick="switchMode('user','profile')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></span><span>Back to User App</span></span><span>→</span></button>
     </div>
   </div>
 
@@ -492,13 +556,15 @@
             <div class="theme-dot" style="background:linear-gradient(135deg,#10b981,#06b6d4);" onclick="setTheme('theme-emerald')"></div>
             <div class="theme-dot" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);" onclick="setTheme('theme-purple')"></div>
             <div class="theme-dot" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="setTheme('theme-gold')"></div>
+            <div class="theme-dot" style="background:linear-gradient(135deg,#06b6d4,#22d3ee);" onclick="setTheme('theme-cyan')"></div>
+            <div class="theme-dot" style="background:linear-gradient(135deg,#f43f5e,#fb7185);" onclick="setTheme('theme-rose')"></div>
           </div>
         </div>
         <div class="level-row">
           <div style="display:flex; align-items:center; gap:10px;">
-            <div class="pay-ico" style="background:rgba(245,158,11,0.22); color:#fcd34d;">🏅</div>
+            <div class="pay-ico" style="background:linear-gradient(135deg,rgba(245,158,11,0.28),rgba(217,119,6,0.2)); color:#fcd34d; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg></div>
             <div>
-              <div style="font-size:14px; font-weight:800;">Level Progress</div>
+              <div style="font-size:14px; font-weight:800;" data-i18n="prof_lvl_prog">Level Progress</div>
               <div id="profPoints" style="font-size:12px; color:var(--muted);">0 / 25 OTPs to next level</div>
             </div>
           </div>
@@ -509,17 +575,17 @@
 
       <!-- Quick Actions -->
       <div class="quick-grid">
-        <div class="quick-tile" onclick="switchUserTab('getnum')"><div class="qi">📱</div><div class="qt">Get Number</div></div>
-        <div class="quick-tile" onclick="switchUserTab('finder')"><div class="qi">🔍</div><div class="qt">Range Finder</div></div>
-        <div class="quick-tile" onclick="switchUserTab('prices')"><div class="qi">💲</div><div class="qt">Rate Card</div></div>
-        <div class="quick-tile" onclick="switchUserTab('withdraw')"><div class="qi">💳</div><div class="qt">Withdraw</div></div>
-        <div class="quick-tile" onclick="openModal('calcModal')"><div class="qi">🧮</div><div class="qt">Calculator</div></div>
-        <div class="quick-tile" onclick="openLeaderboardModal()"><div class="qi">🏆</div><div class="qt">Top Earners</div></div>
+        <div class="quick-tile" onclick="switchUserTab('getnum')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div><div class="qt" data-i18n="qt_getnum">Get Number</div></div>
+        <div class="quick-tile" onclick="switchUserTab('finder')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><div class="qt" data-i18n="qt_finder">Range Finder</div></div>
+        <div class="quick-tile" onclick="switchUserTab('prices')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="qt" data-i18n="qt_rates">Rate Card</div></div>
+        <div class="quick-tile" onclick="switchUserTab('withdraw')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></div><div class="qt" data-i18n="qt_withdraw">Withdraw</div></div>
+        <div class="quick-tile" onclick="openModal('calcModal')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h4M8 14h2M12 14h2M8 18h2M12 18h4"/></svg></div><div class="qt" data-i18n="qt_calc">Calculator</div></div>
+        <div class="quick-tile" onclick="openLeaderboardModal()"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#eab308,#ca8a04);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></div><div class="qt" data-i18n="qt_top">Top Earners</div></div>
       </div>
 
       <div class="card" style="padding:12px 14px; border-color:rgba(59,130,246,0.45); background:linear-gradient(135deg,rgba(30,58,138,0.42),rgba(15,23,42,0.85)); cursor:pointer;" onclick="openPoolModal()">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-weight:800; font-size:13px;">👥 User Balance ($50 Target)</span>
+          <span style="font-weight:800; font-size:13px; display:inline-flex; align-items:center; gap:7px;"><span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#14b8a6,#3b82f6);display:inline-flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span data-i18n="prof_pool_title">User Balance Pool</span></span>
           <span id="profPoolBadge" class="chip warn" style="padding:2px 9px; font-size:11px; font-weight:800;">$0.00 / $50.00</span>
         </div>
         <div style="height:7px; border-radius:999px; background:rgba(15,23,42,0.85); overflow:hidden; margin-bottom:5px;">
@@ -527,7 +593,7 @@
         </div>
         <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
           <span id="profPoolHint">Combined Bot + App balance</span>
-          <span style="color:#93c5fd; font-weight:700;">View Details →</span>
+          <span style="color:#93c5fd; font-weight:700;" data-i18n="prof_view_det">View Details →</span>
         </div>
       </div>
 
@@ -537,36 +603,36 @@
           <button class="copy-btn" onclick="togglePayOverview()" id="payToggleBtn">Hide ⌃</button>
         </div>
         <div id="payOverviewBody">
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">$</div><div><div class="pay-title" data-i18n="pay_bal">Balance</div><div class="pay-sub" data-i18n="pay_bal_sub">Money you can withdraw now</div></div></div><div><div id="valBalance" class="pay-val" style="color:#6ee7b7;">৳0.00</div><div id="valBalanceUsd" class="pay-val-sub">$0.00</div></div></div>
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(245,158,11,0.2); color:#fcd34d;">⏳</div><div><div class="pay-title" data-i18n="pay_pen">Pending</div><div class="pay-sub" data-i18n="pay_pen_sub">Money waiting for processing</div></div></div><div><div id="valPending" class="pay-val">৳0.00</div><div id="valPendingUsd" class="pay-val-sub">$0.00</div></div></div>
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(59,130,246,0.2); color:#93c5fd;">💎</div><div><div class="pay-title" data-i18n="pay_inc">Income</div><div class="pay-sub" data-i18n="pay_inc_sub">Total money you've earned</div></div></div><div><div id="valIncome" class="pay-val">৳0.00</div><div id="valIncomeUsd" class="pay-val-sub">$0.00</div></div></div>
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(6,182,212,0.2); color:#67e8f9;">📅</div><div><div class="pay-title" data-i18n="pay_tod">Today</div><div class="pay-sub" data-i18n="pay_tod_sub">Earned from today's OTPs</div></div></div><div><div id="valToday" class="pay-val">৳0.00</div><div id="valTodayUsd" class="pay-val-sub">$0.00</div></div></div>
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(99,102,241,0.2); color:#a5b4fc;">📆</div><div><div class="pay-title" data-i18n="pay_wk">Week</div><div class="pay-sub" data-i18n="pay_wk_sub">Earned from this week's OTPs</div></div></div><div><div id="valWeek" class="pay-val">৳0.00</div><div id="valWeekUsd" class="pay-val-sub">$0.00</div></div></div>
-          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(168,85,247,0.2); color:#d8b4fe;">🗓</div><div><div class="pay-title" data-i18n="pay_mo">Month</div><div class="pay-sub" data-i18n="pay_mo_sub">Earned from this month's OTPs</div></div></div><div><div id="valMonth" class="pay-val">৳0.00</div><div id="valMonthUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(16,185,129,0.22); color:#6ee7b7; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pay-title" data-i18n="pay_bal">Balance</div><div class="pay-sub" data-i18n="pay_bal_sub">Money you can withdraw now</div></div></div><div><div id="valBalance" class="pay-val" style="color:#6ee7b7;">৳0.00</div><div id="valBalanceUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(245,158,11,0.22); color:#fcd34d; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="pay-title" data-i18n="pay_pen">Pending</div><div class="pay-sub" data-i18n="pay_pen_sub">Money waiting for processing</div></div></div><div><div id="valPending" class="pay-val">৳0.00</div><div id="valPendingUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(59,130,246,0.22); color:#93c5fd; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></div><div><div class="pay-title" data-i18n="pay_inc">Income</div><div class="pay-sub" data-i18n="pay_inc_sub">Total money you've earned</div></div></div><div><div id="valIncome" class="pay-val">৳0.00</div><div id="valIncomeUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(6,182,212,0.22); color:#67e8f9; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div><div><div class="pay-title" data-i18n="pay_tod">Today</div><div class="pay-sub" data-i18n="pay_tod_sub">Earned from today's OTPs</div></div></div><div><div id="valToday" class="pay-val">৳0.00</div><div id="valTodayUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(99,102,241,0.22); color:#a5b4fc; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="pay-title" data-i18n="pay_wk">Week</div><div class="pay-sub" data-i18n="pay_wk_sub">Earned from this week's OTPs</div></div></div><div><div id="valWeek" class="pay-val">৳0.00</div><div id="valWeekUsd" class="pay-val-sub">$0.00</div></div></div>
+          <div class="pay-item"><div class="pay-left"><div class="pay-ico" style="background:rgba(168,85,247,0.22); color:#d8b4fe; display:flex; align-items:center; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg></div><div><div class="pay-title" data-i18n="pay_mo">Month</div><div class="pay-sub" data-i18n="pay_mo_sub">Earned from this month's OTPs</div></div></div><div><div id="valMonth" class="pay-val">৳0.00</div><div id="valMonthUsd" class="pay-val-sub">$0.00</div></div></div>
         </div>
       </div>
 
       <div class="card" style="border-color:rgba(16,185,129,0.35); background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(6,78,59,0.22));">
         <div class="card-header">
-          <span style="color:#6ee7b7;">📊 Account Performance</span>
+          <span style="color:#6ee7b7;" data-i18n="prof_perf">📊 Account Performance</span>
           <span id="profSuccessChip" class="chip ok" style="padding:2px 9px; font-size:11px;">0% Hit Rate</span>
         </div>
         <div class="stat-grid-3" style="margin-bottom:10px;">
           <div class="stat-box" style="text-align:center; padding:10px 6px;">
-            <div class="stat-lbl" style="font-size:10px;">📱 TAKEN</div>
+            <div class="stat-lbl" style="font-size:10px;" data-i18n="prof_taken">📱 TAKEN</div>
             <div id="profStatTaken" class="stat-num" style="font-size:18px; color:#93c5fd;">0</div>
           </div>
           <div class="stat-box" style="text-align:center; padding:10px 6px;">
-            <div class="stat-lbl" style="font-size:10px;">📩 OTPs</div>
+            <div class="stat-lbl" style="font-size:10px;" data-i18n="prof_otps">📩 OTPs</div>
             <div id="profStatOtps" class="stat-num" style="font-size:18px; color:#6ee7b7;">0</div>
           </div>
           <div class="stat-box" style="text-align:center; padding:10px 6px;">
-            <div class="stat-lbl" style="font-size:10px;">💸 PAID OUT</div>
+            <div class="stat-lbl" style="font-size:10px;" data-i18n="prof_paid">💸 PAID OUT</div>
             <div id="profStatWithdrawn" class="stat-num" style="font-size:16px; color:#fcd34d;">$0.00</div>
           </div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;">
-          <span>OTP Conversion Progress</span>
+          <span data-i18n="prof_conv">OTP Conversion Progress</span>
           <span id="profSuccessPctTxt" style="color:#6ee7b7; font-weight:700;">0%</span>
         </div>
         <div style="height:7px; border-radius:999px; background:rgba(15,23,42,0.85); overflow:hidden;">
@@ -576,7 +642,7 @@
 
       <div class="card" style="border-color:rgba(168,85,247,0.35); background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(88,28,135,0.22));">
         <div class="card-header">
-          <span style="color:#d8b4fe;">🏅 Achievement Badges</span>
+          <span style="color:#d8b4fe;" data-i18n="prof_badges">🏅 Achievement Badges</span>
           <span id="profBadgeCount" class="chip" style="padding:2px 9px; font-size:11px; background:rgba(168,85,247,0.2); color:#e9d5ff; border-color:rgba(168,85,247,0.4);">0 / 5 Unlocked</span>
         </div>
         <div id="profBadgesGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;"></div>
@@ -584,7 +650,7 @@
 
       <div id="profAppGuideCard" class="card" style="border-color:rgba(56,189,248,0.42); background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,58,138,0.26));">
         <div class="card-header">
-          <span style="color:#7dd3fc; font-weight:900;">🎬 App Work Guides &amp; Video</span>
+          <span style="color:#7dd3fc; font-weight:900;" data-i18n="prof_guides_title">🎬 App Work Guides &amp; Video</span>
           <span id="profGuideCnt" class="chip ok" style="padding:2px 9px; font-size:11px;">0 Apps</span>
         </div>
         <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">Tap any app below to view work rules &amp; jump directly to its tutorial video group.</div>
@@ -685,7 +751,7 @@
     <div id="utab-live" class="hidden anim-in">
       <div class="card">
         <div class="card-header">
-          <span>📊 App Hits</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:inline-flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-7"/></svg></span>App Hits</span>
           <div style="display:flex; gap:7px; align-items:center;">
             <button id="soundAlertBtn" class="copy-btn" onclick="toggleSoundAlert()">🔕 Sound: OFF</button>
             <span style="color:#6ee7b7; font-size:11px; font-weight:700;">🟢 Live</span>
@@ -701,7 +767,7 @@
     <div id="utab-finder" class="hidden anim-in">
       <div class="hero-grad hero-blue" style="justify-content:space-between; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:11px;">
-          <div class="hero-ico">🔍</div>
+          <div class="hero-ico" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6" opacity="0.75"/></svg></div>
           <div>
             <div style="font-size:17px; font-weight:900; letter-spacing:0.2px;">CLI Range Finder</div>
             <div style="font-size:11px; opacity:0.9;">Search &amp; copy active CLI routes</div>
@@ -720,7 +786,7 @@
     <div id="utab-prices" class="hidden anim-in">
       <div class="hero-grad hero-purple" style="justify-content:space-between; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:11px;">
-          <div class="hero-ico">🏷️</div>
+          <div class="hero-ico" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></div>
           <div>
             <div style="font-size:17px; font-weight:900; letter-spacing:0.2px;">Gateway Price List</div>
             <div style="font-size:11px; opacity:0.9;">Live Global OTP &amp; Route Rates</div>
@@ -868,19 +934,19 @@
 
       <!-- Quick Admin Shortcuts -->
       <div class="quick-grid" style="margin-bottom:12px;">
-        <div class="quick-tile" onclick="switchAdminTab('pending')"><div class="qi">⏳</div><div class="qt" id="admQtPend">Pending (0)</div></div>
-        <div class="quick-tile" onclick="switchAdminTab('withdraw')"><div class="qi">💸</div><div class="qt" id="admQtWd">Withdraw (0)</div></div>
-        <div class="quick-tile" onclick="switchAdminTab('upload')"><div class="qi">☁️</div><div class="qt">Upload Stock</div></div>
-        <div class="quick-tile" onclick="switchAdminTab('prices')"><div class="qi">🪙</div><div class="qt">Price List</div></div>
-        <div class="quick-tile" onclick="switchAdminTab('botctrl')"><div class="qi">🤖</div><div class="qt">Bot Controls</div></div>
-        <div class="quick-tile" onclick="switchAdminTab('system')"><div class="qi">⚙️</div><div class="qt">System &amp; Video</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('pending')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#f59e0b,#ea580c);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="qt" id="admQtPend">Pending (0)</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('withdraw')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div><div class="qt" id="admQtWd">Withdraw (0)</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('upload')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V8m0 0-3.5 3.5M12 8l3.5 3.5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-.3A7 7 0 1 0 4 14.5"/></svg></div><div class="qt">Upload Stock</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('prices')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#eab308,#b45309);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M14.5 9.5c0-1-1-1.5-2.5-1.5s-2.5.5-2.5 1.5 1 1.5 2.5 2 2.5 1 2.5 2-1 1.5-2.5 1.5-2.5-.5-2.5-1.5"/></svg></div><div class="qt">Price List</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('botctrl')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#6366f1);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div><div class="qt">Bot Controls</div></div>
+        <div class="quick-tile" onclick="switchAdminTab('system')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#64748b,#475569);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="qt">System &amp; Video</div></div>
       </div>
 
       <!-- Global Pool Status Card -->
       <div class="card" style="padding:12px 14px; border-color:rgba(56,189,248,0.4); background:linear-gradient(135deg,rgba(30,58,138,0.35),rgba(15,23,42,0.9));">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <span style="font-weight:800; font-size:13px; color:#7dd3fc;">🎯 Global Withdraw Pool</span>
-          <button class="act-btn b" style="padding:3px 9px; font-size:10.5px;" onclick="switchAdminTab('withdraw')">⚙️ Adjust Target</button>
+          <div style="display:flex; gap:6px;"><button class="act-btn a" style="padding:3px 9px; font-size:10.5px;" onclick="resetAdminPool()">🔄 Reset</button><button class="act-btn b" style="padding:3px 9px; font-size:10.5px;" onclick="switchAdminTab('withdraw')">⚙️ Adjust</button></div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:5px;">
           <span id="admDashPoolVal">$0.0000 / $50.00</span>
@@ -961,6 +1027,10 @@
         <button class="chip" onclick="setUmFilter('bal', this)">Has Balance</button>
       </div>
       <input id="umSearch" class="search-box" placeholder="🔍 Search by user name or ID..." oninput="renderAdminUsers()" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <button class="act-btn a" style="padding:10px; font-weight:700;" onclick="resetAllUsersNums('taken')">⏳ Reset All Unused</button>
+        <button class="act-btn b" style="padding:10px; font-weight:700;" onclick="resetAllUsersNums('otp')">✅ Reset All Used</button>
+      </div>
       <div id="umUsersList"></div>
     </div>
 
@@ -1083,7 +1153,8 @@
         <span class="label">TARGET AMOUNT ($ USD)</span>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
           <input id="admPoolTargetInput" type="number" step="0.5" min="0" class="search-box" style="margin-bottom:0;" placeholder="Target in USD (e.g. 50)" />
-          <button class="copy-btn" style="background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.5); color:#6ee7b7; padding:0 14px; font-weight:700;" onclick="saveAdminPoolTarget()">Save Target</button>
+          <button class="copy-btn" style="background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.5); color:#6ee7b7; padding:0 12px; font-weight:700;" onclick="saveAdminPoolTarget()">Save Target</button>
+          <button class="act-btn a" style="padding:0 12px; font-weight:800; white-space:nowrap;" onclick="resetAdminPool()">🔄 Reset Pool</button>
         </div>
         <div class="chips" style="margin-bottom:0;">
           <button class="chip" onclick="document.getElementById('admPoolTargetInput').value='10'">$10</button>
@@ -1133,6 +1204,17 @@
         <div>
           <div style="font-size:17px; font-weight:800;">System & Broadcast</div>
           <div style="font-size:12px; opacity:0.9;">Approval gate, exchange rates, & Telegram broadcast</div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(56,189,248,0.4);">
+        <div class="card-header"><span>🎨 Custom Brand Logo (Top-Left)</span><span class="chip ok" style="padding:2px 9px; font-size:10px;">Neon Glow</span></div>
+        <span class="label">LOGO IMAGE URL (OR UPLOAD IMAGE BELOW)</span>
+        <input id="admBrandLogoInput" class="search-box" style="margin-bottom:8px;" placeholder="https://... (leave empty for ⚡ icon)" />
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px;">
+          <label class="act-btn b" style="padding:9px; text-align:center; cursor:pointer; margin:0;">📁 Upload<input type="file" accept="image/*" style="display:none;" onchange="handleBrandLogoUpload(this)" /></label>
+          <button class="act-btn g" style="padding:9px;" onclick="saveBrandLogoAdmin()">💾 Save Logo</button>
+          <button class="act-btn r" style="padding:9px;" onclick="resetBrandLogoAdmin()">↺ Reset</button>
         </div>
       </div>
 
@@ -1199,7 +1281,18 @@
           <button id="bcTogFj" class="chip ok" style="justify-content:space-between; padding:10px 11px; font-size:12px; font-weight:800;" onclick="toggleBotCtrlSwitch('fj_on')"><span>🔒 Force Join</span><span>ON</span></button>
           <button id="bcTogBonus" class="chip ok" style="justify-content:space-between; padding:10px 11px; font-size:12px; font-weight:800;" onclick="toggleBotCtrlSwitch('daily_bonus_on')"><span>🎁 Daily Bonus</span><span>ON</span></button>
           <button id="bcTogPreset" class="chip ok" style="justify-content:space-between; padding:10px 11px; font-size:12px; font-weight:800;" onclick="toggleBotCtrlSwitch('preset_groups_on')"><span>📡 Preset Grp</span><span>ON</span></button>
+          <button id="bcTogApi" class="chip ok" style="justify-content:space-between; padding:10px 11px; font-size:12px; font-weight:800; grid-column:span 2;" onclick="toggleApiSystemAdmin()"><span>🔑 User API System (Global Master)</span><span id="bcTogApiTxt">ON</span></button>
         </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(14,165,233,0.45);">
+        <div class="card-header"><span style="color:#7dd3fc;">🔐 API Access Permissions (Approved Users)</span><span id="bcApiApprovedCount" class="chip ok" style="padding:2px 8px; font-size:10px;">0 Approved</span></div>
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:9px;">API Access is <b>locked by default</b> for all users. Only users you approve below (or in User Management) can view &amp; use API Keys.</div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input id="bcApiApproveUid" class="search-box" style="margin-bottom:0;" placeholder="Enter Telegram User ID to Approve..." />
+          <button class="copy-btn" style="background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.5); color:#6ee7b7; padding:0 14px; font-weight:800; white-space:nowrap;" onclick="approveApiUserById()">✅ Approve</button>
+        </div>
+        <div id="bcApiApprovedList" style="max-height:220px; overflow-y:auto;"></div>
       </div>
 
       <div class="card" style="border-color:rgba(16,185,129,0.4);">
@@ -1255,12 +1348,12 @@
 
   <!-- BOTTOM NAV (USER MODE) -->
   <div id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-utab="profile" onclick="switchUserTab('profile')"><span class="ico">👤</span><span data-i18n="bn_profile">Profile</span></button>
-    <button class="nav-btn" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="ico">📱</span><span data-i18n="bn_getnum">Get Num</span></button>
-    <button class="nav-btn" data-utab="live" onclick="switchUserTab('live')"><span class="ico">📡</span>CLI LIVE</button>
-    <button class="nav-btn" data-utab="finder" onclick="switchUserTab('finder')"><span class="ico">🔍</span>Finder</button>
-    <button class="nav-btn" data-utab="prices" onclick="switchUserTab('prices')"><span class="ico">💲</span><span data-i18n="bn_prices">Prices</span></button>
-    <button class="nav-btn" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="ico">💳</span><span data-i18n="bn_withdraw">Withdraw</span></button>
+    <button class="nav-btn active" data-utab="profile" onclick="switchUserTab('profile')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="bn_profile">Profile</span></button>
+    <button class="nav-btn" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span><span data-i18n="bn_getnum">Get Num</span></button>
+    <button class="nav-btn" data-utab="live" onclick="switchUserTab('live')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span><span data-i18n="bn_live">CLI LIVE</span></button>
+    <button class="nav-btn" data-utab="finder" onclick="switchUserTab('finder')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="bn_finder">Finder</span></button>
+    <button class="nav-btn" data-utab="prices" onclick="switchUserTab('prices')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span data-i18n="bn_prices">Prices</span></button>
+    <button class="nav-btn" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="bn_withdraw">Withdraw</span></button>
   </div>
 
   <!-- MODALS -->
@@ -1272,12 +1365,14 @@
         <div style="font-size:13px; margin-top:4px;">Current Balance: <b id="bmCurBal" style="color:#6ee7b7;">$0.0000</b></div>
       </div>
       <span class="label">Select Action</span>
-      <div class="stat-grid-2" style="margin-bottom:12px;">
-        <button id="bmAddBtn" class="act-btn g" style="padding:10px;" onclick="setBalMode(1)">+ Add Balance (+)</button>
-        <button id="bmSubBtn" class="act-btn" style="padding:10px;" onclick="setBalMode(-1)">— Deduct (-)</button>
+      <div class="stat-grid-3" style="margin-bottom:12px;">
+        <button id="bmAddBtn" class="act-btn g" style="padding:10px 6px;" onclick="setBalMode(1)">+ Add</button>
+        <button id="bmSubBtn" class="act-btn" style="padding:10px 6px;" onclick="setBalMode(-1)">— Deduct</button>
+        <button id="bmSetBtn" class="act-btn" style="padding:10px 6px;" onclick="setBalMode(0)">= Set Exact</button>
       </div>
       <span class="label">Amount ($ USD)</span>
-      <input id="bmAmtInput" type="number" step="0.01" class="search-box" placeholder="Enter amount (e.g. 50.00)" />
+      <input id="bmAmtInput" type="number" step="0.01" min="0" class="search-box" style="margin-bottom:8px;" placeholder="Enter amount in USD (e.g. 10.00)" oninput="updateBalPreview()" />
+      <div id="bmPreviewTxt" style="font-size:11.5px; color:#93c5fd; font-weight:700; margin-bottom:12px;">New Balance: $0.0000 (৳0.00)</div>
       <div class="stat-grid-2" style="margin-bottom:0;">
         <button class="act-btn" style="padding:12px;" onclick="closeModal('balModal')">Cancel</button>
         <button class="green-btn" style="margin-top:0;" onclick="confirmBalUpdate()">✓ Update Balance</button>
@@ -1295,6 +1390,19 @@
       </div>
       <button class="act-btn g" style="width:100%; padding:10px; margin-top:8px;" onclick="closeModal('numModal'); openAddNumModal(numModalUid);">➕ Add Numbers (50–1000+) to Profile</button>
       <button class="act-btn r" style="width:100%; padding:10px; margin-top:8px;" onclick="resetUserNumsFromModal('both')">🗑 Reset Both (All Numbers)</button>
+    </div>
+  </div>
+
+  <div id="resetAllConfirmModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="card-header"><span id="racmTitle">⏳ Reset All Unused Numbers</span><button class="copy-btn" onclick="closeModal('resetAllConfirmModal')">✕</button></div>
+      <div class="card" style="background:var(--card2); margin-bottom:12px; padding:12px;">
+        <div id="racmMsg" style="font-size:13px; line-height:1.5; color:var(--text);">Are you sure you want to reset numbers for all users?</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="act-btn" style="padding:10px;" onclick="closeModal('resetAllConfirmModal')">Cancel</button>
+        <button id="racmConfirmBtn" class="act-btn r" style="padding:10px; font-weight:700;" onclick="confirmResetAllUsersNums()">✓ Confirm Reset</button>
+      </div>
     </div>
   </div>
 
@@ -1383,7 +1491,108 @@
     </div>
   </div>
 
-  <!-- App Guide & Video Modal -->
+  <!-- Live OTP Check API Modal -->
+  <div id="apiModal" class="modal-bg hidden">
+    <div class="modal-box" style="max-height:90vh; overflow-y:auto; padding:14px;">
+      <div style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9); border-radius:16px; padding:14px 16px; margin-bottom:12px; position:relative; box-shadow:0 8px 24px rgba(14,165,233,0.28);">
+        <button class="copy-btn" onclick="closeModal('apiModal')" style="position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.45); border-color:rgba(255,255,255,0.25); color:#fff;">✕</button>
+        <div style="font-size:17px; font-weight:900; color:#fff; display:flex; align-items:center; gap:8px;">
+          <span style="font-family:monospace; font-weight:900;">&lt;/&gt;</span>
+          <span>Live OTP Check API</span>
+        </div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.9); margin-top:6px; line-height:1.45;">
+          Use your private API key &amp; endpoint URL to fetch incoming OTP codes &amp; full message bodies in real time for your generated numbers.
+        </div>
+      </div>
+
+      <div id="apiLockedBody" class="hidden">
+        <div class="card" style="background:rgba(15,23,42,0.9); border:1px solid rgba(245,158,11,0.4); padding:18px 14px; text-align:center;">
+          <div style="font-size:38px; margin-bottom:8px;">🔒</div>
+          <div style="font-size:16px; font-weight:900; color:#fcd34d; margin-bottom:6px;">API Access Locked</div>
+          <div id="apiLockedReason" style="font-size:12.5px; color:#cbd5e1; line-height:1.5; margin-bottom:14px;">
+            API Access is restricted by the Admin. Only approved users can generate API keys and connect external bots.
+          </div>
+          <div style="background:rgba(2,6,23,0.7); border:1px solid rgba(148,163,184,0.25); border-radius:10px; padding:9px 12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; color:#94a3b8;">Your User ID: <b id="apiLockedUid" style="color:#f8fafc;"></b></span>
+            <button class="copy-btn" onclick="copyText(UID)">📋 Copy ID</button>
+          </div>
+          <button class="primary-btn" style="margin:0;" onclick="closeModal('apiModal'); switchUserTab('chat');">💬 Request API Access from Admin</button>
+        </div>
+      </div>
+
+      <div id="apiUnlockedBody">
+      <!-- Option 1: Private API Key -->
+      <div class="card" style="background:rgba(15,23,42,0.86); border:1px solid rgba(148,163,184,0.2); padding:13px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:13.5px; font-weight:800; color:#f8fafc;">🔑 Your Private API Key</span>
+          <span id="apiStatPill" class="chip ok" style="padding:2px 10px; font-size:10.5px; font-weight:800;">ACTIVE</span>
+        </div>
+        <input id="apiKeyInput" type="hidden" />
+        <div id="apiKeyDisplay" style="background:rgba(2,6,23,0.75); border:1px solid rgba(148,163,184,0.28); border-radius:11px; padding:11px 12px; font-family:monospace; font-size:12.5px; color:#f1f5f9; word-break:break-all; line-height:1.45; margin-bottom:10px; user-select:all;"></div>
+        <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:8px;">
+          <button class="primary-btn" style="margin:0; padding:10px 12px; font-size:13px;" onclick="copyText(document.getElementById('apiKeyInput').value)">📋 Copy Key</button>
+          <button class="act-btn a" style="margin:0; padding:10px 12px; font-size:13px; border-radius:11px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.35); color:#fca5a5;" onclick="regenMyApiKey()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- Option 2: Live OTP Check URL -->
+      <div class="card" style="background:rgba(15,23,42,0.86); border:1px solid rgba(148,163,184,0.2); padding:13px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:13.5px; font-weight:800; color:#f8fafc;">🔗 Live OTP Check URL</span>
+          <span class="chip ok" style="padding:2px 10px; font-size:10.5px; font-weight:800;">GET JSON</span>
+        </div>
+        <input id="apiFeedUrlInput" type="hidden" />
+        <div id="apiFeedUrlDisplay" style="background:rgba(2,6,23,0.75); border:1px solid rgba(148,163,184,0.28); border-radius:11px; padding:11px 12px; font-family:monospace; font-size:11.5px; color:#e2e8f0; word-break:break-all; line-height:1.45; margin-bottom:10px; user-select:all;"></div>
+        <button class="primary-btn" style="margin:0 0 8px 0; padding:10px 12px; font-size:13px; width:100%;" onclick="copyText(document.getElementById('apiFeedUrlInput').value)">📋 Copy Endpoint URL</button>
+        <button class="act-btn g" style="margin:0; padding:10px 12px; font-size:13px; width:100%; border-radius:11px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.45); color:#34d399; font-weight:800;" onclick="testLiveOtpApi()">⚡ Test Live OTP Response</button>
+      </div>
+
+      <!-- Query Parameters -->
+      <div class="card" style="background:rgba(15,23,42,0.86); border:1px solid rgba(148,163,184,0.2); padding:13px; margin-bottom:12px;">
+        <div style="font-size:13.5px; font-weight:800; color:#f8fafc; margin-bottom:10px;">🎛️ Query Parameters</div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="color:#94a3b8; border-bottom:1px solid rgba(148,163,184,0.2); text-align:left;">
+              <th style="padding:6px 4px;">Parameter</th>
+              <th style="padding:6px 4px;">Type</th>
+              <th style="padding:6px 4px;">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.12);">
+              <td style="padding:8px 4px;"><span style="background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.35); border-radius:6px; padding:2px 7px; font-family:monospace; font-size:11px; font-weight:700;">key</span></td>
+              <td style="padding:8px 4px; color:#e2e8f0;">Required</td>
+              <td style="padding:8px 4px; color:#cbd5e1;">Your private API key</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(148,163,184,0.12);">
+              <td style="padding:8px 4px;"><span style="background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.35); border-radius:6px; padding:2px 7px; font-family:monospace; font-size:11px; font-weight:700;">number</span></td>
+              <td style="padding:8px 4px; color:#e2e8f0;">Optional</td>
+              <td style="padding:8px 4px; color:#cbd5e1;">Filter OTP by specific phone number</td>
+            </tr>
+            <tr>
+              <td style="padding:8px 4px;"><span style="background:rgba(59,130,246,0.18); color:#60a5fa; border:1px solid rgba(59,130,246,0.35); border-radius:6px; padding:2px 7px; font-family:monospace; font-size:11px; font-weight:700;">limit</span></td>
+              <td style="padding:8px 4px; color:#e2e8f0;">Optional</td>
+              <td style="padding:8px 4px; color:#cbd5e1;">Max records to fetch (1 - 100, default 20)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live JSON Response (Full Message Body & OTP) -->
+      <div class="card" style="background:rgba(15,23,42,0.86); border:1px solid rgba(148,163,184,0.2); padding:13px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:13.5px; font-weight:800; color:#f8fafc;">Live JSON Response</span>
+          <button class="copy-btn" onclick="copyApiJsonResponse()">📋 Copy JSON</button>
+        </div>
+        <pre id="apiJsonPreviewBox" style="background:#071124; border:1px solid rgba(56,189,248,0.22); border-radius:11px; padding:12px; font-family:monospace; font-size:11.5px; color:#93c5fd; overflow-x:auto; max-height:240px; margin:0; line-height:1.45; white-space:pre-wrap; word-break:break-word;"></pre>
+      </div>
+
+      <input id="apiReqUrlInput" type="hidden" />
+      <button class="primary-btn" style="margin-bottom:4px; background:linear-gradient(135deg,#0f766e,#059669);" onclick="copyApiPythonSample()">🐍 Copy Python Bot Code (Key + Full Body)</button>
+      </div>
+    </div>
+  </div>
+
   <div id="appGuideModal" class="modal-bg hidden">
     <div class="modal-box" style="border-color:rgba(56,189,248,0.45);">
       <div class="card-header">
@@ -1489,9 +1698,13 @@
     const I18N = {
       en: {
         _label: "🌐 EN", lang_sec: "🌐 LANGUAGE",
-        nav_profile_full: "👤 Profile & Payments", nav_getnum_full: "📱 Get Number", nav_live_full: "📡 CLI LIVE (All OTPs)",
-        nav_finder_full: "🔍 CLI Range Finder", nav_prices_full: "💲 Gateway Price List", nav_withdraw_full: "💳 Withdraw", nav_support_full: "💬 Live Support Chat",
-        bn_profile: "Profile", bn_getnum: "Get Num", bn_prices: "Prices", bn_withdraw: "Withdraw",
+        nav_profile_full: "Profile & Payments", nav_getnum_full: "Get Number", nav_live_full: "CLI LIVE (All OTPs)",
+        nav_finder_full: "CLI Range Finder", nav_prices_full: "Gateway Price List", nav_withdraw_full: "Withdraw", nav_support_full: "Live Support Chat",
+        nav_sec_main: "⚡ MAIN NAVIGATION", nav_sec_tools: "🚀 TOOLS & COMMUNITY",
+        nav_pool: "User Balance Pool", nav_calc: "Earning Calculator", nav_guides: "App Video Guides", nav_top: "Top Earners", nav_api: "API Access", nav_admin: "Open Admin Console",
+        bn_profile: "Profile", bn_getnum: "Get Num", bn_live: "CLI LIVE", bn_finder: "Finder", bn_prices: "Prices", bn_withdraw: "Withdraw",
+        prof_lvl_prog: "Level Progress", qt_getnum: "Get Number", qt_finder: "Range Finder", qt_rates: "Rate Card", qt_withdraw: "Withdraw", qt_calc: "Calculator", qt_top: "Top Earners",
+        prof_pool_title: "User Balance Pool", prof_view_det: "View Details →", prof_perf: "📊 Account Performance", prof_taken: "📱 TAKEN", prof_otps: "📩 OTPs", prof_paid: "💸 PAID OUT", prof_conv: "OTP Conversion Progress", prof_badges: "🏅 Achievement Badges", prof_guides_title: "🎬 App Work Guides & Video",
         pay_overview: "💎 Payments Overview", pay_bal: "Balance", pay_bal_sub: "Money you can withdraw now",
         pay_pen: "Pending", pay_pen_sub: "Money waiting for processing", pay_inc: "Income", pay_inc_sub: "Total money you've earned",
         pay_tod: "Today", pay_tod_sub: "Earned from today's OTPs", pay_wk: "Week", pay_wk_sub: "Earned from this week's OTPs",
@@ -1502,9 +1715,13 @@
       },
       bn: {
         _label: "🇧🇩 বাংলা", lang_sec: "🌐 ভাষা নির্বাচন করুন",
-        nav_profile_full: "👤 প্রোফাইল ও পেমেন্ট", nav_getnum_full: "📱 নাম্বার নিন", nav_live_full: "📡 লাইভ ওটিপি",
-        nav_finder_full: "🔍 রেঞ্জ খুঁজুন", nav_prices_full: "💲 রেট লিস্ট", nav_withdraw_full: "💳 টাকা তুলুন", nav_support_full: "💬 লাইভ সাপোর্ট",
-        bn_profile: "প্রোফাইল", bn_getnum: "নাম্বার", bn_prices: "রেট", bn_withdraw: "উইথড্র",
+        nav_profile_full: "প্রোফাইল ও পেমেন্ট", nav_getnum_full: "নাম্বার নিন", nav_live_full: "লাইভ ওটিপি",
+        nav_finder_full: "রেঞ্জ খুঁজুন", nav_prices_full: "রেট লিস্ট", nav_withdraw_full: "টাকা তুলুন", nav_support_full: "লাইভ সাপোর্ট",
+        nav_sec_main: "⚡ মূল মেনু", nav_sec_tools: "🚀 টুলস ও কমিউনিটি",
+        nav_pool: "ইউজার ব্যালেন্স পুল", nav_calc: "আয় ক্যালকুলেটর", nav_guides: "অ্যাপ কাজের গাইড ও ভিডিও", nav_top: "সেরা উপার্জনকারী", nav_api: "API অ্যাক্সেস", nav_admin: "অ্যাডমিন প্যানেল খুলুন",
+        bn_profile: "প্রোফাইল", bn_getnum: "নাম্বার", bn_live: "লাইভ OTP", bn_finder: "রেঞ্জ", bn_prices: "রেট", bn_withdraw: "উইথড্র",
+        prof_lvl_prog: "লেভেল প্রগ্রেস", qt_getnum: "নাম্বার নিন", qt_finder: "রেঞ্জ খুঁজুন", qt_rates: "রেট কার্ড", qt_withdraw: "উইথড্র", qt_calc: "ক্যালকুলেটর", qt_top: "সেরা আর্নার",
+        prof_pool_title: "ইউজার ব্যালেন্স পুল", prof_view_det: "বিস্তারিত দেখুন →", prof_perf: "📊 অ্যাকাউন্ট পারফরম্যান্স", prof_taken: "📱 নেওয়া হয়েছে", prof_otps: "📩 মোট OTP", prof_paid: "💸 উত্তোলিত", prof_conv: "OTP সফলতার হার", prof_badges: "🏅 অ্যাচিভমেন্ট ব্যাজ", prof_guides_title: "🎬 অ্যাপ কাজের গাইড ও ভিডিও",
         pay_overview: "💎 পেমেন্ট ওভারভিউ", pay_bal: "ব্যালেন্স", pay_bal_sub: "এখন তোলার জন্য উপলব্ধ",
         pay_pen: "পেন্ডিং", pay_pen_sub: "প্রসেসিংয়ের অপেক্ষায়", pay_inc: "মোট আয়", pay_inc_sub: "সর্বমোট অর্জিত আয়",
         pay_tod: "আজকের আয়", pay_tod_sub: "আজকের OTP থেকে আয়", pay_wk: "সাপ্তাহিক", pay_wk_sub: "এই সপ্তাহের OTP থেকে আয়",
@@ -1515,9 +1732,13 @@
       },
       hi: {
         _label: "🇮🇳 हिन्दी", lang_sec: "🌐 भाषा चुनें",
-        nav_profile_full: "👤 प्रोफ़ाइल और भुगतान", nav_getnum_full: "📱 नंबर प्राप्त करें", nav_live_full: "📡 लाइव OTP",
-        nav_finder_full: "🔍 रेंज खोजें", nav_prices_full: "💲 मूल्य सूची", nav_withdraw_full: "💳 निकासी", nav_support_full: "💬 लाइव सपोर्ट",
-        bn_profile: "प्रोफ़ाइल", bn_getnum: "नंबर", bn_prices: "रेट", bn_withdraw: "निकासी",
+        nav_profile_full: "प्रोफ़ाइल और भुगतान", nav_getnum_full: "नंबर प्राप्त करें", nav_live_full: "लाइव OTP",
+        nav_finder_full: "रेंज खोजें", nav_prices_full: "मूल्य सूची", nav_withdraw_full: "निकासी", nav_support_full: "लाइव सपोर्ट",
+        nav_sec_main: "⚡ मुख्य मेनू", nav_sec_tools: "🚀 टूल्स और कम्युनिटी",
+        nav_pool: "यूजर बैलेंस पूल", nav_calc: "कमाई कैलकुलेटर", nav_guides: "ऐप वीडियो गाइड", nav_top: "शीर्ष कमाने वाले", nav_api: "API एक्सेस", nav_admin: "एडमिन पैनल खोलें",
+        bn_profile: "प्रोफ़ाइल", bn_getnum: "नंबर", bn_live: "लाइव OTP", bn_finder: "रेंज", bn_prices: "रेट", bn_withdraw: "निकासी",
+        prof_lvl_prog: "लेवल प्रगति", qt_getnum: "नंबर लें", qt_finder: "रेंज खोजें", qt_rates: "रेट कार्ड", qt_withdraw: "निकासी", qt_calc: "कैलकुलेटर", qt_top: "शीर्ष कमाने वाले",
+        prof_pool_title: "यूजर बैलेंस पूल", prof_view_det: "विवरण देखें →", prof_perf: "📊 अकाउंट प्रदर्शन", prof_taken: "📱 लिए गए", prof_otps: "📩 कुल OTP", prof_paid: "💸 भुगतान किया गया", prof_conv: "OTP सफलता प्रगति", prof_badges: "🏅 अचीवमेंट बैज", prof_guides_title: "🎬 ऐप कार्य गाइड और वीडियो",
         pay_overview: "💎 भुगतान विवरण", pay_bal: "बैलेंस", pay_bal_sub: "अभी निकालने के लिए उपलब्ध",
         pay_pen: "लंबित", pay_pen_sub: "प्रोसेसिंग की प्रतीक्षा में", pay_inc: "कुल आय", pay_inc_sub: "अब तक की कुल कमाई",
         pay_tod: "आज", pay_tod_sub: "आज के OTP से कमाई", pay_wk: "सप्ताह", pay_wk_sub: "इस सप्ताह के OTP से कमाई",
@@ -1528,9 +1749,13 @@
       },
       ur: {
         _label: "🇵🇰 اردو", lang_sec: "🌐 زبان منتخب کریں",
-        nav_profile_full: "👤 پروفائل اور ادائیگی", nav_getnum_full: "📱 نمبر حاصل کریں", nav_live_full: "📡 لائیو OTP",
-        nav_finder_full: "🔍 رینج تلاش کریں", nav_prices_full: "💲 قیمتوں کی فہرست", nav_withdraw_full: "💳 رقم نکالیں", nav_support_full: "💬 لائیو سپورٹ",
-        bn_profile: "پروفائل", bn_getnum: "نمبر", bn_prices: "ریٹ", bn_withdraw: "رقم",
+        nav_profile_full: "پروفائل اور ادائیگی", nav_getnum_full: "نمبر حاصل کریں", nav_live_full: "لائیو OTP",
+        nav_finder_full: "رینج تلاش کریں", nav_prices_full: "قیمتوں کی فہرست", nav_withdraw_full: "رقم نکالیں", nav_support_full: "لائیو سپورٹ",
+        nav_sec_main: "⚡ مین مینو", nav_sec_tools: "🚀 ٹولز اور کمیونٹی",
+        nav_pool: "یوزر بیلنس پول", nav_calc: "کمائی کیلکولیٹر", nav_guides: "ایپ ویڈیو گائیڈز", nav_top: "سرفہرست کمانے والے", nav_api: "API رسائی", nav_admin: "ایڈمن پینل کھولیں",
+        bn_profile: "پروفائل", bn_getnum: "نمبر", bn_live: "لائیو OTP", bn_finder: "رینج", bn_prices: "ریٹ", bn_withdraw: "رقم",
+        prof_lvl_prog: "لیول پروگریس", qt_getnum: "نمبر لیں", qt_finder: "رینج تلاش", qt_rates: "ریٹ کارڈ", qt_withdraw: "رقم نکالیں", qt_calc: "کیلکولیٹر", qt_top: "ٹاپ ارنرز",
+        prof_pool_title: "یوزر بیلنس پول", prof_view_det: "تفصیلات دیکھیں →", prof_perf: "📊 اکاؤنٹ پرفارمنس", prof_taken: "📱 لیے گئے", prof_otps: "📩 کل OTP", prof_paid: "💸 ادا شدہ", prof_conv: "OTP کامیابی", prof_badges: "🏅 کامیابی کے بیجز", prof_guides_title: "🎬 ایپ ورک گائیڈز اور ویڈیو",
         pay_overview: "💎 ادائیگیوں کا خلاصہ", pay_bal: "بیلنس", pay_bal_sub: "نکالنے کے لیے دستیاب رقم",
         pay_pen: "زیر التواء", pay_pen_sub: "پروسیسنگ کے انتظار میں", pay_inc: "کل آمدنی", pay_inc_sub: "اب تک کی کل کمائی",
         pay_tod: "آج", pay_tod_sub: "آج کے OTP سے کمائی", pay_wk: "ہفتہ", pay_wk_sub: "اس ہفتے کے OTP سے کمائی",
@@ -1571,7 +1796,47 @@
     function setTheme(cls) {
       document.body.className = cls;
       localStorage.setItem("smsify_theme", cls);
-      showToast("Theme updated!");
+      showToast("Theme & ambient lighting updated!");
+    }
+    const DEFAULT_BRAND_LOGO = "data:image/webp;base64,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";
+    function applyBrandLogo() {
+      const url = String(liveDoc.brand_logo_url || "").trim() || DEFAULT_BRAND_LOGO;
+      ["brandIcon", "drawerBrandIcon"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = `<img src="${url.replace(/"/g, '&quot;')}" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+      });
+    }
+    function handleBrandLogoUpload(inp) {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const cv = document.createElement("canvas");
+          const sz = 128;
+          cv.width = sz; cv.height = sz;
+          const ctx = cv.getContext("2d");
+          ctx.drawImage(img, 0, 0, sz, sz);
+          document.getElementById("admBrandLogoInput").value = cv.toDataURL("image/png", 0.9);
+          showToast("Image loaded! Tap Save Logo.");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    async function saveBrandLogoAdmin() {
+      const url = (document.getElementById("admBrandLogoInput").value || "").trim();
+      liveDoc.brand_logo_url = url;
+      applyBrandLogo();
+      await db.collection("settings").doc("miniapp_live").set({ brand_logo_url: url }, { merge: true });
+      await pushAdminAction({ type: "save_brand_logo", url });
+      showToast("🎨 Brand logo updated!");
+    }
+    async function resetBrandLogoAdmin() {
+      document.getElementById("admBrandLogoInput").value = "";
+      await saveBrandLogoAdmin();
     }
 
     let db = null;
@@ -1698,8 +1963,42 @@
       t.textContent = msg; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 1800);
     }
+    function fallbackCopyText(str) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        ta.style.opacity = "0";
+        const activeModal = document.querySelector(".modal-bg:not(.hidden) .modal-box");
+        const container = activeModal || document.body;
+        container.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, str.length);
+        const ok = document.execCommand("copy");
+        container.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
     function copyText(txt) {
-      navigator.clipboard.writeText(String(txt)).then(() => showToast("Copied: " + txt)).catch(() => showToast("Copy failed"));
+      const str = String(txt == null ? "" : txt);
+      if (!str) { showToast("Nothing to copy"); return; }
+      const preview = str.length > 34 ? str.slice(0, 34) + "…" : str;
+      const syncOk = fallbackCopyText(str);
+      if (syncOk) {
+        showToast("Copied: " + preview);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast("Copied: " + preview)).catch(() => showToast("Copy failed"));
+      } else {
+        showToast("Copy failed");
+      }
     }
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
@@ -1842,10 +2141,28 @@
         userDoc = snap.exists ? snap.data() : { user_id: Number(UID), first_name: FULL_NAME, balance: 0, total_otps: 0, total_earn: 0, miniapp_status: "none" };
         checkAccessAndRender();
       });
-      db.collection("withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
-        userWithdrawals = [];
-        snap.forEach(d => userWithdrawals.push(Object.assign({ id: d.id }, d.data())));
+      let _botWdList = [], _maWdList = [];
+      function _mergeUserWds() {
+        const seenReq = new Set(_botWdList.map(w => String(w.id)));
+        const merged = [..._botWdList];
+        _maWdList.forEach(m => {
+          if (m.req_id && seenReq.has(String(m.req_id))) return;
+          if (m.status === "forwarded" && m.req_id) return;
+          merged.push(m);
+        });
+        merged.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+        userWithdrawals = merged;
         renderWithdrawals();
+      }
+      db.collection("withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
+        _botWdList = [];
+        snap.forEach(d => _botWdList.push(Object.assign({ id: d.id }, d.data())));
+        _mergeUserWds();
+      });
+      db.collection("miniapp_withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
+        _maWdList = [];
+        snap.forEach(d => _maWdList.push(Object.assign({ id: d.id }, d.data())));
+        _mergeUserWds();
       });
       db.collection("support_chats").doc(UID).onSnapshot(snap => {
         const msgs = snap.exists && Array.isArray(snap.data().messages) ? snap.data().messages : [];
@@ -1966,6 +2283,8 @@
     }
 
     function renderProfile() {
+      if (typeof updateDrawerApiBadge === "function") updateDrawerApiBadge();
+      applyBrandLogo();
       document.getElementById("profName").textContent = userDoc.first_name || FULL_NAME;
       document.getElementById("profId").textContent = "ID: " + UID;
       const av = document.getElementById("profAvatar");
@@ -2224,14 +2543,18 @@
     }
     async function downloadActiveNumbersTxt() {
       const usedSet = new Set((userDoc.otp_numbers || []).map(o => String(o.num || "").replace(/\D/g, "")));
-      const curRange = gnNumTab === "used" ? gnUsedRangeFilter : gnUnusedRangeFilter;
+      let curRange = gnNumTab === "used" ? gnUsedRangeFilter : gnUnusedRangeFilter;
+      if (!curRange && selectedBatchId) {
+        const selB = getMiniAppBatches().find(x => x.name === selectedBatchId);
+        if (selB) curRange = selB.country || selB.filename || selB.name || "";
+      }
       if (!curRange) return showToast("Select a range first");
       const inRange = gnNumTab === "used"
         ? (userDoc.otp_numbers || []).filter(x => getNumRangeLabel(x) === curRange)
         : (userDoc.my_numbers || []).filter(x => !usedSet.has(String(x.num || "").replace(/\D/g, "")) && getNumRangeLabel(x) === curRange);
       const checked = inRange.filter(x => selectedNumSet.has(String(x.num || "")));
       const list = (checked.length ? checked : inRange).map(x => formatNumByCc(x.num));
-      if (!list.length) return showToast("No numbers to download");
+      if (!list.length) return showToast("No numbers in this range yet — tap Generate Number first!");
       const cleanRange = curRange.replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
       const tag = gnNumTab === "used" ? "Used" : "Unused";
       const fname = `${cleanRange}_${tag}_${list.length}.txt`;
@@ -2282,8 +2605,8 @@
 
     function getAppLogoHtml(appName, size = 28) {
       const a = String(appName || "SMS").trim().toLowerCase();
-      const s = size, r = Math.round(size * 0.28), iSz = Math.round(size * 0.58);
-      const wrap = (bg, inner) => `<span style="width:${s}px;height:${s}px;border-radius:${r}px;background:${bg};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.35);font-weight:900;color:#fff;font-size:${Math.round(s*0.42)}px;">${inner}</span>`;
+      const s = size, r = Math.round(size * 0.28), iSz = Math.round(size * 0.62);
+      const wrap = (bg, inner) => `<span style="width:${s}px;height:${s}px;border-radius:${r}px;background:${bg};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.38);font-weight:900;color:#fff;font-size:${Math.round(s*0.42)}px;overflow:hidden;">${inner}</span>`;
       if (a.includes("whatsapp")) return wrap("linear-gradient(135deg,#25d366,#128c7e)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.7-.1l2.1 1c.3.1.5.2.5.4.1.2.1.9-.1 1.5z"/></svg>`);
       if (a.includes("facebook") || a === "fb") return wrap("linear-gradient(135deg,#1877f2,#0d5bd9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`);
       if (a.includes("telegram") || a === "tg") return wrap("linear-gradient(135deg,#2aabee,#229ed9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 4.2L2.9 11.4c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.7-1.4z"/></svg>`);
@@ -2292,16 +2615,41 @@
       if (a.includes("tinder")) return wrap("linear-gradient(135deg,#fd297b,#ff655b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2s.5 3.5-1.5 5.5C10.5 9 9 8 9 8S6 11 6 14.5A6 6 0 0 0 18 14c0-4.5-4.5-12-4.5-12z"/></svg>`);
       if (a.includes("bolt")) return wrap("linear-gradient(135deg,#34d186,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`);
       if (a.includes("bumble")) return wrap("linear-gradient(135deg,#ffc629,#f59e0b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#111"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zm-4 7h8M7 12h10M8 15h8" stroke="#111" stroke-width="1.8"/></svg>`);
-      if (a.includes("shopee")) return wrap("linear-gradient(135deg,#ee4d2d,#d73211)", `S`);
-      if (a.includes("vk")) return wrap("linear-gradient(135deg,#0077ff,#0055cc)", `VK`);
-      if (a.includes("ebay")) return wrap("linear-gradient(135deg,#e53238,#f5af02)", `e`);
-      if (a.includes("google") || a.includes("gmail")) return wrap("linear-gradient(135deg,#4285f4,#ea4335)", `G`);
-      if (a.includes("snap")) return wrap("linear-gradient(135deg,#facc15,#eab308); color:#111", `👻`);
-      if (a.includes("twitter") || a === "x") return wrap("linear-gradient(135deg,#0f172a,#334155)", `𝕏`);
+      if (a.includes("shopee")) return wrap("linear-gradient(135deg,#ee4d2d,#d73211)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z" fill="rgba(255,255,255,0.16)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M14 12.2c0-1-1-1.5-2-1.5s-2 .5-2 1.4c0 1.8 4 1.3 4 3.2 0 1-.9 1.7-2 1.7s-2-.6-2-1.5" stroke-linecap="round"/></svg>`);
+      if (a.includes("vk")) return wrap("linear-gradient(135deg,#0077ff,#0055cc)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.1 17.5c-5.4 0-8.5-3.7-8.6-9.9h2.7c.1 4.5 2.1 6.4 3.7 6.8V7.6h2.6v3.9c1.6-.2 3.2-2 3.8-3.9h2.6c-.4 2.4-2.1 4.2-3.4 4.9 1.3.6 3.3 2.1 4 5h-2.8c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.5z"/></svg>`);
+      if (a.includes("22bet")) return wrap("linear-gradient(135deg,#064e3b,#0284c7)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.8" fill="rgba(255,255,255,0.08)"/><path d="M6.8 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8M13.3 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a.includes("ebay")) return wrap("linear-gradient(135deg,#ef4444,#f59e0b,#10b981)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 8h14l-1.2 11H6.2L5 8z" fill="rgba(255,255,255,0.18)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><circle cx="12" cy="13.5" r="2.2" fill="#fff"/></svg>`);
+      if (a.includes("paypal")) return wrap("linear-gradient(135deg,#003087,#0070ba)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M7.5 19H5l1.9-12h5.2c2.5 0 4 1.3 3.6 3.7-.4 2.5-2.2 3.8-4.7 3.8H9.2L8.4 19h-.9zm3.8-7c1.2 0 2-.6 2.2-1.7.2-1-.4-1.5-1.6-1.5H9.3L8.8 12h2.5z"/><path d="M11 20.5H8.8l1.5-9.5h4.2c2.1 0 3.3 1.1 3 3-.4 2.1-1.9 3.2-4 3.2h-1.6l-.9 3.3z" opacity="0.65"/></svg>`);
+      if (a.includes("apple")) return wrap("linear-gradient(135deg,#1f2937,#0f172a); border:1px solid rgba(255,255,255,0.22)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8s-1.6-.8-2.7-.8c-1.4 0-2.7.8-3.4 2-.7 1.2-.6 3.6.7 5.8.7 1.2 1.6 2.5 2.7 2.4 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.1 0 1.9-1.1 2.6-2.3.8-1.3 1.1-2.5 1.1-2.6-.1 0-2.3-.9-2.3-3.4zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>`);
+      if (a.includes("aia")) return wrap("linear-gradient(135deg,#d31145,#991b1b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 4L4.5 19h15L12 4z" fill="rgba(255,255,255,0.16)" stroke-linejoin="round"/><path d="M8.5 15l3.5-6 3.5 6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a.includes("gitlab")) return wrap("linear-gradient(135deg,#1e293b,#0f172a); border:1px solid rgba(252,109,38,0.45)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24"><path d="M12 21L8.5 10.5h7L12 21z" fill="#fc6d26"/><path d="M12 21l-3.5-10.5H3.8L12 21z" fill="#e24329"/><path d="M3.8 10.5L2.5 14.5c-.1.4 0 .8.3 1L12 21 3.8 10.5z" fill="#fca326"/><path d="M3.8 10.5h4.7L6.5 4.2c-.1-.3-.5-.3-.6 0L3.8 10.5z" fill="#e24329"/><path d="M12 21l3.5-10.5h4.7L12 21z" fill="#e24329"/><path d="M20.2 10.5l1.3 4c.1.4 0 .8-.3 1L12 21l8.2-10.5z" fill="#fca326"/><path d="M20.2 10.5h-4.7l2-6.3c.1-.3.5-.3.6 0l2.1 6.3z" fill="#e24329"/></svg>`);
+      if (a.includes("heytea")) return wrap("linear-gradient(135deg,#0f172a,#334155); border:1px solid rgba(255,255,255,0.22)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 9h10l-1 10H8L7 9z" fill="rgba(255,255,255,0.18)"/><path d="M6 9h12M10 9l1.5-4h2" stroke-linecap="round"/><path d="M9.5 13.5c1 .8 4 .8 5 0" stroke-linecap="round"/></svg>`);
+      if (a.includes("dhl")) return wrap("linear-gradient(135deg,#ffcc00,#eab308)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><path d="M3 9h14l-2 6H3l2-6z" fill="#d40511"/><path d="M2 12h4M18 10h4M17 13h4" stroke="#d40511" stroke-width="1.8" stroke-linecap="round"/></svg>`);
+      if (a.includes("alipay")) return wrap("linear-gradient(135deg,#1677ff,#0958d9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12M12 4v6M7 10h10M15.5 10c-.6 3.5-3.2 6.8-7.5 8.5M9.5 13.5c2.5 1.8 6 3.5 9.5 4.2" stroke-linecap="round"/></svg>`);
+      if (a.includes("uber")) return wrap(a.includes("2") ? "linear-gradient(135deg,#059669,#047857)" : "linear-gradient(135deg,#111827,#374151); border:1px solid rgba(255,255,255,0.25)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13v4h-2v-1.5H7V17H5v-4z" fill="rgba(255,255,255,0.15)"/><circle cx="8" cy="13" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></svg>`);
+      if (a.includes("ticket")) return wrap(a.includes("2") ? "linear-gradient(135deg,#0d9488,#0284c7)" : "linear-gradient(135deg,#db2777,#7c3aed)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z" fill="rgba(255,255,255,0.16)"/><path d="M10 9v6M14 10.5l-2 1.5 2 1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a.includes("coinbase")) return wrap("linear-gradient(135deg,#0052ff,#1d4ed8)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M15 9.6A4 4 0 1 0 15 14.4" stroke="#0052ff" stroke-width="2.6" stroke-linecap="round"/></svg>`);
+      if (a.includes("binance")) return wrap("linear-gradient(135deg,#f3ba2f,#d97706)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l4 4-4 4-4-4 4-4zm0 10l4 4-4 4-4-4 4-4zM4 11l3 3-3 3-3-3 3-3zm16 0l3 3-3 3-3-3 3-3z"/></svg>`);
+      if (a.includes("google") || a.includes("gmail")) return wrap("linear-gradient(135deg,#4285f4,#ea4335)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/></svg>`);
+      if (a.includes("snap")) return wrap("linear-gradient(135deg,#facc15,#eab308)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.3"><path d="M12 3c-3 0-5 2.2-5 5.2v2.1c-.7.3-1.5.5-1.5 1.1 0 .5.7.8 1.3 1-.3 1.4-1.5 2.5-2.8 3 .5.6 1.8 1 2.8 1.1.4.8 1.3 1.5 2.4 1.5.8 0 1.4-.4 2.8-.4s2 .4 2.8.4c1.1 0 2-.7 2.4-1.5 1-.1 2.3-.5 2.8-1.1-1.3-.5-2.5-1.6-2.8-3 .6-.2 1.3-.5 1.3-1 0-.6-.8-.8-1.5-1.1V8.2C17 5.2 15 3 12 3z"/></svg>`);
+      if (a.includes("twitter") || a === "x") return wrap("linear-gradient(135deg,#0f172a,#334155)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M18.2 3h3l-6.6 7.5L22 21h-6l-4.7-6.1L6 21H3l7-8-6.7-10h6.1l4.2 5.6L18.2 3z"/></svg>`);
+      if (a.includes("discord")) return wrap("linear-gradient(135deg,#5865f2,#4752c4)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M19.5 6.5a15 15 0 0 0-3.7-1.2l-.5 1a13 13 0 0 0-6.6 0l-.5-1a15 15 0 0 0-3.7 1.2C2.3 10 1.8 13.4 2 16.8a15 15 0 0 0 4.5 2.3l1-1.5a10 10 0 0 1-1.5-.7l.4-.3a11 11 0 0 0 11.2 0l.4.3c-.5.3-1 .5-1.5.7l1 1.5a15 15 0 0 0 4.5-2.3c.3-3.9-.5-7.3-2.5-10.3zM9.2 14.3c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7zm5.6 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7z"/></svg>`);
+      if (a.includes("youtube")) return wrap("linear-gradient(135deg,#ff0000,#b91c1c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M21 8.5a2.5 2.5 0 0 0-1.8-1.8C17.6 6.2 12 6.2 12 6.2s-5.6 0-7.2.5A2.5 2.5 0 0 0 3 8.5C2.5 10.1 2.5 12 2.5 12s0 1.9.5 3.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.2.5 7.2.5s5.6 0 7.2-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-3.5.5-3.5s0-1.9-.5-3.5zM10 14.8V9.2l5 2.8-5 2.8z"/></svg>`);
+      if (a.includes("amazon")) return wrap("linear-gradient(135deg,#232f3e,#111827)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><path d="M5 15.5c4.5 3 9.5 3 14 0" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 14.5l2.8.8-.8 2.6" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5c0-1.8 1.3-3 3-3s3 1 3 2.8v2.2m0-1.5c-.8-.5-3-.5-3.5 1-.4 1 .5 1.8 1.8 1.8 1 0 1.7-.6 1.7-1.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`);
+      if (a.includes("wechat")) return wrap("linear-gradient(135deg,#07c160,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 2 1.1 3.7 2.8 4.8L4 17.5l2.7-1.4c.9.3 1.8.4 2.8.4.3 0 .6 0 .9-.1-.2-.5-.3-1.1-.3-1.7 0-3 2.7-5.4 6.1-5.4h.7C16.2 6.3 13.2 4 9.5 4zm7.2 6.5c-3 0-5.4 2-5.4 4.5s2.4 4.5 5.4 4.5c.7 0 1.4-.1 2-.3l2 1.1-.6-1.8c1.2-.9 2-2.1 2-3.5 0-2.5-2.4-4.5-5.4-4.5z"/></svg>`);
+      if (a.includes("line")) return wrap("linear-gradient(135deg,#06c755,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.8.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1.1 1 .6 1.2-.5 6.4-3.8 8.7-6.5C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg>`);
+      if (a.includes("viber")) return wrap("linear-gradient(135deg,#7360f2,#5b46d9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2.5 5.8 2.5 10.8c0 2.9 1.4 5.4 3.8 7v3.4l3.2-1.8c.8.2 1.6.3 2.5.3 5.5 0 9.5-3.8 9.5-8.9S17.5 2 12 2zm4.2 12.3c-.4.7-1.4 1.3-2 1.3-.5 0-2.5-.6-4.4-2.5-1.9-1.9-2.5-3.9-2.5-4.4 0-.6.6-1.6 1.3-2 .4-.2.8-.1 1 .2l1.1 1.6c.2.3.2.7-.1 1l-.5.6c.4.8 1.2 1.6 2 2l.6-.5c.3-.3.7-.3 1-.1l1.6 1.1c.3.2.4.6.2 1z"/></svg>`);
+      if (a.includes("signal")) return wrap("linear-gradient(135deg,#3a76f0,#1d4ed8)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="rgba(255,255,255,0.2)"/></svg>`);
+      if (a.includes("openai") || a.includes("chatgpt")) return wrap("linear-gradient(135deg,#10a37f,#0d9488)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.2 3 4.5 4.5 0 0 1 2.8 6.5 4.5 4.5 0 0 1-4 6.5 4.5 4.5 0 0 1-7-1 4.5 4.5 0 0 1-3-6.5A4.5 4.5 0 0 1 7.8 6 4.5 4.5 0 0 1 12 3z"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>`);
+      if (a.includes("yango")) return wrap("linear-gradient(135deg,#ff1a1a,#b91c1c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M7 5l5 7 5-7M12 12v7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a.includes("taobao")) return wrap("linear-gradient(135deg,#ff5000,#ea580c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 9h14l-1.2 10H6.2L5 9z" fill="rgba(255,255,255,0.18)"/><path d="M9 9V7a3 3 0 0 1 6 0v2M9 13h6M12 11v6" stroke-linecap="round"/></svg>`);
+      if (a.includes("oneapi")) return wrap("linear-gradient(135deg,#06b6d4,#6366f1)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 7l-3 10" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a === "test" || a.includes("test")) return wrap("linear-gradient(135deg,#6366f1,#8b5cf6)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/><path d="M8.5 14h7" opacity="0.85"/></svg>`);
+      if (a.includes("grab")) return wrap("linear-gradient(135deg,#00b14f,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M16 9a5 5 0 1 0 0 6h-4v-2.5h5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+      if (a.includes("microsoft") || a.includes("outlook") || a.includes("hotmail")) return wrap("linear-gradient(135deg,#0f172a,#1e293b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24"><rect x="3" y="3" width="8.5" height="8.5" fill="#f25022"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="#7fba00"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="#ffb900"/></svg>`);
       const cols = ["linear-gradient(135deg,#3b82f6,#06b6d4)", "linear-gradient(135deg,#8b5cf6,#ec4899)", "linear-gradient(135deg,#10b981,#059669)", "linear-gradient(135deg,#f59e0b,#ef4444)", "linear-gradient(135deg,#6366f1,#3b82f6)"];
       let h = 0; for (let i = 0; i < a.length; i++) h = (h * 31 + a.charCodeAt(i)) % cols.length;
-      const abbr = String(appName || "SM").replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "SM";
-      return wrap(cols[h], abbr);
+      return wrap(cols[h], `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="rgba(255,255,255,0.16)"/><path d="M10 6h4M11 18h2" stroke-linecap="round"/><path d="M9 11.5l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
     }
     function renderLiveFeed() {
       const otps = liveDoc.live_otps || [];
@@ -2309,7 +2657,7 @@
       otps.forEach(o => { appCounts[o.app || "Other"] = (appCounts[o.app || "Other"] || 0) + 1; });
       let appHtml = `<button class="chip ${selectedAppFilter === 'ALL' ? 'active' : ''}" onclick="selectedAppFilter='ALL';renderLiveFeed()">All <span class="cnt">${otps.length}</span></button>`;
       Object.entries(appCounts).sort((a,b) => b[1]-a[1]).forEach(([app, cnt]) => {
-        appHtml += `<button class="chip ${selectedAppFilter === app ? 'active' : ''}" onclick="selectedAppFilter='${app.replace(/'/g,"\\'")}';renderLiveFeed()">${app} <span class="cnt">${cnt}</span></button>`;
+        appHtml += `<button class="chip ${selectedAppFilter === app ? 'active' : ''}" style="display:inline-flex;align-items:center;gap:5px;" onclick="selectedAppFilter='${app.replace(/'/g,"\\'")}';renderLiveFeed()">${getAppLogoHtml(app, 16)}<span>${app}</span><span class="cnt">${cnt}</span></button>`;
       });
       document.getElementById("appHitChips").innerHTML = appHtml;
       const q = (document.getElementById("liveSearch").value || "").toLowerCase();
@@ -2333,10 +2681,13 @@
       const totalRanges = apps.reduce((acc, a) => acc + ((ranges[a] || []).length), 0);
       const tp = document.getElementById("finderTotalPill");
       if (tp) tp.textContent = `${totalRanges} Ranges`;
-      let chipsHtml = `<button class="chip ${selectedFinderApp === 'ALL' ? 'active' : ''}" style="font-size:11px; padding:5px 10px;" onclick="selectedFinderApp='ALL';renderRangeFinder()">All Services <span class="cnt">${totalRanges}</span></button>`;
+      const allSvg = `<span style="width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>`;
+      const copySvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const sigSvg = `<span style="width:22px;height:22px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.3);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#38bdf8;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>`;
+      let chipsHtml = `<button class="chip ${selectedFinderApp === 'ALL' ? 'active' : ''}" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:5px 10px; border-radius:12px;" onclick="selectedFinderApp='ALL';renderRangeFinder()">${allSvg}<span>All Services</span><span class="cnt">${totalRanges}</span></button>`;
       apps.forEach(a => {
         const cnt = (ranges[a] || []).length;
-        chipsHtml += `<button class="chip ${selectedFinderApp === a ? 'active' : ''}" style="font-size:11px; padding:5px 10px;" onclick="selectedFinderApp='${a.replace(/'/g,"\\'")}';renderRangeFinder()">${a} <span class="cnt">${cnt}</span></button>`;
+        chipsHtml += `<button class="chip ${selectedFinderApp === a ? 'active' : ''}" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:5px 10px; border-radius:12px;" onclick="selectedFinderApp='${a.replace(/'/g,"\\'")}';renderRangeFinder()">${getAppLogoHtml(a, 18)}<span>${a}</span><span class="cnt">${cnt}</span></button>`;
       });
       document.getElementById("finderServiceChips").innerHTML = chipsHtml;
       const q = (document.getElementById("finderSearch").value || "").toLowerCase();
@@ -2348,15 +2699,15 @@
         if (!rList.length) return;
         const ac = accents[cIdx++ % accents.length];
         const appEsc = app.replace(/'/g, "\\'");
-        html += `<div class="card" style="border-left:3.5px solid ${ac}; background:linear-gradient(145deg, rgba(15,23,42,0.88), rgba(30,41,59,0.72)); box-shadow:0 6px 18px rgba(0,0,0,0.28);">
+        html += `<div class="card" style="border:1px solid ${ac}44; border-left:4px solid ${ac}; background:linear-gradient(145deg, rgba(15,23,42,0.92), rgba(30,41,59,0.78)); box-shadow:0 8px 22px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.06);">
           <div class="card-header" style="margin-bottom:10px;">
-            <span style="display:inline-flex; align-items:center; gap:9px; font-weight:900; font-size:16px; color:#fff;">${getAppLogoHtml(app, 28)}<span>${app}</span></span>
+            <span style="display:inline-flex; align-items:center; gap:10px; font-weight:900; font-size:16px; color:#fff;">${getAppLogoHtml(app, 30)}<span>${app}</span></span>
             <div style="display:flex; gap:6px; align-items:center;">
-              <span class="chip ok" style="padding:3px 9px; font-weight:800; background:${ac}22; border-color:${ac}66; color:#fff;">${rList.length} Ranges</span>
-              ${rList.length > 1 ? `<button class="copy-btn" style="border-color:${ac}66; color:#fff;" onclick="copyServiceRanges('${appEsc}')">📋 All</button>` : ""}
+              <span class="chip ok" style="padding:3px 10px; font-weight:800; background:${ac}22; border-color:${ac}66; color:#fff;">${rList.length} ${rList.length === 1 ? 'Range' : 'Ranges'}</span>
+              ${rList.length > 1 ? `<button class="copy-btn" style="display:inline-flex; align-items:center; gap:4px; border-color:${ac}66; color:#fff; background:${ac}22;" onclick="copyServiceRanges('${appEsc}')">${copySvg}<span>All</span></button>` : ""}
             </div>
           </div>
-          ${rList.map(r => `<div class="range-row" style="background:rgba(2,6,23,0.55); border-color:rgba(148,163,184,0.18); padding:10px 12px;"><span style="font-weight:800; font-size:13px; color:#e2e8f0;">📡 ${r}</span><button class="copy-btn" style="background:linear-gradient(135deg,#2563eb,#3b82f6); border:none; color:#fff; font-weight:800; box-shadow:0 2px 8px rgba(37,99,235,0.35); white-space:nowrap;" onclick="copyText('${r.replace(/'/g,"\\'")}')">📋 Copy</button></div>`).join("")}
+          ${rList.map(r => `<div class="range-row" style="background:rgba(2,6,23,0.62); border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; margin-bottom:7px;"><span style="display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:13px; color:#e2e8f0;">${sigSvg}<span>${r}</span></span><button class="copy-btn" style="display:inline-flex; align-items:center; gap:5px; background:linear-gradient(135deg,#2563eb,#3b82f6); border:none; color:#fff; font-weight:800; padding:6px 11px; border-radius:9px; box-shadow:0 2px 10px rgba(37,99,235,0.4); white-space:nowrap;" onclick="copyText('${r.replace(/'/g,"\\'")}')">${copySvg}<span>Copy</span></button></div>`).join("")}
         </div>`;
       });
       document.getElementById("finderList").innerHTML = html || `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">No matching ranges found.</div>`;
@@ -2436,12 +2787,16 @@
     function getPoolStats() {
       const rate = Number(liveDoc.usdt_bdt_rate || 130);
       const enabled = liveDoc.pool_target_enabled !== false;
-      const poolUsd = Number(liveDoc.pool_balance_usd || 0);
-      const poolBdt = Number(liveDoc.pool_balance_bdt || (poolUsd * rate));
-      const targetUsd = Number(liveDoc.pool_target_usd || 50);
-      const pct = Math.min(100, targetUsd > 0 ? (poolUsd / targetUsd) * 100 : 100);
+      const targetUsd = Math.max(0, Number(liveDoc.pool_target_usd || 50));
+      let poolUsd = Math.max(0, Number(liveDoc.pool_balance_usd || 0));
+      let poolBdt = Math.max(0, Number(liveDoc.pool_balance_bdt || (poolUsd * rate)));
+      if (enabled && targetUsd > 0) {
+        poolUsd = Math.min(targetUsd, poolUsd);
+        poolBdt = Math.min(targetUsd * rate, poolBdt);
+      }
+      const pct = Math.max(0, Math.min(100, targetUsd > 0 ? (poolUsd / targetUsd) * 100 : 100));
       const remUsd = Math.max(0, targetUsd - poolUsd);
-      const unlocked = !enabled || poolUsd >= targetUsd;
+      const unlocked = !enabled || (poolUsd + 0.001 >= targetUsd);
       return { enabled, poolUsd, poolBdt, targetUsd, pct, remUsd, unlocked };
     }
     function openPoolModal() {
@@ -2494,7 +2849,10 @@
       document.getElementById("wdHistoryList").innerHTML = userWithdrawals.length ? userWithdrawals.map(w => {
         const wUsd = (Number(w.amount || 0) / rate).toFixed(4);
         const wBdt = Number(w.amount || 0).toFixed(2);
-        return `<div class="meta-row" style="margin-bottom:8px;"><div><div style="font-weight:700;">🏦 ${w.method||""} — $${wUsd} <span style="font-size:11px; color:var(--muted);">(৳${wBdt})</span></div><div style="font-size:11px; color:var(--muted);">${w.number||w.id}</div></div><span class="chip ${w.status==='approved'?'ok':(w.status==='rejected'?'err':'')}">${(w.status||'pending').toUpperCase()}</span></div>`;
+        const stRaw = String(w.status || 'pending');
+        const stLbl = stRaw === 'pending_bot' ? 'PENDING' : (stRaw === 'rejected_pool_target' ? 'LOCKED (POOL)' : (stRaw === 'rejected_invalid' ? 'REJECTED' : stRaw.toUpperCase()));
+        const stCls = stRaw === 'approved' ? 'ok' : (stRaw.startsWith('rejected') ? 'err' : 'warn');
+        return `<div class="meta-row" style="margin-bottom:8px;"><div><div style="font-weight:700;">🏦 ${w.method||""} — $${wUsd} <span style="font-size:11px; color:var(--muted);">(৳${wBdt})</span></div><div style="font-size:11px; color:var(--muted);">${w.number||w.id}</div></div><span class="chip ${stCls}">${stLbl}</span></div>`;
       }).join("") : `<div style="font-size:12px; color:var(--muted);">No withdrawal history yet.</div>`;
     }
     async function submitWithdraw() {
@@ -2544,7 +2902,8 @@
     }
 
     function renderAdminAll() {
-      renderAdminDashboard(); renderAdminPending(); renderAdminUsers(); renderAdminUpload(); renderAdminPrices(); renderAdminBotControls(); renderAdminSystem();
+      applyBrandLogo();
+      renderAdminDashboard(); renderAdminPending(); renderAdminUsers(); renderAdminUpload(); renderAdminPrices(); renderAdminBotControls(); renderAdminSystem(); renderAdminWithdraws();
       document.getElementById("admWdStatTxt").textContent = liveDoc.withdraw_on !== false ? "ON" : "OFF";
       document.getElementById("admWdStatTxt").style.color = liveDoc.withdraw_on !== false ? "#6ee7b7" : "#fda4af";
       document.getElementById("admMinWdInput").value = liveDoc.min_withdraw || 10;
@@ -2666,7 +3025,7 @@
       document.getElementById("umUsersList").innerHTML = list.map(u => {
         const m = fmtMoney(u.balance || 0);
         const init = (u.first_name || "U")[0].toUpperCase();
-        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800;">${u.first_name||"User"}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
+        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800;">${u.first_name||"User"}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
       }).join("");
     }
 
@@ -2712,21 +3071,45 @@
       const _rBm = Number(liveDoc.usdt_bdt_rate || 130); document.getElementById("bmCurBal").textContent = `$${(Number(u.balance||0)/_rBm).toFixed(4)} (৳${Number(u.balance||0).toFixed(2)})`;
       document.getElementById("bmAmtInput").value = "";
       setBalMode(1);
+      updateBalPreview();
       openModal("balModal");
     }
     function setBalMode(m) {
       balModalMode = m;
       document.getElementById("bmAddBtn").className = m === 1 ? "act-btn g" : "act-btn";
       document.getElementById("bmSubBtn").className = m === -1 ? "act-btn r" : "act-btn";
+      const sb = document.getElementById("bmSetBtn");
+      if (sb) sb.className = m === 0 ? "act-btn b" : "act-btn";
+      updateBalPreview();
+    }
+    function calcBalModalTarget() {
+      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const u = allUsers.find(x => String(x.id) === String(balModalUid)) || {};
+      const curBdt = Math.max(0, Number(u.balance || 0));
+      const raw = document.getElementById("bmAmtInput").value;
+      const amtUsd = parseFloat(raw === "" ? "0" : raw);
+      const amtBdt = isNaN(amtUsd) ? 0 : Number((amtUsd * rate).toFixed(2));
+      let newBdt = curBdt;
+      if (balModalMode === 1) newBdt = curBdt + amtBdt;
+      else if (balModalMode === -1) newBdt = Math.max(0, curBdt - amtBdt);
+      else newBdt = Math.max(0, amtBdt);
+      newBdt = Number(newBdt.toFixed(2));
+      return { rate, curBdt, newBdt, delta: Number((newBdt - curBdt).toFixed(2)), amtUsd };
+    }
+    function updateBalPreview() {
+      const { rate, newBdt } = calcBalModalTarget();
+      const el = document.getElementById("bmPreviewTxt");
+      if (el) el.textContent = `New Balance: $${(newBdt / rate).toFixed(4)} (৳${newBdt.toFixed(2)})`;
     }
     async function confirmBalUpdate() {
-      const amt = parseFloat(document.getElementById("bmAmtInput").value || "0");
-      if (!amt || amt <= 0) return showToast("Enter valid amount");
-      const delta = Number((amt * Number(liveDoc.usdt_bdt_rate || 130)).toFixed(2)) * balModalMode;
-      const u = allUsers.find(x => String(x.id) === String(balModalUid));
-      const newBal = Math.max(0, Number(u.balance || 0) + delta);
-      await db.collection("users").doc(String(balModalUid)).set({ balance: newBal }, { merge: true });
-      await pushAdminAction({ type: "update_balance", target_uid: balModalUid, delta });
+      const raw = (document.getElementById("bmAmtInput").value || "").trim();
+      const amt = parseFloat(raw);
+      if (raw === "" || isNaN(amt) || amt < 0 || (balModalMode !== 0 && amt <= 0)) {
+        return showToast("Enter a valid amount");
+      }
+      const { newBdt, delta } = calcBalModalTarget();
+      await db.collection("users").doc(String(balModalUid)).set({ balance: newBdt }, { merge: true });
+      await pushAdminAction({ type: "set_user_balance", target_uid: balModalUid, new_balance: newBdt, delta });
       closeModal("balModal");
       showToast("Balance updated!");
     }
@@ -2803,6 +3186,36 @@
       closeModal("numModal");
       showToast(scope === "taken" ? "Taken numbers cleared!" : (scope === "otp" ? "OTP numbers cleared!" : "All numbers cleared!"));
     }
+    let _pendingResetAllScope = "taken";
+    function resetAllUsersNums(scope = "taken") {
+      _pendingResetAllScope = scope;
+      const isUnused = scope === "taken";
+      document.getElementById("racmTitle").textContent = isUnused ? "⏳ Reset All Unused Numbers?" : "✅ Reset All Used Numbers?";
+      const totalCnt = (allUsers || []).length;
+      document.getElementById("racmMsg").innerHTML = isUnused
+        ? `This will clear <b>Unused</b> numbers (and self-range limits) for all <b>${totalCnt}</b> users across both Mini App and Bot.`
+        : `This will clear <b>Used (OTP)</b> numbers history for all <b>${totalCnt}</b> users across both Mini App and Bot.`;
+      openModal("resetAllConfirmModal");
+    }
+    async function confirmResetAllUsersNums() {
+      const scope = _pendingResetAllScope || "taken";
+      const lbl = scope === "taken" ? "Unused" : "Used";
+      const btn = document.getElementById("racmConfirmBtn");
+      btn.disabled = true; btn.textContent = "⏳ Resetting...";
+      const upd = {};
+      if (scope === "taken" || scope === "both") { upd.my_numbers = []; upd.self_range_counts = {}; }
+      if (scope === "otp" || scope === "both") upd.otp_numbers = [];
+      try {
+        await Promise.all((allUsers || []).map(u => db.collection("users").doc(String(u.id)).set(upd, { merge: true })));
+        await pushAdminAction({ type: "reset_all_users_numbers", scope });
+        closeModal("resetAllConfirmModal");
+        showToast(`✅ All users' ${lbl} numbers reset!`);
+      } catch (e) {
+        showToast("❌ Reset failed: " + (e.message || e));
+      } finally {
+        btn.disabled = false; btn.textContent = "✓ Confirm Reset";
+      }
+    }
 
     async function toggleBanAdmin(uid, curBan) {
       await db.collection("users").doc(String(uid)).set({ banned: !curBan }, { merge: true });
@@ -2823,7 +3236,7 @@
       if (!q || !matches.length) { box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No user found for "${q}".</div>`; return; }
       const u = matches[0];
       const m = fmtMoney(u.balance || 0);
-      box.innerHTML = `<div class="card"><div class="card-header"><span>👤 ${u.first_name||"User"}</span><span class="code-pill">${u.id}</span></div><div class="stat-grid-2"><div class="stat-box b-green"><div class="stat-lbl">BALANCE</div><div class="stat-num" style="font-size:18px; color:#6ee7b7;">${m.bdt}</div></div><div class="stat-box b-blue"><div class="stat-lbl">TOTAL OTPS</div><div class="stat-num" style="font-size:18px;">${u.total_otps||0}</div></div></div><div class="meta-row"><span>Total Earned</span><b>৳${Number(u.total_earn||0).toFixed(2)}</b></div><div class="meta-row"><span>Total Withdrawn</span><b>৳${Number(u.total_withdrawn||0).toFixed(2)}</b></div><div class="meta-row"><span>Saved / OTP Numbers</span><b>${(u.my_numbers||[]).length} / ${(u.otp_numbers||[]).length}</b></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn b" onclick="openNumModal('${u.id}')">📱 View/Reset Numbers</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Message</button></div></div>`;
+      box.innerHTML = `<div class="card"><div class="card-header"><span>👤 ${u.first_name||"User"}</span><span class="code-pill">${u.id}</span></div><div class="stat-grid-2"><div class="stat-box b-green"><div class="stat-lbl">BALANCE</div><div class="stat-num" style="font-size:18px; color:#6ee7b7;">${m.bdt}</div></div><div class="stat-box b-blue"><div class="stat-lbl">TOTAL OTPS</div><div class="stat-num" style="font-size:18px;">${u.total_otps||0}</div></div></div><div class="meta-row"><span>Total Earned</span><b>৳${Number(u.total_earn||0).toFixed(2)}</b></div><div class="meta-row"><span>Total Withdrawn</span><b>৳${Number(u.total_withdrawn||0).toFixed(2)}</b></div><div class="meta-row"><span>Saved / OTP Numbers</span><b>${(u.my_numbers||[]).length} / ${(u.otp_numbers||[]).length}</b></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn b" onclick="openNumModal('${u.id}')">📱 View/Reset Numbers</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Message</button></div></div>`;
     }
 
     async function previewBatchFile() {
@@ -2909,12 +3322,16 @@
 
     async function toggleAdminWithdraw() {
       const newOn = liveDoc.withdraw_on === false;
+      liveDoc.withdraw_on = newOn;
+      renderAdminAll(); renderWithdrawals();
       await db.collection("settings").doc("miniapp_live").set({ withdraw_on: newOn }, { merge: true });
       await pushAdminAction({ type: "save_withdraw_settings", withdraw_on: newOn, min_withdraw: liveDoc.min_withdraw || 10 });
       showToast(`Withdraw: ${newOn ? 'ON' : 'OFF'}`);
     }
     async function saveAdminWdSettings() {
       const minW = parseFloat(document.getElementById("admMinWdInput").value || "10");
+      liveDoc.min_withdraw = minW;
+      renderAdminWithdraws(); renderWithdrawals();
       await db.collection("settings").doc("miniapp_live").set({ min_withdraw: minW }, { merge: true });
       await pushAdminAction({ type: "save_withdraw_settings", withdraw_on: liveDoc.withdraw_on !== false, min_withdraw: minW });
       showToast("Withdraw settings saved!");
@@ -2922,6 +3339,8 @@
     async function toggleAdminPoolTarget() {
       const newEn = liveDoc.pool_target_enabled === false;
       const curTgt = Number(liveDoc.pool_target_usd || 50);
+      liveDoc.pool_target_enabled = newEn;
+      renderAdminWithdraws(); renderWithdrawals(); renderAdminDashboard();
       await db.collection("settings").doc("miniapp_live").set({ pool_target_enabled: newEn }, { merge: true });
       await pushAdminAction({ type: "save_pool_target", enabled: newEn, target_usd: curTgt });
       showToast(`Pool Target: ${newEn ? 'ON' : 'OFF'}`);
@@ -2930,16 +3349,27 @@
       const tgt = parseFloat(document.getElementById("admPoolTargetInput").value || "50");
       if (isNaN(tgt) || tgt < 0) return showToast("Enter a valid target amount ($ USD)");
       const curEn = liveDoc.pool_target_enabled !== false;
+      liveDoc.pool_target_usd = tgt;
+      renderAdminWithdraws(); renderWithdrawals(); renderAdminDashboard();
       await db.collection("settings").doc("miniapp_live").set({ pool_target_usd: tgt }, { merge: true });
       await pushAdminAction({ type: "save_pool_target", enabled: curEn, target_usd: tgt });
       showToast(`Pool Target set to $${tgt.toFixed(2)}!`);
+    }
+    async function resetAdminPool() {
+      liveDoc.pool_balance_usd = 0; liveDoc.pool_balance_bdt = 0;
+      renderAdminWithdraws(); renderWithdrawals(); renderAdminDashboard();
+      await db.collection("settings").doc("miniapp_live").set({ pool_balance_usd: 0, pool_balance_bdt: 0 }, { merge: true });
+      await pushAdminAction({ type: "reset_pool_balance" });
+      showToast("🔄 Pool balance reset to $0.00!");
     }
     function renderAdminWithdraws() {
       const _ps = getPoolStats();
       const _sp = document.getElementById("admPoolStatPill");
       if (_sp) { _sp.textContent = _ps.enabled ? "ON" : "OFF"; _sp.className = "chip " + (_ps.enabled ? "ok" : "err"); }
+      const _tb = document.getElementById("admPoolToggleBtn");
+      if (_tb) { _tb.textContent = _ps.enabled ? "🔴 Turn OFF" : "🟢 Turn ON"; _tb.className = "act-btn " + (_ps.enabled ? "r" : "g"); }
       const _ct = document.getElementById("admPoolCurTxt");
-      if (_ct) _ct.textContent = `Current Pool: $${_ps.poolUsd.toFixed(4)} / $${_ps.targetUsd.toFixed(2)}`;
+      if (_ct) _ct.textContent = _ps.enabled ? `Current Pool: $${_ps.poolUsd.toFixed(4)} / $${_ps.targetUsd.toFixed(2)}` : `Pool Target OFF (Current: $${_ps.poolUsd.toFixed(4)})`;
       const _pi = document.getElementById("admPoolTargetInput");
       if (_pi && document.activeElement !== _pi) _pi.value = _ps.targetUsd;
       const counts = { ALL: allWithdrawals.length, pending: 0, approved: 0, rejected: 0 };
@@ -3131,6 +3561,13 @@
     }
 
     function renderAdminBotControls() {
+      const apiOn = liveDoc.api_system_on !== false;
+      const apiBtn = document.getElementById("bcTogApi");
+      const apiTxt = document.getElementById("bcTogApiTxt");
+      if (apiBtn && apiTxt) {
+        apiBtn.className = "chip " + (apiOn ? "ok" : "err");
+        apiTxt.textContent = apiOn ? "ON" : "OFF";
+      }
       const bc = liveDoc.bot_controls || {};
       const setTog = (id, lbl, val) => {
         const el = document.getElementById(id);
@@ -3169,6 +3606,18 @@
         }).join("") : `<div style="font-size:12px; color:var(--muted); text-align:center;">No active promo codes.</div>`;
       }
 
+      const approvedUsers = (allUsers || []).filter(u => u.api_enabled === true);
+      const cntEl = document.getElementById("bcApiApprovedCount");
+      if (cntEl) cntEl.textContent = `${approvedUsers.length} Approved`;
+      const apBox = document.getElementById("bcApiApprovedList");
+      if (apBox) {
+        apBox.innerHTML = approvedUsers.length ? approvedUsers.map(u => `
+          <div class="meta-row" style="margin-bottom:6px;">
+            <div><b>${u.first_name || "User"}</b> <span style="font-size:11px; color:var(--muted);">(<code>${u.id}</code>)</span></div>
+            <button class="act-btn r" onclick="toggleUserApiAdmin('${u.id}', true)">🔒 Revoke</button>
+          </div>`).join("") : `<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">No users approved yet. All users are locked.</div>`;
+      }
+
       const admins = Array.isArray(bc.admins) ? bc.admins : [];
       const aBox = document.getElementById("bcAdminList");
       if (aBox) {
@@ -3178,6 +3627,168 @@
             <button class="act-btn r" onclick="delBotAdminId('${aid}')">Remove</button>
           </div>`).join("") : `<div style="font-size:12px; color:var(--muted);">No admins loaded.</div>`;
       }
+    }
+    async function toggleUserApiAdmin(uid, curEnabled) {
+      const nextVal = !curEnabled;
+      const u = allUsers.find(x => String(x.id) === String(uid));
+      if (u) u.api_enabled = nextVal;
+      await db.collection("users").doc(String(uid)).set({ api_enabled: nextVal }, { merge: true });
+      await pushAdminAction({ type: "toggle_user_api", target_uid: uid, enabled: nextVal });
+      renderAdminBotControls();
+      if (typeof renderAdminUsers === "function") renderAdminUsers();
+      if (document.getElementById("admInfoQuery") && document.getElementById("admInfoQuery").value.trim()) runAdminUserSearch();
+      showToast(nextVal ? `✅ API Access Approved for ${uid}` : `🔒 API Access Locked for ${uid}`);
+    }
+    async function approveApiUserById() {
+      const inp = document.getElementById("bcApiApproveUid");
+      const uid = (inp.value || "").trim();
+      if (!/^\d+$/.test(uid)) return showToast("Enter a valid numeric Telegram User ID");
+      await toggleUserApiAdmin(uid, false);
+      inp.value = "";
+    }
+    async function toggleApiSystemAdmin() {
+      const newOn = liveDoc.api_system_on === false;
+      liveDoc.api_system_on = newOn;
+      renderAdminBotControls();
+      await db.collection("settings").doc("miniapp_live").set({ api_system_on: newOn }, { merge: true });
+      await pushAdminAction({ type: "toggle_api_system", enabled: newOn });
+      showToast(`User API System: ${newOn ? 'ON' : 'OFF'}`);
+    }
+    function getApiBaseProject() {
+      return (typeof FIREBASE_WEB_CONFIG !== "undefined" && FIREBASE_WEB_CONFIG.projectId) ? FIREBASE_WEB_CONFIG.projectId : "smsifyhub";
+    }
+    function buildApiJsonPayload(rawOtps) {
+      const usdtRate = Math.max(1, Number(liveDoc.usdt_bdt_rate || 130));
+      const list = Array.isArray(rawOtps) && rawOtps.length ? rawOtps.slice(0, 20) : [];
+      const data = list.length ? list.map((o, idx) => {
+        const rwUsd = Number(o.reward || 0) / usdtRate;
+        return {
+          id: 101 + idx,
+          app: o.app || "SMS",
+          range: o.range || "Global",
+          number: String(o.num || o.number || "").replace(/^\+/, ""),
+          otp_code: String(o.last_otp || o.otp_code || o.otp || ""),
+          message: String(o.msg || o.message || ""),
+          rate: Number.isFinite(rwUsd) ? rwUsd.toFixed(4) : "0.0000",
+          time: String(o.time || "")
+        };
+      }) : [{
+        id: 101,
+        app: "WhatsApp",
+        range: "Nepal DDOX MIX (H)",
+        number: "9779812345678",
+        otp_code: "482910",
+        message: "Your WhatsApp code: 482-910",
+        rate: "0.0100",
+        time: "2026-11-27 14:05:12"
+      }];
+      return {
+        status: "success",
+        total: list.length || 1,
+        data
+      };
+    }
+    function updateDrawerApiBadge() {
+      const b = document.getElementById("drawerApiBadge");
+      if (!b) return;
+      const ok = (liveDoc.api_system_on !== false) && ((userDoc.api_enabled === true) || isAdminUser()) && !userDoc.banned;
+      b.textContent = ok ? "🟢 API" : "🔒 Locked";
+      b.className = "chip " + (ok ? "ok" : "warn");
+    }
+    async function openApiModal() {
+      updateDrawerApiBadge();
+      const isApproved = (userDoc.api_enabled === true) || isAdminUser();
+      const sysOn = liveDoc.api_system_on !== false;
+      const apiOn = sysOn && isApproved && !userDoc.banned;
+      const lockedEl = document.getElementById("apiLockedBody");
+      const unlockedEl = document.getElementById("apiUnlockedBody");
+      if (!apiOn) {
+        if (lockedEl) lockedEl.classList.remove("hidden");
+        if (unlockedEl) unlockedEl.classList.add("hidden");
+        const uidEl = document.getElementById("apiLockedUid");
+        if (uidEl) uidEl.textContent = UID || "—";
+        const rsnEl = document.getElementById("apiLockedReason");
+        if (rsnEl) {
+          rsnEl.textContent = !sysOn
+            ? "The Developer API System is currently disabled by Admin."
+            : "API Access is locked by the Admin. Only approved users can view API keys and run external bots.";
+        }
+        openModal("apiModal");
+        return;
+      }
+      if (lockedEl) lockedEl.classList.add("hidden");
+      if (unlockedEl) unlockedEl.classList.remove("hidden");
+      let key = String(userDoc.api_key || "").trim();
+      if (!key) {
+        key = "smsify_" + Math.random().toString(16).slice(2, 12) + Math.random().toString(16).slice(2, 12);
+        userDoc.api_key = key;
+        if (db && UID) {
+          await db.collection("users").doc(UID).set({ api_key: key }, { merge: true });
+          await db.collection("miniapp_user_actions").add({ user_id: UID, type: "regen_my_api_key", processed: false, created_at: Date.now() });
+        }
+      }
+      const proj = getApiBaseProject();
+      const pill = document.getElementById("apiStatPill");
+      pill.textContent = "ACTIVE";
+      pill.className = "chip ok";
+      const feedUrl = `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/api_feeds/${key}`;
+      const reqUrl = `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/api_requests`;
+      document.getElementById("apiKeyInput").value = key;
+      document.getElementById("apiKeyDisplay").textContent = key;
+      document.getElementById("apiFeedUrlInput").value = feedUrl;
+      document.getElementById("apiFeedUrlDisplay").textContent = feedUrl;
+      document.getElementById("apiReqUrlInput").value = reqUrl;
+      const payload = buildApiJsonPayload(userDoc.otp_numbers || []);
+      document.getElementById("apiJsonPreviewBox").textContent = JSON.stringify(payload, null, 2);
+      openModal("apiModal");
+    }
+    async function testLiveOtpApi() {
+      const box = document.getElementById("apiJsonPreviewBox");
+      const url = document.getElementById("apiFeedUrlInput").value;
+      box.textContent = "⏳ Fetching live OTP response...";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const doc = await res.json();
+        const vals = doc?.fields?.otps?.arrayValue?.values || [];
+        const parsed = vals.map((item, idx) => {
+          const f = item?.mapValue?.fields || {};
+          return {
+            id: Number(f.id?.integerValue || (101 + idx)),
+            app: f.app?.stringValue || "SMS",
+            range: f.range?.stringValue || "Global",
+            number: (f.number?.stringValue || "").replace(/^\+/, ""),
+            otp_code: f.otp_code?.stringValue || f.otp?.stringValue || "",
+            message: f.message?.stringValue || "",
+            rate: f.rate?.stringValue || "0.0000",
+            time: f.time?.stringValue || ""
+          };
+        });
+        const out = { status: "success", total: parsed.length, data: parsed };
+        box.textContent = JSON.stringify(out, null, 2);
+        showToast("⚡ Live OTP Response Loaded!");
+      } catch (e) {
+        const fallback = buildApiJsonPayload(userDoc.otp_numbers || []);
+        box.textContent = JSON.stringify(fallback, null, 2);
+        showToast("Loaded local live preview");
+      }
+    }
+    function copyApiJsonResponse() {
+      const txt = document.getElementById("apiJsonPreviewBox").textContent || "";
+      copyText(txt);
+    }
+    async function regenMyApiKey() {
+      if (!db || !UID) return;
+      await db.collection("miniapp_user_actions").add({ user_id: UID, type: "regen_my_api_key", processed: false, created_at: Date.now() });
+      showToast("🔄 New API Key requested! Reopen in 2s.");
+      setTimeout(() => openApiModal(), 2000);
+    }
+    function copyApiPythonSample() {
+      const key = document.getElementById("apiKeyInput").value;
+      const feedUrl = document.getElementById("apiFeedUrlInput").value;
+      const reqUrl = document.getElementById("apiReqUrlInput").value;
+      const code = `import requests\n\nAPI_KEY = "${key}"\nENDPOINT_URL = "${feedUrl}"\nREQ_URL = "${reqUrl}"\n\ndef fetch_live_otps():\n    r = requests.get(ENDPOINT_URL, timeout=15).json().get("fields", {})\n    otps = r.get("otps", {}).get("arrayValue", {}).get("values", [])\n    results = []\n    for idx, item in enumerate(otps, 1):\n        f = item.get("mapValue", {}).get("fields", {})\n        results.append({\n            "id": int(f.get("id", {}).get("integerValue", 100 + idx)),\n            "app": f.get("app", {}).get("stringValue", "SMS"),\n            "range": f.get("range", {}).get("stringValue", ""),\n            "number": f.get("number", {}).get("stringValue", ""),\n            "otp_code": f.get("otp_code", {}).get("stringValue") or f.get("otp", {}).get("stringValue", ""),\n            "message": f.get("message", {}).get("stringValue", ""),\n            "rate": f.get("rate", {}).get("stringValue", "0.0000"),\n            "time": f.get("time", {}).get("stringValue", ""),\n        })\n    return {"status": "success", "total": len(results), "data": results}\n\nprint(fetch_live_otps())`;
+      copyText(code);
     }
     async function toggleBotCtrlSwitch(key) {
       const bc = Object.assign({}, liveDoc.bot_controls || {});
