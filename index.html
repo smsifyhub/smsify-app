@@ -2938,8 +2938,8 @@
 
     // ================= ADMIN CONSOLE LOGIC =================
     async function pushAdminAction(payload) {
-      if (!db) return;
-      await db.collection("miniapp_admin_actions").add(Object.assign({ processed: false, created_at: Date.now() }, payload));
+      if (!db) return null;
+      return await db.collection("miniapp_admin_actions").add(Object.assign({ processed: false, created_at: Date.now() }, payload));
     }
 
     function renderAdminAll() {
@@ -3306,15 +3306,32 @@
       const f = document.getElementById("batchFileInput").files[0];
       const svcName = (document.getElementById("batchServiceName").value || "WhatsApp").trim();
       const rName = document.getElementById("batchRangeName").value.trim();
-      const rateUsd = parseFloat(document.getElementById("batchRate").value || "0"); const rate = Number((rateUsd * Number(liveDoc.usdt_bdt_rate || 130)).toFixed(4));
+      const rateUsd = parseFloat(document.getElementById("batchRate").value || "0");
+      const rate = Number((rateUsd * Number(liveDoc.usdt_bdt_rate || 130)).toFixed(4));
       if (!f || !rName) return showToast("Select a file and enter Range Name");
       const txt = await f.text();
       const nums = txt.split(/\r?\n/).map(x => x.trim()).filter(x => x.length >= 6);
       if (!nums.length) return showToast("No valid numbers found in file");
-      await pushAdminAction({ type: "add_batch", name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate });
-      document.getElementById("batchRangeName").value = ""; document.getElementById("batchFileInput").value = "";
-      document.getElementById("filePreviewCount").classList.add("hidden");
-      showToast(`Uploaded ${nums.length} numbers!`);
+      const btn = document.querySelector('#atab-upload button[onclick="uploadBatchFromAdmin()"]');
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading & Syncing..."; }
+      try {
+        const ref = await pushAdminAction({ type: "add_batch", name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate });
+        document.getElementById("batchRangeName").value = ""; document.getElementById("batchFileInput").value = "";
+        document.getElementById("filePreviewCount").classList.add("hidden");
+        let synced = false;
+        if (ref && ref.get) {
+          for (let i = 0; i < 8; i++) {
+            await new Promise(r => setTimeout(r, 1000));
+            const snap = await ref.get();
+            if (snap.exists && snap.data().processed === true) { synced = true; break; }
+          }
+        }
+        showToast(synced ? `✅ Uploaded & synced ${nums.length} numbers!` : `⚠️ Queued (${nums.length} nums). Make sure Bot.py is running!`);
+      } catch (e) {
+        showToast("❌ Upload failed: " + (e.message || e));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "⊕ Add Batch File"; }
+      }
     }
     function setBatchTarget(t, btn) {
       uploadBatchTarget = t;
