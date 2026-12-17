@@ -1394,6 +1394,7 @@
         <button class="act-btn b" style="padding:10px;" onclick="resetUserNumsFromModal('otp')">🗑 Reset Used Only</button>
       </div>
       <button class="act-btn g" style="width:100%; padding:10px; margin-top:8px;" onclick="closeModal('numModal'); openAddNumModal(numModalUid);">➕ Add Numbers (50–1000+) to Profile</button>
+      <button class="act-btn a" style="width:100%; padding:10px; margin-top:8px;" onclick="resetUserLimitAdmin(numModalUid)">🔄 Reset 50-Number Limit Only</button>
       <button class="act-btn r" style="width:100%; padding:10px; margin-top:8px;" onclick="resetUserNumsFromModal('both')">🗑 Reset Both (All Numbers)</button>
     </div>
   </div>
@@ -3066,7 +3067,7 @@
       document.getElementById("umUsersList").innerHTML = list.map(u => {
         const m = fmtMoney(u.balance || 0);
         const init = (u.first_name || "U")[0].toUpperCase();
-        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800;">${u.first_name||"User"}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
+        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800;">${u.first_name||"User"}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn a" onclick="resetUserLimitAdmin('${u.id}')">🔄 Reset Limit</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
       }).join("");
     }
 
@@ -3217,6 +3218,16 @@
       if (!list.length) return showToast("No numbers to copy");
       copyText(list.join("\n"));
     }
+    async function resetUserLimitAdmin(uid) {
+      if (!uid) return;
+      const u = (allUsers || []).find(x => String(x.id) === String(uid));
+      if (u) u.self_range_counts = {};
+      if (String(UID) === String(uid)) userDoc.self_range_counts = {};
+      await db.collection("users").doc(String(uid)).set({ self_range_counts: {} }, { merge: true });
+      await pushAdminAction({ type: "reset_user_range_limit", target_uid: uid });
+      if (typeof renderGetNumberTab === "function") renderGetNumberTab();
+      showToast(`🔄 50-Number Limit Reset for ${uid}!`);
+    }
     async function resetUserNumsFromModal(scope = "both") {
       if (!numModalUid) return;
       const upd = {};
@@ -3277,7 +3288,7 @@
       if (!q || !matches.length) { box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No user found for "${q}".</div>`; return; }
       const u = matches[0];
       const m = fmtMoney(u.balance || 0);
-      box.innerHTML = `<div class="card"><div class="card-header"><span>👤 ${u.first_name||"User"}</span><span class="code-pill">${u.id}</span></div><div class="stat-grid-2"><div class="stat-box b-green"><div class="stat-lbl">BALANCE</div><div class="stat-num" style="font-size:18px; color:#6ee7b7;">${m.bdt}</div></div><div class="stat-box b-blue"><div class="stat-lbl">TOTAL OTPS</div><div class="stat-num" style="font-size:18px;">${u.total_otps||0}</div></div></div><div class="meta-row"><span>Total Earned</span><b>৳${Number(u.total_earn||0).toFixed(2)}</b></div><div class="meta-row"><span>Total Withdrawn</span><b>৳${Number(u.total_withdrawn||0).toFixed(2)}</b></div><div class="meta-row"><span>Saved / OTP Numbers</span><b>${(u.my_numbers||[]).length} / ${(u.otp_numbers||[]).length}</b></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn b" onclick="openNumModal('${u.id}')">📱 View/Reset Numbers</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Message</button></div></div>`;
+      box.innerHTML = `<div class="card"><div class="card-header"><span>👤 ${u.first_name||"User"}</span><span class="code-pill">${u.id}</span></div><div class="stat-grid-2"><div class="stat-box b-green"><div class="stat-lbl">BALANCE</div><div class="stat-num" style="font-size:18px; color:#6ee7b7;">${m.bdt}</div></div><div class="stat-box b-blue"><div class="stat-lbl">TOTAL OTPS</div><div class="stat-num" style="font-size:18px;">${u.total_otps||0}</div></div></div><div class="meta-row"><span>Total Earned</span><b>৳${Number(u.total_earn||0).toFixed(2)}</b></div><div class="meta-row"><span>Total Withdrawn</span><b>৳${Number(u.total_withdrawn||0).toFixed(2)}</b></div><div class="meta-row"><span>Saved / OTP Numbers</span><b>${(u.my_numbers||[]).length} / ${(u.otp_numbers||[]).length}</b></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn b" onclick="openNumModal('${u.id}')">📱 View/Reset Numbers</button><button class="act-btn a" onclick="resetUserLimitAdmin('${u.id}')">🔄 Reset Limit</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Message</button></div></div>`;
     }
 
     async function previewBatchFile() {
