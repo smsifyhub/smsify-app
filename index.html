@@ -1171,7 +1171,7 @@
           <span style="font-weight:900; font-size:13px; color:#7dd3fc;">📢 Live Announcement Banner</span>
           <button type="button" id="admAnnToggleBtn" class="chip ok" style="padding:3px 9px; font-size:10px;" onclick="toggleAdminAnnState()">● ON</button>
         </div>
-        <input id="admAnnText" class="search-box" style="margin-bottom:7px; font-size:12.5px;" placeholder="Type scrolling announcement text..." />
+        <input id="admAnnText" class="search-box" style="margin-bottom:7px; font-size:12.5px;" placeholder="Type scrolling announcement text..." oninput="this.dataset.dirty='1'" />
         <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
           <input id="admAnnImgUrl" class="search-box" style="margin-bottom:0; font-size:11.5px; flex:1;" placeholder="Image URL (optional)" />
           <label class="copy-btn" style="padding:8px 10px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">
@@ -2443,18 +2443,25 @@
       const txt = (document.getElementById("admAnnText")?.value || "").trim();
       const urlVal = (document.getElementById("admAnnImgUrl")?.value || "").trim();
       const imgVal = urlVal || admAnnDataUrl || "";
+      const annObj = { text: txt, img: imgVal, on: admAnnOnState, updated_at: Date.now() };
       const payload = {
-        miniapp_notice: txt,
+        miniapp_announcement: annObj,
+        miniapp_notice: admAnnOnState ? txt : "",
         miniapp_notice_img: imgVal,
         miniapp_notice_on: admAnnOnState
       };
+      liveDoc.miniapp_announcement = annObj;
       liveDoc.miniapp_notice = payload.miniapp_notice;
       liveDoc.miniapp_notice_img = payload.miniapp_notice_img;
       liveDoc.miniapp_notice_on = payload.miniapp_notice_on;
       try {
         await db.collection("settings").doc("miniapp_live").set(payload, { merge: true });
+        if (typeof pushAdminAction === "function") {
+          await pushAdminAction({ type: "set_notice", notice: payload.miniapp_notice });
+        }
         if (typeof renderAllUser === "function") renderAllUser();
-        showToast(admAnnOnState ? "📢 Announcement Published!" : "🔕 Announcement Hidden!");
+        const _at = document.getElementById("admAnnText"); if (_at) delete _at.dataset.dirty;
+        showToast(admAnnOnState ? "📢 Announcement Published & Synced!" : "🔕 Announcement Hidden!");
       } catch (e) {
         showToast("❌ Failed: " + (e.message || e));
       }
@@ -2627,9 +2634,12 @@
       }
 
       const nb = document.getElementById("noticeBanner");
-      const nText = String(liveDoc.miniapp_notice || "").trim();
-      const nImg = String(liveDoc.miniapp_notice_img || "").trim();
-      const nActive = liveDoc.miniapp_notice_on !== false && (nText || nImg);
+      const annData = (liveDoc.miniapp_announcement && typeof liveDoc.miniapp_announcement === "object") ? liveDoc.miniapp_announcement : null;
+      const nText = String(annData ? (annData.text || "") : (liveDoc.miniapp_notice || "")).trim();
+      const nImg = String(annData ? (annData.img || "") : (liveDoc.miniapp_notice_img || "")).trim();
+      const nActive = (annData ? annData.on !== false : liveDoc.miniapp_notice_on !== false) && Boolean(nText || nImg);
+      const aTxtInp = document.getElementById("admAnnText");
+      if (aTxtInp && document.activeElement !== aTxtInp && !aTxtInp.dataset.dirty) aTxtInp.value = nText;
       if (nb) {
         if (nActive) {
           const nt = document.getElementById("noticeText");
