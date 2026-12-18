@@ -1263,6 +1263,18 @@
         </div>
         <button type="button" class="primary-btn" style="padding:9px 12px; font-size:12.5px;" onclick="saveAdminAnnouncement()">🚀 Publish Announcement</button>
       </div>
+      <div class="card" style="padding:12px; border-color:rgba(168,85,247,0.38); background:linear-gradient(145deg,rgba(88,28,135,0.16),rgba(15,23,42,0.92)); margin-bottom:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px;">
+          <span style="font-weight:900; font-size:13px; color:#d8b4fe;">🔐 Lamix CLI Search Cookie</span>
+          <span id="admLamixCookieStatus" class="chip" style="padding:3px 9px; font-size:10px; color:#cbd5e1;">No Restart</span>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; margin-bottom:7px;">Paste the <code>Cookie:</code> value here and tap Save &amp; Load (no slash command or restart needed).</div>
+        <input id="admLamixCookieInp" type="password" class="search-box" style="margin-bottom:8px; font-size:12px;" placeholder="Paste Lamix Cookie value..." autocomplete="off" />
+        <div style="display:flex; gap:7px;">
+          <button type="button" class="primary-btn" style="flex:1; padding:9px 12px; font-size:12.5px;" onclick="saveAdminLamixCookie()">🔄 Save &amp; Load</button>
+          <button type="button" class="act-btn r" style="padding:9px 12px; font-size:12px;" onclick="clearAdminLamixCookie()">Clear</button>
+        </div>
+      </div>
       <div class="hero-grad hero-blue" style="flex-direction:column; align-items:stretch; gap:10px; box-shadow:0 8px 26px rgba(37,99,235,0.22);">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <div style="display:flex; align-items:center; gap:11px;">
@@ -4965,6 +4977,32 @@
                   <div style="color:#fdba74;">🇮🇳 ${ind} <span style="opacity:0.85;">IN</span></div>
                   <div style="color:#93c5fd;">🇵🇰 ${pk} <span style="opacity:0.85;">PK</span></div>
                 </div>`;
+    }
+
+    async function saveAdminLamixCookie() {
+      const inp = document.getElementById("admLamixCookieInp");
+      const st = document.getElementById("admLamixCookieStatus");
+      let val = (inp?.value || "").trim();
+      if (val.toLowerCase().startsWith("cookie:")) val = val.slice(7).trim();
+      if (val.length < 10) return showToast("⚠️ Paste valid Cookie value first");
+      try {
+        await pushAdminAction({ type: "set_lamix_cookie", cookie: val });
+        if (inp) inp.value = "";
+        if (st) { st.textContent = "● SENT"; st.className = "chip ok"; }
+        showToast("✅ Request sent! Bot is saving & testing...");
+      } catch (e) {
+        showToast("⚠️ Failed to send cookie");
+      }
+    }
+    async function clearAdminLamixCookie() {
+      const st = document.getElementById("admLamixCookieStatus");
+      try {
+        await pushAdminAction({ type: "clear_lamix_cookie" });
+        if (st) { st.textContent = "CLEARED"; st.className = "chip"; }
+        showToast("🗑 Cookie clear request sent");
+      } catch (e) {
+        showToast("⚠️ Failed to clear cookie");
+      }
     }
 
     // ===== LIVE GLOBAL CLI SEARCH =====
