@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SMSIFYHUB — Mini App</title>
+  <title>SMSify Hub — Mini App</title>
   <link rel="preconnect" href="https://telegram.org" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://flagcdn.com" crossorigin />
@@ -98,67 +98,180 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.55; }
     }
     .anim-in { animation: fadeUp 0.25s ease-out; }
 
     /* Topbar */
+    * { -webkit-tap-highlight-color: transparent; }
+    button, a, .drawer-item, .nav-btn, .menu-btn, .chip { touch-action: manipulation; }
     .topbar {
       position: sticky; top: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px;
-      background: rgba(9, 13, 23, 0.82);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(8,14,28,0.97) 0%, rgba(6,10,20,0.94) 100%);
+      border-bottom: 1px solid rgba(56,189,248,0.28);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(56,189,248,0.16);
+      contain: layout style;
     }
     .menu-btn {
       width: 38px; height: 38px; border-radius: 11px;
-      background: var(--card2); border: 1px solid var(--border);
-      color: var(--text); font-size: 18px; cursor: pointer;
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9));
+      border: 1px solid rgba(56,189,248,0.34);
+      color: #7dd3fc; font-size: 18px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.15s, border-color 0.2s;
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.08), inset 0 1px 0 rgba(255,255,255,0.08);
+      transition: transform 0.1s ease, border-color 0.12s ease;
     }
-    .menu-btn:active { transform: scale(0.94); }
+    .menu-btn:active { transform: scale(0.91); border-color: #38bdf8; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; letter-spacing: 0.5px; }
-    @keyframes logoPulse {
-      0%, 100% { box-shadow: 0 0 14px var(--glow), 0 0 28px var(--glow-soft), inset 0 0 10px var(--glow-soft); }
-      50% { box-shadow: 0 0 22px var(--glow), 0 0 40px var(--glow), inset 0 0 14px var(--glow); }
+    @keyframes logoSpin3D {
+      0%   { transform: perspective(260px) rotateY(0deg) rotateX(6deg) translateY(0px); }
+      25%  { transform: perspective(260px) rotateY(90deg) rotateX(0deg) translateY(-1.5px); }
+      50%  { transform: perspective(260px) rotateY(180deg) rotateX(-6deg) translateY(0px); }
+      75%  { transform: perspective(260px) rotateY(270deg) rotateX(0deg) translateY(1.5px); }
+      100% { transform: perspective(260px) rotateY(360deg) rotateX(6deg) translateY(0px); }
+    }
+    @keyframes logoRingOrbit {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
     .brand-icon {
       position: relative;
       width: 44px; height: 44px; border-radius: 50%;
       padding: 2.5px;
-      background: linear-gradient(135deg, var(--accent1), var(--accent2));
-      animation: logoPulse 2.8s ease-in-out infinite;
+      background: conic-gradient(from 0deg, #38bdf8, #6366f1, #ec4899, #10b981, #38bdf8);
       display: flex; align-items: center; justify-content: center; font-size: 18px;
-      overflow: hidden; flex-shrink: 0;
-      transition: background 0.35s ease;
+      flex-shrink: 0;
+      transform-style: preserve-3d;
+      animation: logoSpin3D 6.5s linear infinite;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55), 0 0 14px rgba(56,189,248,0.45), inset 0 1px 3px rgba(255,255,255,0.45);
+      will-change: transform;
+    }
+    .brand-icon::before {
+      content: "";
+      position: absolute;
+      inset: -3.5px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(56,189,248,0.9) 70deg, transparent 140deg, rgba(168,85,247,0.85) 250deg, transparent 320deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      animation: logoRingOrbit 2.8s linear infinite;
+      pointer-events: none;
+      will-change: transform;
     }
     .brand-icon::after {
       content: "";
       position: absolute;
-      inset: 2px;
+      inset: 2.5px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22), transparent 55%),
-                  linear-gradient(135deg, var(--accent1), var(--accent2));
-      mix-blend-mode: color;
-      opacity: 0.42;
+      background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 32%, transparent 62%),
+                  linear-gradient(145deg, rgba(255,255,255,0.16) 0%, transparent 45%, rgba(0,0,0,0.28) 100%);
       pointer-events: none;
+      z-index: 2;
     }
+    .brand-icon:active { animation-play-state: paused; }
     .brand-icon img {
       width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
-      filter: contrast(1.08) saturate(1.15);
+      position: relative; z-index: 1;
+      border: 1px solid rgba(255,255,255,0.22);
+      filter: contrast(1.08) saturate(1.16);
+      backface-visibility: visible;
     }
     .card { box-shadow: 0 8px 24px rgba(0,0,0,0.42), 0 0 16px var(--glow-soft); border-color: var(--border-glow); }
     .topbar { border-bottom-color: var(--border-glow); box-shadow: 0 4px 20px var(--glow-soft); }
     .bottom-nav { border-top-color: var(--border-glow); box-shadow: 0 -4px 22px var(--glow-soft); }
     .quick-tile { border-color: var(--border-glow); box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 12px var(--glow-soft); }
     .brand-text {
-      background: linear-gradient(90deg, #ffffff 30%, var(--accent2) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-hub {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    /* Animated Scrolling Announcement Banner */
+    @keyframes annScrollLoop {
+      0%   { transform: translate3d(100%, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+    .ann-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(79,70,229,0.22) 55%, rgba(236,72,153,0.16));
+      border: 1px solid rgba(56,189,248,0.45);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .ann-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(2,6,23,0.72);
+      border: 1px solid rgba(56,189,248,0.55);
+      color: #67e8f9;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .ann-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.38);
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.38);
+      cursor: pointer;
+    }
+    .ann-track {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .ann-marquee {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f0f9ff;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+      animation: annScrollLoop 14s linear infinite;
+      will-change: transform;
+    }
+    .ann-banner:active .ann-marquee { animation-play-state: paused; }
+    .ann-full-img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 11px;
+      margin-top: 8px;
+      border: 1px solid rgba(56,189,248,0.35);
+      display: block;
     }
     .admin-subpill {
       font-size: 9px; font-weight: 800; letter-spacing: 0.9px; color: #bae6fd;
@@ -188,7 +301,7 @@
 
     .container { padding: 14px; max-width: 600px; margin: 0 auto; }
     .card {
-      background: var(--card); backdrop-filter: blur(14px);
+      background: linear-gradient(155deg, rgba(13,21,38,0.96), rgba(9,14,26,0.95));
       border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
@@ -214,48 +327,80 @@
     .hero-emerald { background: linear-gradient(135deg, #047857, #10b981 60%, #06b6d4); }
     .hero-ico {
       width: 44px; height: 44px; border-radius: 13px;
-      background: rgba(255,255,255,0.2); backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
       display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;
     }
 
-    /* Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.72); backdrop-filter: blur(6px); z-index: 90; }
+    /* Drawer — GPU-Accelerated Digital Cyber Menu */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.78); z-index: 90;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 292px;
-      background: linear-gradient(180deg, #0b1326 0%, #060a14 100%);
-      border-right: 1px solid rgba(56,189,248,0.28);
-      box-shadow: 12px 0 38px rgba(0,0,0,0.65);
-      z-index: 100; padding: 16px 13px 22px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 292px; max-width: 86vw;
+      background:
+        linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(180deg, #070f21 0%, #050914 55%, #03060e 100%);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
+      border-right: 1px solid rgba(56,189,248,0.36);
+      box-shadow: 10px 0 32px rgba(0,0,0,0.72), inset -1px 0 0 rgba(56,189,248,0.18);
+      z-index: 100; padding: 15px 12px 22px; display: flex; flex-direction: column; gap: 4px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      transform: translate3d(-104%, 0, 0);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      contain: layout paint style;
     }
+    .drawer.open { transform: translate3d(0, 0, 0); }
     .drawer-sec {
-      font-size: 10px; font-weight: 900; color: #7dd3fc; letter-spacing: 1.1px;
-      margin: 13px 4px 5px; display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+      font-size: 9.5px; font-weight: 900; color: #38bdf8; letter-spacing: 1.35px;
+      margin: 12px 4px 5px; display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
     }
-    .drawer-sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(56,189,248,0.35), transparent); }
+    .drawer-sec::before {
+      content: ""; width: 5px; height: 5px; border-radius: 1px;
+      background: #38bdf8; box-shadow: 0 0 8px #38bdf8; flex-shrink: 0;
+    }
+    .drawer-sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(56,189,248,0.4), transparent); }
     .drawer-item {
+      position: relative;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px;
-      border-radius: 13px; color: #e2e8f0; font-size: 13px; font-weight: 700;
-      cursor: pointer; border: 1px solid rgba(148,163,184,0.1); background: rgba(15,23,42,0.52); text-align: left; width: 100%;
-      margin-bottom: 5px; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+      border-radius: 12px; color: #e2e8f0; font-size: 13px; font-weight: 700; letter-spacing: 0.15px;
+      cursor: pointer; border: 1px solid rgba(56,189,248,0.14);
+      background: linear-gradient(135deg, rgba(13,22,42,0.88), rgba(9,15,30,0.82));
+      text-align: left; width: 100%; margin-bottom: 4px;
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
-    .drawer-item:hover { border-color: rgba(56,189,248,0.4); background: rgba(30,41,59,0.75); }
+    .drawer-item:active { transform: scale(0.975); border-color: rgba(56,189,248,0.6); }
     .drawer-item .d-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .drawer-item .d-ico {
-      width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-      font-size: 14px; flex-shrink: 0; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25);
+      width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0; background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.3);
     }
     .drawer-item.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      border-color: rgba(125,211,252,0.65); color: #fff; box-shadow: 0 6px 18px rgba(14,165,233,0.35);
+      background: linear-gradient(135deg, rgba(2,132,199,0.92), rgba(37,99,235,0.92));
+      border-color: rgba(125,211,252,0.78); color: #fff;
+      box-shadow: 0 4px 14px rgba(14,165,233,0.32), inset 0 1px 0 rgba(255,255,255,0.22);
     }
-    .drawer-item.active .d-ico { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.35); }
+    .drawer-item.active::before {
+      content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px;
+      border-radius: 0 3px 3px 0; background: #7dd3fc; box-shadow: 0 0 8px #38bdf8;
+    }
+    .drawer-item.active .d-ico { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); }
 
     /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: rgba(9, 13, 23, 0.9); backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(8,14,28,0.97), rgba(5,8,16,0.99));
+      border-top: 1px solid rgba(56,189,248,0.28);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.45);
       display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 6px 8px;
+      contain: layout style;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
@@ -458,7 +603,7 @@
     .act-btn.a { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
 
     /* Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(5px); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.86); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #0f172a; border: 1px solid rgba(148,163,184,0.25); border-radius: 18px; width: 100%; max-width: 440px; padding: 16px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 45px rgba(0,0,0,0.6); }
     .dropdown-list { background: #1e293b; border: 1px solid var(--border); border-radius: 11px; max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
     .dropdown-item { padding: 9px 12px; font-size: 13px; border-bottom: 1px solid rgba(148,163,184,0.12); cursor: pointer; display: flex; align-items: center; gap: 8px; }
@@ -472,6 +617,18 @@
 
     .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid var(--accent1); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
     .toast.show { opacity: 1; }
+
+    /* Mobile WebView 60fps Boost */
+    html, body { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    .gw-card, .sms-card, .ch-feed-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 92px;
+      contain: layout style;
+    }
+    .card { contain: layout style; }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-icon, .brand-icon::before, .ann-marquee, .live-dot { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -481,7 +638,7 @@
     <div class="brand">
       <div class="brand-icon" id="brandIcon"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
       <div style="text-align:center;">
-        <div class="brand-text">SMSIFYHUB</div>
+        <div class="brand-text">SMSify <span class="brand-hub">Hub</span></div>
         <div id="adminBadgePill" class="admin-subpill hidden">ADMIN CONSOLE</div>
       </div>
     </div>
@@ -493,15 +650,15 @@
   </div>
 
   <!-- DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
-  <div id="drawer" class="drawer hidden">
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <div id="drawer" class="drawer">
     <!-- User Drawer -->
     <div id="userDrawerMenu">
       <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 11px; border-radius:14px; background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(59,130,246,0.1)); border:1px solid rgba(56,189,248,0.32); margin-bottom:10px;">
         <div class="brand" style="gap:9px;">
           <div class="brand-icon" id="drawerBrandIcon" style="box-shadow:0 0 14px var(--glow);"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
           <div>
-            <div class="brand-text" style="font-size:15px;">SMSIFYHUB</div>
+            <div class="brand-text" style="font-size:15.5px;">SMSify <span class="brand-hub">Hub</span></div>
             <div style="font-size:10px; color:#6ee7b7; font-weight:800;">● DIGITAL OTP HUB</div>
           </div>
         </div>
@@ -512,7 +669,7 @@
       <button class="drawer-item active" data-utab="profile" onclick="switchUserTab('profile')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#3b82f6,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="nav_profile_full">Profile &amp; Payments</span></span></button>
       <button class="drawer-item" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#0284c7); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span><span data-i18n="nav_getnum_full">Get Number</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">FAST</span></button>
       <button class="drawer-item" data-utab="live" onclick="switchUserTab('live')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></span><span data-i18n="nav_live_full">CLI LIVE (All OTPs)</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● LIVE</span></button>
-      <button class="drawer-item" data-utab="feed" onclick="switchUserTab('feed')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></span><span>Live Feed</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● NEW</span></button>
+      <button class="drawer-item" data-utab="feed" onclick="switchUserTab('feed')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></span><span data-i18n="nav_feed_full">Live Feed</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● NEW</span></button>
       <button class="drawer-item" data-utab="finder" onclick="switchUserTab('finder')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#3b82f6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="nav_finder_full">CLI Range Finder</span></span></button>
       <button class="drawer-item" data-utab="prices" onclick="switchUserTab('prices')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#22c55e,#16a34a); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span data-i18n="nav_prices_full">Gateway Price List</span></span></button>
       <button class="drawer-item" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#d97706); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="nav_withdraw_full">Withdraw</span></span></button>
@@ -587,8 +744,17 @@
 
   <!-- USER APP -->
   <div id="mainApp" class="container hidden">
-    <div id="noticeBanner" class="card hidden" style="background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(168,85,247,0.18)); border-color:rgba(96,165,250,0.45); padding:11px 14px; font-size:13px; display:flex; align-items:center; gap:9px;">
-      <span>📢</span><span id="noticeText" style="font-weight:600;"></span>
+    <div id="noticeBanner" class="hidden" style="margin-bottom:12px;">
+      <div class="ann-banner">
+        <span class="ann-badge">📢 LIVE</span>
+        <img id="noticeThumb" class="ann-thumb hidden" alt="Announcement" onclick="toggleNoticeImgExpand()" />
+        <div class="ann-track">
+          <div id="noticeMarquee" class="ann-marquee">
+            <span id="noticeText"></span>
+          </div>
+        </div>
+      </div>
+      <img id="noticeFullImg" class="ann-full-img hidden" alt="Announcement Banner" onclick="toggleNoticeImgExpand()" />
     </div>
 
     <!-- USER TAB 1: PROFILE -->
@@ -627,7 +793,7 @@
       <!-- Quick Actions -->
       <div class="quick-grid">
         <div class="quick-tile" onclick="switchUserTab('getnum')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div><div class="qt" data-i18n="qt_getnum">Get Number</div></div>
-        <div class="quick-tile" onclick="switchUserTab('feed')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></div><div class="qt">Live Feed</div></div>
+        <div class="quick-tile" onclick="switchUserTab('feed')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></div><div class="qt" data-i18n="nav_feed_full">Live Feed</div></div>
         <div class="quick-tile" onclick="switchUserTab('finder')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><div class="qt" data-i18n="qt_finder">Range Finder</div></div>
         <div class="quick-tile" onclick="switchUserTab('prices')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="qt" data-i18n="qt_rates">Rate Card</div></div>
         <div class="quick-tile" onclick="switchUserTab('withdraw')"><div class="qi" style="width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.35);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></div><div class="qt" data-i18n="qt_withdraw">Withdraw</div></div>
@@ -826,25 +992,25 @@
               <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.8" fill="#67e8f9"/></svg>
             </div>
             <div>
-              <div style="font-size:19px; font-weight:900; color:#fff; letter-spacing:0.3px; text-shadow:0 2px 8px rgba(0,0,0,0.25);">Live Feed</div>
-              <div style="font-size:11px; color:rgba(255,255,255,0.92); font-weight:700; letter-spacing:0.25px;">SMSIFY HUB · REAL-TIME STREAM</div>
+              <div data-i18n="feed_title" style="font-size:19px; font-weight:900; color:#fff; letter-spacing:0.3px; text-shadow:0 2px 8px rgba(0,0,0,0.25);">Live Feed</div>
+              <div data-i18n="feed_sub" style="font-size:11px; color:rgba(255,255,255,0.92); font-weight:700; letter-spacing:0.25px;">SMSIFY HUB · REAL-TIME STREAM</div>
             </div>
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <span id="liveFeedStatusPill" class="chip ok" style="padding:3px 10px; font-size:10px; font-weight:900; background:rgba(2,6,23,0.58); border-color:rgba(52,211,153,0.7); color:#6ee7b7; box-shadow:0 0 12px rgba(16,185,129,0.35);">● LIVE</span>
+            <span id="liveFeedStatusPill" data-i18n="feed_live" class="chip ok" style="padding:3px 10px; font-size:10px; font-weight:900; background:rgba(2,6,23,0.58); border-color:rgba(52,211,153,0.7); color:#6ee7b7; box-shadow:0 0 12px rgba(16,185,129,0.35);">● LIVE</span>
             <button class="copy-btn" style="display:inline-flex; align-items:center; gap:5px; background:rgba(2,6,23,0.48); border:1px solid rgba(255,255,255,0.38); color:#fff; font-size:10.5px; font-weight:800; padding:4px 10px; border-radius:9px;" onclick="loadLiveFeed(true)">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-              <span>Refresh</span>
+              <span data-i18n="feed_refresh">Refresh</span>
             </button>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; position:relative; z-index:1;">
           <div style="background:rgba(2,6,23,0.38); border:1px solid rgba(255,255,255,0.22); border-radius:11px; padding:7px 10px; display:flex; align-items:center; justify-content:space-between;">
-            <span style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:800; letter-spacing:0.4px;">MESSAGES</span>
+            <span style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:800; letter-spacing:0.4px;" data-i18n="feed_msgs">MESSAGES</span>
             <span id="liveFeedMsgCount" style="font-size:13.5px; font-weight:900; color:#67e8f9;">0</span>
           </div>
           <div style="background:rgba(2,6,23,0.38); border:1px solid rgba(255,255,255,0.22); border-radius:11px; padding:7px 10px; display:flex; align-items:center; justify-content:space-between;">
-            <span style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:800; letter-spacing:0.4px;">COUNTRIES</span>
+            <span style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:800; letter-spacing:0.4px;" data-i18n="feed_ctys">COUNTRIES</span>
             <span id="liveFeedCtyCount" style="font-size:13.5px; font-weight:900; color:#f9a8d4;">0</span>
           </div>
         </div>
@@ -852,7 +1018,7 @@
       <div class="card" style="background:linear-gradient(145deg,rgba(10,16,32,0.92),rgba(18,28,54,0.82)); border:1px solid rgba(56,189,248,0.28); box-shadow:0 8px 22px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.06); padding:11px 12px; margin-bottom:12px;">
         <div style="position:relative; margin-bottom:9px;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:11px; top:50%; transform:translateY(-50%); pointer-events:none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="liveFeedSearch" class="search-box" style="margin-bottom:0; padding-left:34px; background:rgba(2,6,23,0.72); border:1px solid rgba(56,189,248,0.3); border-radius:12px;" placeholder="Search app, country, OTP or message..." oninput="renderChannelLiveFeed()" />
+          <input id="liveFeedSearch" class="search-box" style="margin-bottom:0; padding-left:34px; background:rgba(2,6,23,0.72); border:1px solid rgba(56,189,248,0.3); border-radius:12px;" data-i18n-ph="feed_search_ph" placeholder="Search app, country, OTP or message..." oninput="renderChannelLiveFeed()" />
         </div>
         <div id="liveFeedCountryChips" class="chips" style="margin-bottom:0;"></div>
       </div>
@@ -864,14 +1030,14 @@
         <div style="display:flex; align-items:center; gap:11px;">
           <div class="hero-ico" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6" opacity="0.75"/></svg></div>
           <div>
-            <div style="font-size:17px; font-weight:900; letter-spacing:0.2px;">CLI Range Finder</div>
-            <div style="font-size:11px; opacity:0.9;">Search &amp; copy active CLI routes</div>
+            <div data-i18n="finder_title" style="font-size:17px; font-weight:900; letter-spacing:0.2px;">CLI Range Finder</div>
+            <div data-i18n="finder_sub" style="font-size:11px; opacity:0.9;">Search &amp; copy active CLI routes</div>
           </div>
         </div>
         <span id="finderTotalPill" class="chip ok" style="background:rgba(15,23,42,0.55); border-color:rgba(255,255,255,0.3); color:#fff; padding:5px 10px; font-size:11px; font-weight:800; white-space:nowrap;">0 Ranges</span>
       </div>
       <div class="card" style="padding:12px;">
-        <input id="finderSearch" class="search-box" style="margin-bottom:8px;" placeholder="🔍 Search service or range (e.g. WhatsApp, 1XBet...)" oninput="renderRangeFinder()" />
+        <input id="finderSearch" class="search-box" style="margin-bottom:8px;" data-i18n-ph="finder_search_ph" placeholder="🔍 Search service or range (e.g. WhatsApp, 1XBet...)" oninput="renderRangeFinder()" />
         <div id="finderServiceChips" class="chip-row"></div>
       </div>
       <div id="finderList"></div>
@@ -883,8 +1049,8 @@
         <div style="display:flex; align-items:center; gap:11px;">
           <div class="hero-ico" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></div>
           <div>
-            <div style="font-size:17px; font-weight:900; letter-spacing:0.2px;">Gateway Price List</div>
-            <div style="font-size:11px; opacity:0.9;">Live Global OTP &amp; Route Rates</div>
+            <div data-i18n="price_title" style="font-size:17px; font-weight:900; letter-spacing:0.2px;">Gateway Price List</div>
+            <div data-i18n="price_sub" style="font-size:11px; opacity:0.9;">Live Global OTP &amp; Route Rates</div>
           </div>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
@@ -893,7 +1059,7 @@
         </div>
       </div>
       <div class="card" style="padding:12px;">
-        <input id="priceSearch" class="search-box" style="margin-bottom:8px;" placeholder="🔍 Search country, ISO, code or route..." oninput="renderPriceList()" />
+        <input id="priceSearch" class="search-box" style="margin-bottom:8px;" data-i18n-ph="price_search_ph" placeholder="🔍 Search country, ISO, code or route..." oninput="renderPriceList()" />
         <div id="priceCountryChips" class="chip-row"></div>
       </div>
       <div id="priceList"></div>
@@ -902,11 +1068,11 @@
     <!-- USER TAB 5: WITHDRAW -->
     <div id="utab-withdraw" class="hidden anim-in">
       <div id="wdPausedBanner" class="pause-banner hidden">
-        <span>🔒</span><span>Withdraw system is temporarily paused by Admin.</span>
+        <span>🔒</span><span data-i18n="wd_paused">Withdraw system is temporarily paused by Admin.</span>
       </div>
       <div id="wdPoolBanner" class="card" style="padding:12px; border-color:rgba(59,130,246,0.45); background:linear-gradient(135deg,rgba(30,58,138,0.45),rgba(15,23,42,0.85)); cursor:pointer;" onclick="openPoolModal()">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-weight:800; font-size:13px;">👥 Global User Balance Target</span>
+          <span data-i18n="wd_pool_title" style="font-weight:800; font-size:13px;">👥 Global User Balance Target</span>
           <span id="wdPoolBadge" class="chip warn" style="padding:2px 8px; font-size:10px;">$0.00 / $50.00</span>
         </div>
         <div style="height:8px; border-radius:999px; background:rgba(15,23,42,0.8); overflow:hidden; margin-bottom:6px;">
@@ -918,7 +1084,7 @@
         <div style="display:flex; align-items:center; gap:12px;">
           <div class="hero-ico">💳</div>
           <div>
-            <div style="font-size:11px; opacity:0.85; font-weight:700; text-transform:uppercase;">Available Balance</div>
+            <div data-i18n="wd_avail_bal" style="font-size:11px; opacity:0.85; font-weight:700; text-transform:uppercase;">Available Balance</div>
             <div id="wdHeroUsd" style="font-size:24px; font-weight:900; line-height:1.15;">$0.0000</div>
             <div id="wdHeroBdt" style="font-size:11px; opacity:0.9; margin-top:2px;">≈ ৳0.00 BDT</div>
           </div>
@@ -927,8 +1093,8 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><span>💸 Request Withdrawal</span><span class="chip ok" style="padding:2px 8px; font-size:10px;">Instant Queue</span></div>
-        <span class="label">1. SELECT PAYMENT METHOD</span>
+        <div class="card-header"><span data-i18n="wd_req_title">💸 Request Withdrawal</span><span data-i18n="wd_instant" class="chip ok" style="padding:2px 8px; font-size:10px;">Instant Queue</span></div>
+        <span data-i18n="wd_sel_method" class="label">1. SELECT PAYMENT METHOD</span>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
           <button class="method-btn active" data-method="BKash" style="display:flex; align-items:center; justify-content:center; gap:7px; padding:11px 8px;" onclick="selectMethod('BKash', 'Enter bKash Personal Number (01XXXXXXXXX)')"><span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#e2136e,#b80d58);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(226,19,110,0.4);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4l8 5-3 7-5-12zm8 5l6-2-4 9-2-7zm-3 7l5 4-4-2-1-2z" fill="#fff"/></svg></span><span>bKash <small style="opacity:0.75;">(Personal)</small></span></button>
           <button class="method-btn" data-method="Nagad" style="display:flex; align-items:center; justify-content:center; gap:7px; padding:11px 8px;" onclick="selectMethod('Nagad', 'Enter Nagad Personal Number (01XXXXXXXXX)')"><span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#f7941d,#ed1c24);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(237,28,36,0.4);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M9 16V8l6 8V8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nagad <small style="opacity:0.75;">(Personal)</small></span></button>
@@ -940,8 +1106,8 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="label" style="margin-bottom:0;">2. ACCOUNT / WALLET DETAILS</span>
-          <span id="wdPersonalBadge" class="chip warn" style="padding:2px 8px; font-size:10px;">Personal Only</span>
+          <span data-i18n="wd_acc_lbl" class="label" style="margin-bottom:0;">2. ACCOUNT / WALLET DETAILS</span>
+          <span id="wdPersonalBadge" data-i18n="wd_personal" class="chip warn" style="padding:2px 8px; font-size:10px;">Personal Only</span>
         </div>
         <input id="wdAccount" class="search-box" placeholder="Enter bKash Personal Number (01XXXXXXXXX)" />
 
@@ -960,10 +1126,14 @@
           <button type="button" class="chip" style="font-size:11px; padding:4px 10px;" onclick="setWdQuickAmt(5)">$5.00</button>
         </div>
         <div id="wdBdtPreview" class="meta-row" style="margin-bottom:12px; padding:9px 12px; font-size:12px; color:#93c5fd; border-color:rgba(59,130,246,0.35);">💵 BDT Payout Equivalent: <b>৳0.00</b></div>
+        <div id="wdChargeNotice" style="display:flex; align-items:flex-start; gap:8px; margin-bottom:11px; padding:8px 11px; border-radius:11px; background:linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.85)); border:1px solid rgba(251,191,36,0.34); font-size:11.5px; line-height:1.45; color:#fde68a;">
+          <span style="flex-shrink:0; font-size:13px;">⚠️</span>
+          <span data-i18n-html="wd_fee_notice"><b style="color:#fbbf24;">Transfer Fee Applicable:</b> Standard payout/network charges apply and will be deducted from the withdrawal amount.</span>
+        </div>
         <button id="wdSubmitBtn" class="primary-btn" data-i18n="btn_wd_sub" onclick="submitWithdraw()">✈️ Submit Withdraw Request</button>
       </div>
       <div class="card">
-        <div class="card-header"><span>🕒 Withdrawal History (<span id="wdHistCount">0</span>)</span></div>
+        <div class="card-header"><span><span data-i18n="wd_hist_lbl">🕒 Withdrawal History</span> (<span id="wdHistCount">0</span>)</span></div>
         <div id="wdHistoryList"></div>
       </div>
     </div>
@@ -973,14 +1143,14 @@
       <div class="hero-grad hero-purple">
         <div class="hero-ico">🎧</div>
         <div>
-          <div style="font-size:17px; font-weight:800;">Live Support Chat</div>
-          <div style="font-size:12px; opacity:0.9;">Send a direct message to Admin—replies appear live</div>
+          <div data-i18n="sup_title" style="font-size:17px; font-weight:800;">Live Support Chat</div>
+          <div data-i18n="sup_sub" style="font-size:12px; opacity:0.9;">Send a direct message to Admin—replies appear live</div>
         </div>
       </div>
       <div class="chips" style="margin-bottom:10px;">
-        <button class="chip" onclick="sendQuickSupport('⏳ My withdraw is pending, please check.')">⏳ Withdraw Pending</button>
-        <button class="chip" onclick="sendQuickSupport('📱 I am having an issue with numbers.')">📱 Number Issue</button>
-        <button class="chip" onclick="sendQuickSupport('💲 I want to know about new rates.')">💲 Rate Inquiry</button>
+        <button class="chip" onclick="sendQuickSupport('⏳ My withdraw is pending, please check.')" data-i18n="sup_q1">⏳ Withdraw Pending</button>
+        <button class="chip" onclick="sendQuickSupport('📱 I am having an issue with numbers.')" data-i18n="sup_q2">📱 Number Issue</button>
+        <button class="chip" onclick="sendQuickSupport('💲 I want to know about new rates.')" data-i18n="sup_q3">💲 Rate Inquiry</button>
       </div>
       <div class="card">
         <div id="userChatBox" class="chat-box"></div>
@@ -996,6 +1166,25 @@
   <div id="adminApp" class="container hidden">
     <!-- ADMIN 1: DASHBOARD -->
     <div id="atab-dashboard" class="anim-in">
+      <div class="card" style="padding:12px; border-color:rgba(56,189,248,0.38); background:linear-gradient(145deg,rgba(14,165,233,0.12),rgba(15,23,42,0.92)); margin-bottom:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <span style="font-weight:900; font-size:13px; color:#7dd3fc;">📢 Live Announcement Banner</span>
+          <button type="button" id="admAnnToggleBtn" class="chip ok" style="padding:3px 9px; font-size:10px;" onclick="toggleAdminAnnState()">● ON</button>
+        </div>
+        <input id="admAnnText" class="search-box" style="margin-bottom:7px; font-size:12.5px;" placeholder="Type scrolling announcement text..." />
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
+          <input id="admAnnImgUrl" class="search-box" style="margin-bottom:0; font-size:11.5px; flex:1;" placeholder="Image URL (optional)" />
+          <label class="copy-btn" style="padding:8px 10px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">
+            🖼️ Upload
+            <input id="admAnnImgFile" type="file" accept="image/*" style="display:none;" onchange="handleAdmAnnFile(this)" />
+          </label>
+          <button type="button" class="act-btn r" style="padding:8px 9px; font-size:11px;" onclick="clearAdmAnnImage()">✕</button>
+        </div>
+        <div id="admAnnPreviewWrap" class="hidden" style="margin-bottom:8px;">
+          <img id="admAnnPreviewImg" style="max-height:70px; border-radius:9px; border:1px solid rgba(56,189,248,0.35);" alt="Preview" />
+        </div>
+        <button type="button" class="primary-btn" style="padding:9px 12px; font-size:12.5px;" onclick="saveAdminAnnouncement()">🚀 Publish Announcement</button>
+      </div>
       <div class="hero-grad hero-blue" style="flex-direction:column; align-items:stretch; gap:10px; box-shadow:0 8px 26px rgba(37,99,235,0.22);">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <div style="display:flex; align-items:center; gap:11px;">
@@ -1824,7 +2013,19 @@
         pay_mo: "Month", pay_mo_sub: "Earned from this month's OTPs",
         num_gen: "🧮 Number Generator", btn_sel_range: "⊕ Select Range", btn_gen_num: "⚡ Generate Number",
         btn_dl_txt: "⬇ Download Numbers (.TXT)", max50_hint: "⚠️ Max 50 numbers per range. Need 50+ (100/200/500/1000)? Contact Admin.",
-        wd_amt_lbl: "3. WITHDRAW AMOUNT ($ USD)", btn_wd_sub: "✈️ Submit Withdraw Request"
+        wd_amt_lbl: "3. WITHDRAW AMOUNT ($ USD)", btn_wd_sub: "✈️ Submit Withdraw Request",
+        nav_feed_full: "Live Feed",
+        feed_title: "Live Feed", feed_sub: "SMSIFY HUB · REAL-TIME STREAM", feed_live: "● LIVE", feed_refresh: "Refresh",
+        feed_msgs: "MESSAGES", feed_ctys: "COUNTRIES", feed_search_ph: "Search app, country, OTP or message...",
+        finder_title: "CLI Range Finder", finder_sub: "Search & copy active CLI routes", finder_search_ph: "🔍 Search service or range (e.g. WhatsApp, 1XBet...)",
+        price_title: "Gateway Price List", price_sub: "Live Global OTP & Route Rates", price_search_ph: "🔍 Search country, ISO, code or route...",
+        wd_paused: "Withdraw system is temporarily paused by Admin.", wd_pool_title: "👥 Global User Balance Target",
+        wd_avail_bal: "Available Balance", wd_req_title: "💸 Request Withdrawal", wd_instant: "Instant Queue",
+        wd_sel_method: "1. SELECT PAYMENT METHOD", wd_acc_lbl: "2. ACCOUNT / WALLET DETAILS", wd_personal: "Personal Only",
+        wd_fee_notice: '<b style="color:#fbbf24;">Transfer Fee Applicable:</b> Standard payout/network charges apply and will be deducted from the withdrawal amount.',
+        wd_hist_lbl: "🕒 Withdrawal History",
+        sup_title: "Live Support Chat", sup_sub: "Send a direct message to Admin—replies appear live",
+        sup_q1: "⏳ Withdraw Pending", sup_q2: "📱 Number Issue", sup_q3: "💲 Rate Inquiry"
       },
       bn: {
         _label: "🇧🇩 বাংলা", lang_sec: "🌐 ভাষা নির্বাচন করুন",
@@ -1841,7 +2042,19 @@
         pay_mo: "মাসিক", pay_mo_sub: "এই মাসের OTP থেকে আয়",
         num_gen: "🧮 নাম্বার জেনারেটর", btn_sel_range: "⊕ রেঞ্জ সিলেক্ট করুন", btn_gen_num: "⚡ নাম্বার জেনারেট করুন",
         btn_dl_txt: "⬇ ডাউনলোড (.TXT বটে পাঠান)", max50_hint: "⚠️ প্রতি রেঞ্জে সর্বোচ্চ ৫০টি নেওয়া যাবে। ৫০+ (১০০/২০০/৫০০/১০০০) লাগলে অ্যাডমিনকে বলুন।",
-        wd_amt_lbl: "৩. উইথড্র অ্যামাউন্ট ($ ডলার)", btn_wd_sub: "✈️ উইথড্র রিকোয়েস্ট পাঠান"
+        wd_amt_lbl: "৩. উইথড্র অ্যামাউন্ট ($ ডলার)", btn_wd_sub: "✈️ উইথড্র রিকোয়েস্ট পাঠান",
+        nav_feed_full: "লাইভ ফিড",
+        feed_title: "লাইভ ফিড", feed_sub: "SMSIFY HUB · রিয়েল-টাইম স্ট্রিম", feed_live: "● লাইভ", feed_refresh: "রিফ্রেশ",
+        feed_msgs: "মেসেজ", feed_ctys: "দেশ", feed_search_ph: "অ্যাপ, দেশ, OTP বা মেসেজ খুঁজুন...",
+        finder_title: "CLI রেঞ্জ ফাইন্ডার", finder_sub: "সক্রিয় CLI রুট খুঁজুন ও কপি করুন", finder_search_ph: "🔍 সার্ভিস বা রেঞ্জ খুঁজুন (যেমন WhatsApp, 1XBet...)",
+        price_title: "গেটওয়ে প্রাইস লিস্ট", price_sub: "লাইভ গ্লোবাল OTP ও রুট রেট", price_search_ph: "🔍 দেশ, ISO, কোড বা রুট খুঁজুন...",
+        wd_paused: "অ্যাডমিন সাময়িকভাবে উইথড্র সিস্টেম বন্ধ রেখেছেন।", wd_pool_title: "👥 গ্লোবাল ইউজার ব্যালেন্স টার্গেট",
+        wd_avail_bal: "উপলব্ধ ব্যালেন্স", wd_req_title: "💸 উইথড্র রিকোয়েস্ট", wd_instant: "ইনস্ট্যান্ট কিউ",
+        wd_sel_method: "১. পেমেন্ট মেথড নির্বাচন করুন", wd_acc_lbl: "২. অ্যাকাউন্ট / ওয়ালেট তথ্য", wd_personal: "শুধু পার্সোনাল",
+        wd_fee_notice: '<b style="color:#fbbf24;">ট্রান্সফার চার্জ প্রযোজ্য:</b> টাকা পাঠানোর সাধারণ/নেটওয়ার্ক চার্জ উইথড্র অ্যামাউন্ট থেকে কাটা হবে।',
+        wd_hist_lbl: "🕒 উইথড্র হিস্ট্রি",
+        sup_title: "লাইভ সাপোর্ট চ্যাট", sup_sub: "অ্যাডমিনকে সরাসরি মেসেজ পাঠান—উত্তর লাইভ দেখা যাবে",
+        sup_q1: "⏳ উইথড্র পেন্ডিং", sup_q2: "📱 নাম্বার সমস্যা", sup_q3: "💲 রেট জানতে চাই"
       },
       hi: {
         _label: "🇮🇳 हिन्दी", lang_sec: "🌐 भाषा चुनें",
@@ -1858,7 +2071,19 @@
         pay_mo: "महीना", pay_mo_sub: "इस महीने के OTP से कमाई",
         num_gen: "🧮 नंबर जनरेटर", btn_sel_range: "⊕ रेंज चुनें", btn_gen_num: "⚡ नंबर जनरेट करें",
         btn_dl_txt: "⬇ डाउनलोड (.TXT बॉट में भेजें)", max50_hint: "⚠️ प्रति रेंज अधिकतम 50 नंबर। 50+ (100/200/500/1000) के लिए एडमिन से संपर्क करें।",
-        wd_amt_lbl: "3. निकासी राशि ($ USD)", btn_wd_sub: "✈️ निकासी अनुरोध भेजें"
+        wd_amt_lbl: "3. निकासी राशि ($ USD)", btn_wd_sub: "✈️ निकासी अनुरोध भेजें",
+        nav_feed_full: "लाइव फ़ीड",
+        feed_title: "लाइव फ़ीड", feed_sub: "SMSIFY HUB · रीयल-टाइम स्ट्रीम", feed_live: "● लाइव", feed_refresh: "रिफ्रेश",
+        feed_msgs: "संदेश", feed_ctys: "देश", feed_search_ph: "ऐप, देश, OTP या संदेश खोजें...",
+        finder_title: "CLI रेंज फ़ाइंडर", finder_sub: "सक्रिय CLI रूट खोजें और कॉपी करें", finder_search_ph: "🔍 सेवा या रेंज खोजें (जैसे WhatsApp, 1XBet...)",
+        price_title: "गेटवे मूल्य सूची", price_sub: "लाइव ग्लोबल OTP और रूट रेट", price_search_ph: "🔍 देश, ISO, कोड या रूट खोजें...",
+        wd_paused: "एडमिन ने निकासी सिस्टम अस्थायी रूप से रोका है।", wd_pool_title: "👥 ग्लोबल यूज़र बैलेंस लक्ष्य",
+        wd_avail_bal: "उपलब्ध बैलेंस", wd_req_title: "💸 निकासी अनुरोध", wd_instant: "इंस्टेंट कतार",
+        wd_sel_method: "1. भुगतान माध्यम चुनें", wd_acc_lbl: "2. अकाउंट / वॉलेट विवरण", wd_personal: "केवल पर्सनल",
+        wd_fee_notice: '<b style="color:#fbbf24;">ट्रांसफर शुल्क लागू:</b> सामान्य पेआउट/नेटवर्क शुल्क निकासी राशि से काटा जाएगा।',
+        wd_hist_lbl: "🕒 निकासी इतिहास",
+        sup_title: "लाइव सपोर्ट चैट", sup_sub: "एडमिन को सीधे संदेश भेजें—जवाब लाइव दिखेंगे",
+        sup_q1: "⏳ निकासी लंबित", sup_q2: "📱 नंबर समस्या", sup_q3: "💲 रेट जानकारी"
       },
       ur: {
         _label: "🇵🇰 اردو", lang_sec: "🌐 زبان منتخب کریں",
@@ -1875,7 +2100,19 @@
         pay_mo: "مہینہ", pay_mo_sub: "اس مہینے کے OTP سے کمائی",
         num_gen: "🧮 نمبر جنریٹر", btn_sel_range: "⊕ رینج منتخب کریں", btn_gen_num: "⚡ نمبر جنریٹ کریں",
         btn_dl_txt: "⬇ ڈاؤن لوڈ (.TXT بوٹ میں بھیجیں)", max50_hint: "⚠️ فی رینج زیادہ سے زیادہ 50 نمبر۔ 50+ (100/200/500/1000) کے لیے ایڈمن سے رابطہ کریں۔",
-        wd_amt_lbl: "3. رقم نکلوانے کی مقدار ($ USD)", btn_wd_sub: "✈️ رقم نکلوانے کی درخواست بھیجیں"
+        wd_amt_lbl: "3. رقم نکلوانے کی مقدار ($ USD)", btn_wd_sub: "✈️ رقم نکلوانے کی درخواست بھیجیں",
+        nav_feed_full: "لائیو فیڈ",
+        feed_title: "لائیو فیڈ", feed_sub: "SMSIFY HUB · رئیل ٹائم اسٹریم", feed_live: "● لائیو", feed_refresh: "ریفریش",
+        feed_msgs: "پیغامات", feed_ctys: "ممالک", feed_search_ph: "ایپ، ملک، OTP یا پیغام تلاش کریں...",
+        finder_title: "CLI رینج فائنڈر", finder_sub: "فعال CLI روٹس تلاش اور کاپی کریں", finder_search_ph: "🔍 سروس یا رینج تلاش کریں (مثلاً WhatsApp, 1XBet...)",
+        price_title: "گیٹ وے پرائس لسٹ", price_sub: "لائیو گلوبل OTP اور روٹ ریٹس", price_search_ph: "🔍 ملک، ISO، کوڈ یا روٹ تلاش کریں...",
+        wd_paused: "ایڈمن نے عارضی طور پر رقم نکلوانے کا نظام روکا ہوا ہے۔", wd_pool_title: "👥 گلوبل یوزر بیلنس ٹارگٹ",
+        wd_avail_bal: "دستیاب بیلنس", wd_req_title: "💸 رقم نکلوانے کی درخواست", wd_instant: "فوری قطار",
+        wd_sel_method: "1. ادائیگی کا طریقہ منتخب کریں", wd_acc_lbl: "2. اکاؤنٹ / والٹ تفصیلات", wd_personal: "صرف پرسنل",
+        wd_fee_notice: '<b style="color:#fbbf24;">ٹرانسفر فیس لاگو:</b> معیاری ادائیگی/نیٹ ورک چارجز نکالی جانے والی رقم سے منہا کیے جائیں گے۔',
+        wd_hist_lbl: "🕒 نکالنے کی تاریخ",
+        sup_title: "لائیو سپورٹ چیٹ", sup_sub: "ایڈمن کو براہِ راست پیغام بھیجیں—جواب لائیو آئے گا",
+        sup_q1: "⏳ رقم زیرِ التوا", sup_q2: "📱 نمبر مسئلہ", sup_q3: "💲 ریٹ معلوم کریں"
       }
     };
     let curLang = localStorage.getItem("smsify_lang") || "en";
@@ -1887,6 +2124,14 @@
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (dict[k]) el.setAttribute("placeholder", dict[k]);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
       });
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
       const topBtn = document.getElementById("langTopBtn");
@@ -1901,7 +2146,7 @@
     (function initLangSilent(){
       if (!I18N[curLang]) curLang = "en";
       const dict = I18N[curLang];
-      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; }); document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.getAttribute("data-i18n-ph"); if (dict[k]) el.setAttribute("placeholder", dict[k]); }); document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); if (dict[k]) el.innerHTML = dict[k]; });
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
       const topBtn = document.getElementById("langTopBtn");
       if (topBtn) topBtn.textContent = dict._label;
@@ -2151,9 +2396,76 @@
       if (soundAlertOn) playChime();
     }
 
+    let admAnnOnState = true;
+    let admAnnDataUrl = "";
+    function toggleNoticeImgExpand() {
+      const fi = document.getElementById("noticeFullImg");
+      if (fi && fi.src) fi.classList.toggle("hidden");
+    }
+    function toggleAdminAnnState() {
+      admAnnOnState = !admAnnOnState;
+      const b = document.getElementById("admAnnToggleBtn");
+      if (b) {
+        b.textContent = admAnnOnState ? "● ON" : "○ OFF";
+        b.className = "chip " + (admAnnOnState ? "ok" : "warn");
+      }
+    }
+    function handleAdmAnnFile(inp) {
+      const f = inp && inp.files && inp.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 520;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          admAnnDataUrl = c.toDataURL("image/jpeg", 0.72);
+          document.getElementById("admAnnImgUrl").value = "";
+          const pv = document.getElementById("admAnnPreviewImg");
+          const wrap = document.getElementById("admAnnPreviewWrap");
+          if (pv && wrap) { pv.src = admAnnDataUrl; wrap.classList.remove("hidden"); }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(f);
+    }
+    function clearAdmAnnImage() {
+      admAnnDataUrl = "";
+      const u = document.getElementById("admAnnImgUrl"); if (u) u.value = "";
+      const fi = document.getElementById("admAnnImgFile"); if (fi) fi.value = "";
+      const wrap = document.getElementById("admAnnPreviewWrap"); if (wrap) wrap.classList.add("hidden");
+    }
+    async function saveAdminAnnouncement() {
+      const txt = (document.getElementById("admAnnText")?.value || "").trim();
+      const urlVal = (document.getElementById("admAnnImgUrl")?.value || "").trim();
+      const imgVal = urlVal || admAnnDataUrl || "";
+      const payload = {
+        miniapp_notice: txt,
+        miniapp_notice_img: imgVal,
+        miniapp_notice_on: admAnnOnState
+      };
+      liveDoc.miniapp_notice = payload.miniapp_notice;
+      liveDoc.miniapp_notice_img = payload.miniapp_notice_img;
+      liveDoc.miniapp_notice_on = payload.miniapp_notice_on;
+      try {
+        await db.collection("settings").doc("miniapp_live").set(payload, { merge: true });
+        if (typeof renderAllUser === "function") renderAllUser();
+        showToast(admAnnOnState ? "📢 Announcement Published!" : "🔕 Announcement Hidden!");
+      } catch (e) {
+        showToast("❌ Failed: " + (e.message || e));
+      }
+    }
     function toggleDrawer(show) {
-      document.getElementById("drawer").classList.toggle("hidden", !show);
-      document.getElementById("drawerBackdrop").classList.toggle("hidden", !show);
+      const d = document.getElementById("drawer");
+      const b = document.getElementById("drawerBackdrop");
+      const open = Boolean(show);
+      d.classList.toggle("open", open);
+      b.classList.toggle("open", open);
+      d.setAttribute("aria-hidden", open ? "false" : "true");
     }
     function toggleAdminMode() {
       if (!isAdminUser()) return;
@@ -2183,8 +2495,7 @@
       document.querySelectorAll("[data-utab]").forEach(el => el.classList.toggle("active", el.dataset.utab === tab));
       toggleDrawer(false);
       if (tab === "feed") {
-        loadLiveFeed(false);
-        startLiveFeedAutoRefresh();
+        requestAnimationFrame(() => { loadLiveFeed(false); startLiveFeedAutoRefresh(); });
       } else {
         stopLiveFeedAutoRefresh();
       }
@@ -2316,8 +2627,22 @@
       }
 
       const nb = document.getElementById("noticeBanner");
-      if (liveDoc.miniapp_notice) { document.getElementById("noticeText").textContent = liveDoc.miniapp_notice; nb.classList.remove("hidden"); }
-      else nb.classList.add("hidden");
+      const nText = String(liveDoc.miniapp_notice || "").trim();
+      const nImg = String(liveDoc.miniapp_notice_img || "").trim();
+      const nActive = liveDoc.miniapp_notice_on !== false && (nText || nImg);
+      if (nb) {
+        if (nActive) {
+          const nt = document.getElementById("noticeText");
+          const th = document.getElementById("noticeThumb");
+          const fi = document.getElementById("noticeFullImg");
+          if (nt) nt.textContent = nText || "📢 New Update from SMSify Hub";
+          if (th) { if (nImg) { th.src = nImg; th.classList.remove("hidden"); } else th.classList.add("hidden"); }
+          if (fi) { if (nImg) { fi.src = nImg; } else { fi.classList.add("hidden"); } }
+          nb.classList.remove("hidden");
+        } else {
+          nb.classList.add("hidden");
+        }
+      }
 
       renderProfile(); renderGetNumberTab(); renderLiveFeed(); renderRangeFinder(); renderPriceList(); renderWithdrawals();
       if (isAdm && adminStreamsLoaded) renderAdminAll();
