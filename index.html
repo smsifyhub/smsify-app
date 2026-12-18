@@ -2938,7 +2938,6 @@
       });
       if (selectedPriceCountry !== "ALL" && !cCounts[selectedPriceCountry]) selectedPriceCountry = "ALL";
       const allFlagSvg = `<span style="width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#6366f1);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.4);"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>`;
-      window._lastChFeedFiltered = filtered;
       const copySvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
       const sigSvg = `<span style="width:20px;height:20px;border-radius:6px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.3);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#38bdf8;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>`;
       const chipBox = document.getElementById("priceCountryChips");
@@ -3550,6 +3549,60 @@
         return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div><span class="panel-tag">#${i+1}</span> <span class="panel-tag">${svcTxt}</span> <span class="panel-tag">${tgtLbl}</span><span style="font-size:11px; color:var(--muted);">${fnameTxt}</span><div style="font-weight:800; font-size:15px; margin-top:6px;">${titleTxt}</div><div style="display:flex; gap:6px; margin-top:6px;"><span class="chip ok" style="padding:2px 8px; font-size:11px;">📱 ${b.count}</span><span class="chip warn" style="padding:2px 8px; font-size:11px;">🏷️ ৳${b.rate}</span></div></div><button class="act-btn r" onclick="deleteBatchAdmin('${b.name.replace(/'/g,"\\'")}')">🗑 Delete</button></div></div>`;
       }).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No uploaded batches.</div>`;
     }
+    function _detectCountryForBatch(rangeName, sampleNums) {
+      const rLow = String(rangeName || "").toLowerCase();
+      const sortedByName = [...COUNTRIES_DB].sort((a, b) => b[0].length - a[0].length);
+      for (const [c, iso, code] of sortedByName) {
+        const cLow = c.toLowerCase();
+        const escaped = cLow.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (new RegExp("(^|[^a-z])" + escaped + "([^a-z]|$)", "i").test(rLow)) {
+          return { country: c, iso, code };
+        }
+      }
+      const firstNum = String((sampleNums && sampleNums[0]) || "").replace(/^\+?00?/, "").replace(/\D/g, "");
+      if (firstNum) {
+        const sortedByCode = [...COUNTRIES_DB].sort((a, b) => b[2].replace(/\D/g, "").length - a[2].replace(/\D/g, "").length);
+        for (const [c, iso, code] of sortedByCode) {
+          const digits = code.replace(/\D/g, "");
+          if (digits && firstNum.startsWith(digits)) {
+            return { country: c, iso, code };
+          }
+        }
+      }
+      const fallbackCountry = String(rangeName || "").trim().split(/\s+/)[0] || "Other";
+      return { country: fallbackCountry, iso: "", code: "" };
+    }
+    async function _autoSaveBatchToPriceList(rName, rateUsd, nums) {
+      const cleanRange = String(rName || "").trim();
+      const usdNum = Number(rateUsd);
+      if (!cleanRange || !isFinite(usdNum) || usdNum <= 0) return "skip";
+      const norm = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const targetNorm = norm(cleanRange);
+      const priceStr = "$" + usdNum.toFixed(5).replace(/0+$/, "").replace(/\.$/, "");
+      const prices = Array.isArray(liveDoc.gateway_prices) ? liveDoc.gateway_prices.map(x => ({ ...x })) : [];
+      const exactIdx = prices.findIndex(p => {
+        if (norm(p.range) !== targetNorm) return false;
+        const exUsd = parseFloat(_getSavedPriceUsdNumber(p.price || ""));
+        return !isNaN(exUsd) && Math.abs(exUsd - usdNum) < 1e-6;
+      });
+      if (exactIdx !== -1) return "exists";
+      const sameRangeIdx = prices.findIndex(p => norm(p.range) === targetNorm);
+      let action = "added";
+      if (sameRangeIdx !== -1) {
+        prices[sameRangeIdx].price = priceStr;
+        action = "updated";
+      } else {
+        const meta = _detectCountryForBatch(cleanRange, nums);
+        prices.push({ country: meta.country, iso: meta.iso, code: meta.code, range: cleanRange, price: priceStr });
+      }
+      liveDoc.gateway_prices = prices;
+      if (typeof renderAdminPrices === "function") renderAdminPrices();
+      if (typeof renderPriceList === "function") renderPriceList();
+      if (typeof renderBatchPricePicker === "function") renderBatchPricePicker();
+      await db.collection("settings").doc("miniapp_live").set({ gateway_prices: prices }, { merge: true });
+      await pushAdminAction({ type: "save_gateway_prices", prices });
+      return action;
+    }
     async function uploadBatchFromAdmin() {
       const f = document.getElementById("batchFileInput").files[0];
       const svcName = (document.getElementById("batchServiceName").value || "WhatsApp").trim();
@@ -3564,6 +3617,11 @@
       if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading & Syncing..."; }
       try {
         const ref = await pushAdminAction({ type: "add_batch", name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate });
+        liveDoc.stock_batches = Array.isArray(liveDoc.stock_batches) ? liveDoc.stock_batches : [];
+        liveDoc.stock_batches.unshift({ name: rName, country: rName, service: svcName, target: uploadBatchTarget, filename: f.name, count: nums.length, rate: rate });
+        renderAdminUpload();
+        renderGetNumberTab();
+        const priceAction = await _autoSaveBatchToPriceList(rName, rateUsd, nums).catch(() => "skip");
         document.getElementById("batchRangeName").value = ""; document.getElementById("batchFileInput").value = "";
         document.getElementById("filePreviewCount").classList.add("hidden");
         let synced = false;
@@ -3574,7 +3632,8 @@
             if (snap.exists && snap.data().processed === true) { synced = true; break; }
           }
         }
-        showToast(synced ? `✅ Uploaded & synced ${nums.length} numbers!` : `⚠️ Bot.py did not sync in 15s — check Bot Console for Firebase error!`);
+        const priceNote = priceAction === "added" ? " + Price List-এ অটো সেভ হয়েছে!" : (priceAction === "updated" ? " + Price List আপডেট হয়েছে!" : "");
+        showToast(synced ? `✅ Uploaded & synced ${nums.length} numbers${priceNote}` : `⚠️ Bot.py did not sync in 15s — check Bot Console for Firebase error!${priceNote}`);
       } catch (e) {
         showToast("❌ Upload failed: " + (e.message || e));
       } finally {
@@ -3587,8 +3646,11 @@
       btn.classList.add("active");
     }
     async function deleteBatchAdmin(name) {
+      liveDoc.stock_batches = (liveDoc.stock_batches || []).filter(b => b.name !== name);
+      renderAdminUpload();
+      renderGetNumberTab();
       await pushAdminAction({ type: "delete_batch", name });
-      showToast("Batch delete requested!");
+      showToast("Batch deleted!");
     }
 
     function renderAdminChats() {
