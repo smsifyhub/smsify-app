@@ -4928,10 +4928,7 @@
               <div class="flag-circle" style="width:34px; height:34px; border-color:${ac}aa; flex-shrink:0;">${flagImg(meta.iso || "")}</div>
               <div style="min-width:0; flex:1;">
                 <div style="font-weight:900; font-size:13.5px; color:#f8fafc; line-height:1.25; word-break:break-word;">${rngTxt}</div>
-                <div style="margin-top:3px; font-size:10px; color:#94a3b8; font-weight:700; line-height:1.35; font-variant-numeric:tabular-nums;">
-                  <div>🌐 ${utcTxt} <span style="opacity:0.75;">UTC</span></div>
-                  <div style="color:#6ee7b7;">🇧🇩 ${bdTxt} <span style="opacity:0.85;">BD</span></div>
-                </div>
+                ${_buildMultiTzHtml(it.date_utc || "")}
               </div>
             </div>
             <button type="button" class="copy-btn" style="flex-shrink:0; background:linear-gradient(135deg,#2563eb,#3b82f6); border:none; color:#fff; font-weight:800; padding:6px 10px; border-radius:9px; font-size:11px; white-space:nowrap;" onclick="copyText('${rngEsc}')">Copy</button>
@@ -4945,6 +4942,29 @@
           </div>
         </div>`;
       }).join("");
+    }
+
+    function _shiftUtcStr(utcStr, offsetMinutes) {
+      const s = String(utcStr || "").trim().replace("T", " ").replace("Z", "").split(".")[0];
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);
+      if (!m) return s;
+      const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) + offsetMinutes * 60000;
+      const d = new Date(ms);
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+    }
+    function _buildMultiTzHtml(utcStr) {
+      const raw = String(utcStr || "").trim().replace("T", " ").replace("Z", "").split(".")[0];
+      const utc = raw.replace(/</g, "&lt;");
+      const bd = _shiftUtcStr(raw, 360).replace(/</g, "&lt;");
+      const ind = _shiftUtcStr(raw, 330).replace(/</g, "&lt;");
+      const pk = _shiftUtcStr(raw, 300).replace(/</g, "&lt;");
+      return `<div style="margin-top:4px; font-size:10px; font-weight:700; line-height:1.45; font-variant-numeric:tabular-nums;">
+                  <div style="color:#94a3b8;">🌐 ${utc} <span style="opacity:0.75;">UTC</span></div>
+                  <div style="color:#6ee7b7;">🇧🇩 ${bd} <span style="opacity:0.85;">BD</span></div>
+                  <div style="color:#fdba74;">🇮🇳 ${ind} <span style="opacity:0.85;">IN</span></div>
+                  <div style="color:#93c5fd;">🇵🇰 ${pk} <span style="opacity:0.85;">PK</span></div>
+                </div>`;
     }
 
     // ===== LIVE GLOBAL CLI SEARCH =====
@@ -4995,10 +5015,7 @@
                 <div class="flag-circle" style="width:32px; height:32px; border-color:${ac}aa; flex-shrink:0;">${flagImg(cMeta.iso || "")}</div>
                 <div style="min-width:0; flex:1;">
                   <div style="font-weight:900; font-size:13.5px; color:#f8fafc; word-break:break-word;">${rngTxt}</div>
-                  <div style="margin-top:3px; font-size:10px; color:#94a3b8; font-weight:700; line-height:1.35; font-variant-numeric:tabular-nums;">
-                    <div>🌐 ${utcTxt} <span style="opacity:0.75;">UTC</span></div>
-                    <div style="color:#6ee7b7;">🇧🇩 ${bdTxt} <span style="opacity:0.85;">BD</span></div>
-                  </div>
+                  ${_buildMultiTzHtml(it.last_seen_utc || "")}
                 </div>
               </div>
               <button type="button" class="copy-btn" style="flex-shrink:0; background:linear-gradient(135deg,#2563eb,#3b82f6); border:none; color:#fff; font-weight:800; padding:6px 10px; border-radius:9px; font-size:11px;" onclick="copyText('${rngEsc}')">Copy</button>
