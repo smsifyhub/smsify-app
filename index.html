@@ -108,24 +108,30 @@
     button, a, .drawer-item, .nav-btn, .menu-btn, .chip { touch-action: manipulation; }
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px;
+      box-sizing: border-box; width: 100%; max-width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 6px;
+      overflow: hidden;
       background: linear-gradient(180deg, rgba(8,14,28,0.97) 0%, rgba(6,10,20,0.94) 100%);
       border-bottom: 1px solid var(--border-glow);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 1px 12px var(--glow-soft);
       contain: layout style;
     }
     .menu-btn {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
       background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9));
       border: 1px solid rgba(56,189,248,0.34);
-      color: #7dd3fc; font-size: 18px; cursor: pointer;
+      color: #7dd3fc; font-size: 16px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 0 1px rgba(56,189,248,0.08), inset 0 1px 0 rgba(255,255,255,0.08);
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
     .menu-btn:active { transform: scale(0.91); border-color: #38bdf8; }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 17px; letter-spacing: 0.5px; }
+    .brand {
+      display: flex; align-items: center; gap: 7px; margin-left: 2px;
+      font-weight: 900; font-size: 16.5px; letter-spacing: 0.1px;
+      flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: visible;
+    }
     @keyframes logoSpin3D {
       0%   { transform: perspective(260px) rotateY(0deg) rotateX(6deg) translateY(0px); }
       25%  { transform: perspective(260px) rotateY(90deg) rotateX(0deg) translateY(-1.5px); }
@@ -139,8 +145,9 @@
     }
     .brand-icon {
       position: relative;
-      width: 44px; height: 44px; border-radius: 50%;
-      padding: 2.5px;
+      width: 38px; height: 38px; border-radius: 50%;
+      margin: 0;
+      padding: 2px;
       background: conic-gradient(from 0deg, #38bdf8, #6366f1, #ec4899, #10b981, #38bdf8);
       display: flex; align-items: center; justify-content: center; font-size: 18px;
       flex-shrink: 0;
@@ -152,7 +159,7 @@
     .brand-icon::before {
       content: "";
       position: absolute;
-      inset: -3.5px;
+      inset: -2px;
       border-radius: 50%;
       background: conic-gradient(from 0deg, transparent 0deg, rgba(56,189,248,0.9) 70deg, transparent 140deg, rgba(168,85,247,0.85) 250deg, transparent 320deg);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
@@ -164,7 +171,7 @@
     .brand-icon::after {
       content: "";
       position: absolute;
-      inset: 2.5px;
+      inset: 2px;
       border-radius: 50%;
       background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 32%, transparent 62%),
                   linear-gradient(145deg, rgba(255,255,255,0.16) 0%, transparent 45%, rgba(0,0,0,0.28) 100%);
@@ -274,10 +281,19 @@
       display: block;
     }
     .admin-subpill {
-      font-size: 9px; font-weight: 800; letter-spacing: 0.9px; color: #bae6fd;
-      background: linear-gradient(90deg, rgba(59,130,246,0.28), rgba(6,182,212,0.28));
-      border: 1px solid rgba(56,189,248,0.45);
-      padding: 1px 8px; border-radius: 6px; display: inline-block; margin-top: 2px;
+      display: block;
+      width: fit-content;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      line-height: 1.25;
+      color: #bae6fd;
+      background: linear-gradient(90deg, rgba(59,130,246,0.32), rgba(6,182,212,0.28));
+      border: 1px solid rgba(56,189,248,0.48);
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-top: 2px;
+      white-space: nowrap;
     }
     .live-pill {
       display: flex; align-items: center; gap: 6px;
@@ -709,6 +725,16 @@
     body.app-hidden .pulse-ring {
       animation-play-state: paused !important;
     }
+      /* topbar-wide-400 */
+    @media (min-width: 400px) {
+      .topbar { padding: 9px 10px; gap: 8px; }
+      .menu-btn { width: 36px; height: 36px; font-size: 18px; }
+      .brand { font-size: 18px; gap: 9px; margin-left: 4px; }
+      .brand-icon { width: 42px; height: 42px; }
+      #adminToggleBtn { width: 36px !important; height: 36px !important; font-size: 17px !important; }
+      #langTopBtn { padding: 5px 8px !important; font-size: 10.5px !important; }
+      #userLivePill, #adminSyncPill { padding: 5px 9px !important; font-size: 10.5px !important; }
+    }
   </style>
 </head>
 <body>
@@ -717,15 +743,16 @@
     <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
     <div class="brand">
       <div class="brand-icon" id="brandIcon"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
-      <div style="text-align:center;">
+      <div style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; line-height:1.08; min-width:0;">
         <div class="brand-text">SMSify <span class="brand-hub">Hub</span></div>
         <div id="adminBadgePill" class="admin-subpill hidden">ADMIN CONSOLE</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:7px;">
-      <button id="langTopBtn" class="copy-btn" style="padding:4px 7px; font-size:10px; font-weight:800; white-space:nowrap;" onclick="cycleLanguage()">🌐 EN</button>
-      <div id="userLivePill" class="live-pill" onclick="switchMode('user','live')"><div class="live-dot"></div> CLI LIVE</div>
-      <button id="adminToggleBtn" class="shield-btn hidden" title="Toggle Admin Console" onclick="toggleAdminMode()">🛡️</button>
+    <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+      <button id="langTopBtn" class="copy-btn" style="padding:4px 6px; font-size:9.5px; font-weight:800; white-space:nowrap; flex-shrink:0;" onclick="cycleLanguage()">🌐 EN</button>
+      <div id="userLivePill" class="live-pill" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0;" onclick="switchMode('user','live')"><div class="live-dot" style="width:6px; height:6px;"></div> LIVE</div>
+      <div id="adminSyncPill" class="live-pill hidden" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.20)); border-color:rgba(56,189,248,0.5); color:#7dd3fc;" onclick="if(typeof loadAdminStreams==='function'){loadAdminStreams();}if(typeof showToast==='function'){showToast('Admin synced!');}"><div class="live-dot" style="width:6px; height:6px; background:#38bdf8;"></div> SYNC</div>
+      <button id="adminToggleBtn" class="shield-btn hidden" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0;" title="Toggle Admin Console" onclick="toggleAdminMode()">🛡️</button>
     </div>
   </div>
 
@@ -1042,9 +1069,9 @@
         </div>
       </div>
 
-      <div class="card" style="border-color:rgba(16,185,129,0.42); background:linear-gradient(145deg,rgba(15,23,42,0.96),rgba(6,78,59,0.22)); box-shadow:0 8px 24px rgba(16,185,129,0.12);">
+      <div class="card" style="border:1px solid rgba(52,211,153,0.58); background:linear-gradient(145deg,rgba(10,20,42,0.98),rgba(6,78,59,0.36) 55%,rgba(14,116,144,0.28)); contain:layout style;">
         <div class="card-header"><span style="font-weight:900; color:#6ee7b7;">📩 Received OTPs (<span id="gnRecOtpCount">0</span>)</span><button class="act-btn r" style="font-weight:800;" onclick="clearUserOtpNums()">Clear OTPs</button></div>
-        <input id="gnRecOtpSearch" class="search-box" style="padding:9px 12px; margin-bottom:10px; border-color:rgba(16,185,129,0.35);" placeholder="🔍 Search number, app, or OTP..." oninput="renderGetNumberTab()" />
+        <input id="gnRecOtpSearch" class="search-box" style="padding:9px 12px; margin-bottom:10px; border-color:rgba(16,185,129,0.38);" placeholder="🔍 Search number, app, or OTP..." oninput="renderGetNumberTab()" />
         <div id="gnRecOtpList"></div>
       </div>
     </div>
@@ -1354,7 +1381,7 @@
               <div style="font-size:11.5px; opacity:0.9;">Live control, analytics &amp; instant setup</div>
             </div>
           </div>
-          <span class="chip ok" style="padding:2px 9px; font-size:10px; background:rgba(15,23,42,0.55); color:#6ee7b7;">● LIVE</span>
+          <span class="chip ok" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.55); color:#6ee7b7; white-space:nowrap; flex-shrink:0;">● LIVE</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <span id="admSysWdChip" class="chip ok" style="padding:3px 9px; font-size:10.5px; cursor:pointer;" onclick="switchAdminTab('withdraw')">💸 Withdraw: ON</span>
@@ -2649,7 +2676,8 @@
       document.getElementById("adminDrawerMenu").classList.toggle("hidden", !isAdm);
       document.getElementById("adminBadgePill").classList.toggle("hidden", !isAdm);
       document.getElementById("userLivePill").classList.toggle("hidden", isAdm);
-      document.getElementById("brandIcon").textContent = isAdm ? "🛡️" : "⚡";
+      const asp = document.getElementById("adminSyncPill"); if (asp) asp.classList.toggle("hidden", !isAdm);
+      if (isAdm) { document.getElementById("brandIcon").textContent = "🛡️"; } else { applyBrandLogo(); }
       if (isAdm) { loadAdminStreams(); switchAdminTab(tab || "dashboard"); }
       else switchUserTab(tab || "profile");
     }
@@ -3077,7 +3105,7 @@
         const safeMsg = (x.msg || `OTP Code: ${x.last_otp||""}`).replace(/</g,"&lt;").replace(/>/g,"&gt;");
         const hlMsg = x.last_otp ? safeMsg.replace(x.last_otp, `<span class="otp-hl" onclick="copyText('${x.last_otp}')">${x.last_otp}</span>`) : safeMsg;
         const extraOtps = (Array.isArray(x.otps) && x.otps.length > 1) ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${x.otps.slice(1, 10).map(o => `<span class="otp-hl" style="font-size:11px; padding:2px 7px;" onclick="copyText('${o.otp||""}')">${o.app||"SMS"}: ${o.otp||""}</span>`).join("")}</div>` : "";
-        return `<div class="sms-card" style="border-color:rgba(16,185,129,0.4);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div style="display:flex; align-items:center; gap:6px;"><input type="checkbox" ${chk} onchange="toggleNumSelect('${rawEsc}', false)" style="width:16px; height:16px; accent-color:var(--accent1);" /><span class="panel-tag">#${idx+1}</span> <b style="font-size:14px;">${x.app||"SMS"}</b> <span class="chip ok" style="padding:2px 7px; font-size:10px;">📩 ${cnt} OTP${cnt>1?"s":""}</span></div>${rwUsd?`<span class="price-pill">${rwUsd}</span>`:""}</div><div class="meta-row"><div><div style="font-weight:800; cursor:pointer;" onclick="copyText('${cn}')"><code>${cn}</code></div><div style="font-size:11px; color:var(--muted);">${getNumRangeLabel(x)}</div></div><div style="display:flex; gap:5px;"><button class="copy-btn" onclick="copyText('${cn}')">📋 Num</button><button class="copy-btn" style="border-color:rgba(59,130,246,0.5); color:#93c5fd;" onclick="copyText('${x.last_otp||""}')">Copy: ${x.last_otp||""}</button></div></div><div class="sms-body">${hlMsg}</div>${extraOtps}<div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;"><span style="font-size:11px; color:var(--muted);">🕒 ${x.time||""}</span><button class="act-btn r" onclick="deleteUserOtpNum('${rawEsc}')">🗑 Delete</button></div></div>`;
+        return `<div class="sms-card" style="border:1px solid rgba(52,211,153,0.48); border-left:4px solid var(--accent2); background:linear-gradient(145deg,rgba(11,20,44,0.97),rgba(17,40,64,0.55) 60%,rgba(6,78,59,0.28)); content-visibility:auto; contain-intrinsic-size:auto 145px; contain:layout style;"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;"><div style="display:flex; align-items:center; gap:6px; min-width:0;"><input type="checkbox" ${chk} onchange="toggleNumSelect('${rawEsc}', false)" style="width:16px; height:16px; flex-shrink:0; accent-color:var(--accent1);" /><span class="panel-tag">#${idx+1}</span> <b style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${x.app||"SMS"}</b> <span class="chip ok" style="padding:2px 7px; font-size:10px; white-space:nowrap;">📩 ${cnt} OTP${cnt>1?"s":""}</span></div>${rwUsd?`<span class="price-pill" style="flex-shrink:0;">${rwUsd}</span>`:""}</div><div class="meta-row" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="min-width:0; flex:1 1 130px;"><div style="font-weight:800; cursor:pointer; font-variant-numeric:tabular-nums;" onclick="copyText('${cn}')"><code>${cn}</code></div><div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${getNumRangeLabel(x)}</div></div><div style="display:flex; gap:5px; flex-shrink:0; margin-left:auto;"><button class="copy-btn" style="padding:6px 9px; white-space:nowrap;" onclick="copyText('${cn}')">📋 Num</button><button class="copy-btn" style="padding:6px 10px; white-space:nowrap; border-color:rgba(59,130,246,0.55); color:#bfdbfe; font-variant-numeric:tabular-nums;" onclick="copyText('${x.last_otp||""}')">Copy: ${x.last_otp||""}</button></div></div><div class="sms-body" style="background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(46,16,101,0.42)); border:1px solid rgba(168,85,247,0.36); border-left:3px solid var(--accent1); color:#f8fafc;">${hlMsg}</div>${extraOtps}<div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;"><span style="font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;">🕒 ${x.time||""}</span><button class="act-btn r" onclick="deleteUserOtpNum('${rawEsc}')">🗑 Delete</button></div></div>`;
       }).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px;">No OTPs received on your numbers yet.</div>`;
 
       const flatGnOtps = [];
@@ -3092,7 +3120,7 @@
       const recQ = ((document.getElementById("gnRecOtpSearch") || {}).value || "").trim().toLowerCase();
       const filteredGnOtps = recQ ? flatGnOtps.filter(x => String(x.num||"").includes(recQ) || (x.app||"").toLowerCase().includes(recQ) || String(x.otp||"").includes(recQ) || (x.range||"").toLowerCase().includes(recQ)) : flatGnOtps;
       document.getElementById("gnRecOtpCount").textContent = filteredGnOtps.length;
-      document.getElementById("gnRecOtpList").innerHTML = filteredGnOtps.length ? filteredGnOtps.slice(0, 40).map((x, idx) => {
+      document.getElementById("gnRecOtpList").innerHTML = filteredGnOtps.length ? (recQ ? filteredGnOtps : filteredGnOtps.slice(0, 25)).map((x, idx) => {
         const cleanRng = (() => {
           const pts = String(x.range || "").trim().split(/\s+/).filter(Boolean);
           if (pts.length >= 2 && pts[0].toLowerCase() === pts[1].toLowerCase()) pts.shift();
@@ -3109,12 +3137,12 @@
           if (mb && Number(mb.rate || 0) > 0) rwBdt = Number(mb.rate);
         }
         const rwUsd = rwBdt > 0 ? `+$${(rwBdt / rate).toFixed(4)}` : "";
-        const numClean = "+" + String(x.num || "").replace(/^\+/, "");
+        const numClean = formatNumByCc(x.num);
         const otpVal = String(x.otp || "").trim();
         const otpEsc = otpVal.replace(/'/g, "\\'");
         const safeMsg = (x.msg || `OTP Code: ${otpVal}`).replace(/</g,"&lt;").replace(/>/g,"&gt;");
         const hlMsg = otpVal ? safeMsg.replace(otpVal, `<span class="otp-hl" style="background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(16,185,129,0.22)); border:1px solid rgba(251,191,36,0.65); color:#fde68a; font-weight:900; padding:1px 7px; border-radius:6px; letter-spacing:0.8px; cursor:pointer; font-variant-numeric:tabular-nums;" onclick="copyText('${otpEsc}')">${otpVal}</span>`) : safeMsg;
-        return `<div class="sms-card" style="border:1px solid rgba(56,189,248,0.28); border-left:3.5px solid #10b981; background:linear-gradient(145deg,rgba(8,15,30,0.97),rgba(15,28,48,0.90)); box-shadow:0 6px 20px rgba(0,0,0,0.34); border-radius:14px; padding:11px 12px; margin-bottom:10px;">
+        return `<div class="sms-card" style="border:1px solid rgba(56,189,248,0.48); border-left:4px solid #10f0a0; background:linear-gradient(145deg,rgba(11,22,48,0.97),rgba(6,58,64,0.52) 60%,rgba(29,40,86,0.55)); border-radius:14px; padding:11px 12px; margin-bottom:10px; content-visibility:auto; contain-intrinsic-size:auto 140px; contain:layout style;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
             <div style="display:flex; align-items:center; gap:6px; min-width:0;">
               <span class="panel-tag" style="background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; font-weight:900; font-size:10px; padding:2px 7px; border-radius:6px;">#${idx+1}</span>
@@ -3130,7 +3158,7 @@
             </div>
             <button type="button" class="copy-btn" style="flex-shrink:0; background:linear-gradient(135deg,#0ea5e9,#2563eb); border:1px solid rgba(125,211,252,0.45); color:#fff; font-weight:900; font-size:11.5px; padding:7px 11px; border-radius:9px; letter-spacing:0.5px; font-variant-numeric:tabular-nums; white-space:nowrap;" onclick="copyText('${otpEsc}')">Copy: ${otpVal}</button>
           </div>
-          <div class="sms-body" style="background:rgba(3,10,24,0.72); border:1px solid rgba(148,163,184,0.16); border-radius:10px; padding:9px 10px; font-size:12.5px; color:#e2e8f0; line-height:1.5;">${hlMsg}</div>
+          <div class="sms-body" style="background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(8,47,73,0.55)); border:1px solid rgba(56,189,248,0.38); border-left:3px solid #38bdf8; border-radius:10px; padding:9px 10px; font-size:12.5px; color:#f1f5f9; line-height:1.5;">${hlMsg}</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;">
             <span style="font-size:10.5px; color:#94a3b8; font-weight:700; font-variant-numeric:tabular-nums;">🕒 ${String(x.time||"").replace(/</g,"&lt;")}</span>
             ${otpVal?`<span style="font-size:10px; color:#38bdf8; font-weight:800; letter-spacing:0.5px; cursor:pointer;" onclick="copyText('${otpEsc}')">● TAP OTP</span>`:""}
@@ -3326,6 +3354,7 @@
       if (a.includes("tinder")) return wrap("linear-gradient(135deg,#fd297b,#ff655b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2s.5 3.5-1.5 5.5C10.5 9 9 8 9 8S6 11 6 14.5A6 6 0 0 0 18 14c0-4.5-4.5-12-4.5-12z"/></svg>`);
       if (a.includes("bolt")) return wrap("linear-gradient(135deg,#34d186,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`);
       if (a.includes("bumble")) return wrap("linear-gradient(135deg,#ffc629,#f59e0b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#111"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zm-4 7h8M7 12h10M8 15h8" stroke="#111" stroke-width="1.8"/></svg>`);
+      if (a.includes("test app") || a.includes("testapp") || a === "test") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${s}px;height:${s}px;border-radius:${r}px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 6px rgba(99,102,241,0.35);"><img src="data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAACwGQCdASpYAFgAPmEskkakIiGhJXVciIAMCWIAuoBWEQfQ8qh2VMaepjSbajnlPR75rv9u60/0AOlg/cH9mfaKeUoPZ6SlcKPP0GP9/zMfSP69/AT+s++mmFv8o1EpEPabYOHp0mqYEXyzB/+jJwc5O7+c+LfyMAApEINBUEn5cRTvmY1uPMw4JpV5YcCUrCtK7LAAReubAeGkw6/Sor+32hfXeXiVEVYpLnZv4ydfiYo/Fzeaqz9Ba6ieTVDJfSSkVcBM5JXFWJYDN7KWFGNy82aGp2XgAP7/EzwmmjGmpLDBA8PMdGh16+c1PXxOxXIYD9EjAX4E8eSVOaA5KCn4SemBBx2a3egEyenOpzywNvEB+Y2XxlSagZIYqClzDv7f7DIv5OduSQkptLa52KUiGakTxX/zn+R+m5q1LVt/+B/x5WEpgv3L9ieSoa5TL/RK4jpFPdT+8syRCyWS7x0VlJXO1P3+6G5enVOc9ufzODd4lZbSJ4MH+Zy6FkeaayTNZGApi2h5KzHrLsbQtKwjGTjS2ZMmZ0O24fNug0gBnXQSSkTJ/OYSkrCWH+m8G2wAGeG23pK3J+zAFNKVXcmonsMjMxalSbkG82JBuA3VpkM/ZsRGCerZj75uLm2atxWbE3L7Cde5lm4+LJQfCLd7ggJf3fNM5JglyFolbCI/md1N6Lz/eeXN7NxvdWHzDCd97E+wZ2nZ5ktMayb6NcEFT6YfmgWXB/Oi/+XEk4seZixX/E7BqfNfxKrimjZ9Q3gb/X+YX73eNmkwrQO5CGFT8+HaMQqnVMEVeX7HIyF5BwqwfsdL5cTJX4JjtwBiLiiWiLuzxHYZmEzMaZr3uCGcWDE1hWoCRzVvJZt4fW5jBdzQ5uMfUCId6ITIACoRzvf+1Z4oAx6c8agRQ6YthjL8bgoHHf+P9pgVpCAN88yx03YnlbsXsYWaGevFHZXO96UURk8BSkUOf1G96pMmrVrP/j3YSfmLVHvvIKtEt9eqKwmMUkzdI6YQtnY2vlkjZ6ZcDtoPchwjlgi20ySSf68jaTQ7b3Nv3quSXXTZrEtHUG/2Di81CNl99FGPc8NfEy31VhOW8MxhFbzq0oyXu34Rcdy15YYX34P7smdTofm5wxhAsWPU0sIZ1HGhrBlT7eRr3g03QTJaA/R+gjUSJEsv/Uzl4VTfnh62fNv3ec+/kakrBa53E2HZIY/4MswTlhdpeGI6v1daAlKRAFJo6GsohM+RKAAOi7LT6LUsFHb+HrUUw621aXcszk5PEOL65badXJhGct2R+GEWei2BU3viMwYx9tDBVGslcYhjGcW7hZaV/AgjwoJdV7nKCy9g/89CXXtn5AQ2wKG/1PujUpe2OjwCAdQPyZwZV//eXgIYDselJZcwFupQXvSNhDifyUHF+nPPcZgS/9be4SbvtLkyL0GDyZRUG+vqv+Puc3VmLw74yTRZFxvV+n9Aje1iF+BTKyHchg6Kr4GlQ6p/h77FOoC8Jo92IerZusO+/Oz3ldfneFaIh27Yv2zXjve0E0Ms6mUoViF4oAai6olw3kK8xbBYdAqTFSP1LUxxKbsTpsKMUKVBfT5Ae8arWjyrPyiXaUpJ188IS6lZVqF02SBE9gSjHqsKKTJ7ilPn5RJcP1l5pFNj1v38g4OirlpYYxwf+5Loqz4Ltx3pf616mqqWLwUNFj2NB4d4+OA8TGdhd6E4SZHR3Qjj+TWex9s+v7jaaLbkx1Bf+qHum5LE4is3uC4OIwA/qPYPLepYO/mgiYjmt+H4F1i9SuPs7/G+YhnwRESYhtOVL3ro45yIIGELb5RuZltP3eOhlOrm5Lhuw+rGZL5iRGeT8AtP5TYt9JqmXcFQAAA=" alt="Test App's" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>`;
       if (a.includes("shopee")) return wrap("linear-gradient(135deg,#ee4d2d,#d73211)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z" fill="rgba(255,255,255,0.16)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M14 12.2c0-1-1-1.5-2-1.5s-2 .5-2 1.4c0 1.8 4 1.3 4 3.2 0 1-.9 1.7-2 1.7s-2-.6-2-1.5" stroke-linecap="round"/></svg>`);
       if (a.includes("vk")) return wrap("linear-gradient(135deg,#0077ff,#0055cc)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.1 17.5c-5.4 0-8.5-3.7-8.6-9.9h2.7c.1 4.5 2.1 6.4 3.7 6.8V7.6h2.6v3.9c1.6-.2 3.2-2 3.8-3.9h2.6c-.4 2.4-2.1 4.2-3.4 4.9 1.3.6 3.3 2.1 4 5h-2.8c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.5z"/></svg>`);
       if (a.includes("22bet")) return wrap("linear-gradient(135deg,#064e3b,#0284c7)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.8" fill="rgba(255,255,255,0.08)"/><path d="M6.8 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8M13.3 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
@@ -4056,10 +4085,11 @@
       const box = document.getElementById("batchServiceChips");
       if (!box) return;
       const cur = (document.getElementById("batchServiceName").value || "").trim().toLowerCase();
-      const svcs = ["WhatsApp", "Facebook", "Telegram", "Instagram", "Threads", "TikTok", "Google", "Tinder", "Snapchat", "Discord", "Amazon", "PayPal", "Apple", "Binance", "Uber", "Microsoft", "X", "WeChat", "Line", "Viber", "Signal", "Shopee", "SMS"];
+      const svcs = ["WhatsApp", "Facebook", "Telegram", "Instagram", "Threads", "TikTok", "Google", "Tinder", "Snapchat", "Discord", "Amazon", "PayPal", "Apple", "Binance", "Uber", "Microsoft", "X", "WeChat", "Line", "Viber", "Signal", "Shopee", "SMS", "Test App's"];
       box.innerHTML = svcs.map(s => {
         const active = cur === s.toLowerCase();
-        return `<button class="chip ${active ? 'active' : ''}" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:5px 11px 5px 7px; border-radius:12px;" onclick="document.getElementById('batchServiceName').value='${s}';renderBatchServiceChips()">${getAppLogoHtml(s, 18)}<span>${s}</span></button>`;
+        const safeJs = s.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `<button class="chip ${active ? 'active' : ''}" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:5px 11px 5px 7px; border-radius:12px;" onclick="document.getElementById('batchServiceName').value='${safeJs}';renderBatchServiceChips()">${getAppLogoHtml(s, 18)}<span>${s}</span></button>`;
       }).join("");
     }
     function _getSavedPriceUsdNumber(rawPrice) {
