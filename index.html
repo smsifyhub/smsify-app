@@ -629,6 +629,62 @@
     @media (prefers-reduced-motion: reduce) {
       .brand-icon, .brand-icon::before, .ann-marquee, .live-dot { animation: none !important; }
     }
+
+    /* ===== ULTRA-FAST TOUCH & CYBER-DIGITAL POLISH ===== */
+    button, .chip, .drawer-item, .nav-item, .copy-btn, .act-btn, .primary-btn, .otp-hl {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-btn:active, .act-btn:active, .primary-btn:active, .chip:active, .nav-item:active, .drawer-item:active {
+      transform: scale(0.965);
+    }
+    body {
+      background-image:
+        radial-gradient(rgba(56,189,248,0.075) 1px, transparent 1px),
+        radial-gradient(circle at 12% 10%, rgba(14,165,233,0.16), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(168,85,247,0.14), transparent 45%);
+      background-size: 26px 26px, 100% 100%, 100% 100%;
+    }
+    .card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.055), 0 8px 26px rgba(0,0,0,0.28);
+    }
+    .hero-grad {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 10px 28px rgba(0,0,0,0.32);
+    }
+    .hero-grad::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      pointer-events: none;
+    }
+    .ann-banner {
+      contain: layout paint;
+    }
+    .ann-marquee {
+      will-change: transform;
+    }
+    .stat-card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.065), 0 6px 18px rgba(0,0,0,0.24);
+    }
+    .stat-val, .price-pill, .chip {
+      font-variant-numeric: tabular-nums;
+    }
+    .sms-card, .num-row, .gw-card, .ch-feed-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 130px;
+    }
+    .bottom-nav .nav-item.active {
+      background: linear-gradient(180deg, rgba(56,189,248,0.16), rgba(37,99,235,0.06));
+      box-shadow: inset 0 2px 0 #38bdf8;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ann-marquee { animation: none !important; }
+      .copy-btn:active, .act-btn:active, .primary-btn:active, .chip:active { transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -671,7 +727,7 @@
       <button class="drawer-item" data-utab="live" onclick="switchUserTab('live')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#10b981,#059669); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></span><span data-i18n="nav_live_full">CLI LIVE (All OTPs)</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● LIVE</span></button>
       <button class="drawer-item" data-utab="feed" onclick="switchUserTab('feed')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></span><span data-i18n="nav_feed_full">Live Feed</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● NEW</span></button>
       <button class="drawer-item" data-utab="testpanel" onclick="switchUserTab('testpanel')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#10b981); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="#fff"/></svg></span><span data-i18n="nav_tp_full">Test SMS Panel</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">● LIVE</span></button>
-      <button class="drawer-item" data-utab="clisearch" onclick="switchUserTab('clisearch')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#6366f1,#a855f7); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></span><span data-i18n="nav_cs_full">Live Global CLI Search</span></span><span class="chip" style="padding:1px 7px; font-size:9px; background:rgba(99,102,241,0.22); border-color:rgba(129,140,248,0.6); color:#c7d2fe;">GLOBAL</span></button>
+      <button class="drawer-item" data-utab="clisearch" onclick="switchUserTab('clisearch')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#6366f1,#a855f7); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></span><span data-i18n="nav_cs_full">CLI Search</span></span><span class="chip" style="padding:1px 7px; font-size:9px; background:rgba(99,102,241,0.22); border-color:rgba(129,140,248,0.6); color:#c7d2fe;">SEARCH</span></button>
       <button class="drawer-item" data-utab="finder" onclick="switchUserTab('finder')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#3b82f6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span data-i18n="nav_finder_full">CLI Range Finder</span></span></button>
       <button class="drawer-item" data-utab="prices" onclick="switchUserTab('prices')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#22c55e,#16a34a); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span data-i18n="nav_prices_full">Gateway Price List</span></span></button>
       <button class="drawer-item" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#d97706); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="nav_withdraw_full">Withdraw</span></span></button>
@@ -937,10 +993,11 @@
           <button id="gnCcToggleBtn" class="chip ok" style="padding:5px 11px; font-size:11px; font-weight:800;" onclick="toggleCountryCodeMode()">🌐 +Code: ON</button>
         </div>
         <div id="gnUnusedSec">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
             <span style="font-size:12px; font-weight:700; color:#93c5fd;">Waiting for OTP</span>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="gnCopyUnusedBtn" class="copy-btn" style="font-weight:800;" onclick="copyAllUnusedGn()">📋 Copy Range</button>
+              <button id="gnCopyAllUnusedBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; border-color:rgba(56,189,248,0.55);" onclick="copyEveryUnusedGn()">📋 Copy All</button>
               <button class="act-btn r" style="font-weight:800;" onclick="clearUserTakenNums()">Clear Unused</button>
             </div>
           </div>
@@ -948,10 +1005,11 @@
           <div id="gnActiveList"></div>
         </div>
         <div id="gnUsedSec" class="hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
             <span style="font-size:12px; font-weight:700; color:#6ee7b7;">Numbers that received OTPs</span>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="gnCopyUsedBtn" class="copy-btn" style="font-weight:800;" onclick="copyAllUsedGn()">📋 Copy Range</button>
+              <button id="gnCopyAllUsedBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#059669,#10b981); color:#fff; border-color:rgba(52,211,153,0.55);" onclick="copyEveryUsedGn()">📋 Copy All</button>
               <button class="act-btn r" style="font-weight:800;" onclick="clearUserOtpNums()">Clear Used</button>
             </div>
           </div>
@@ -1067,7 +1125,7 @@
       <div id="tpList"></div>
     </div>
 
-    <!-- USER TAB: LIVE GLOBAL CLI SEARCH -->
+    <!-- USER TAB: CLI SEARCH -->
     <div id="utab-clisearch" class="hidden anim-in">
       <div style="position:relative; overflow:hidden; background:linear-gradient(135deg,#4f46e5 0%,#0284c7 52%,#06b6d4 100%); padding:15px; border-radius:20px; border:1px solid rgba(255,255,255,0.28); box-shadow:0 10px 26px rgba(79,70,229,0.28); margin-bottom:12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
@@ -1076,8 +1134,8 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
             </div>
             <div>
-              <div data-i18n="cs_title" style="font-size:17.5px; font-weight:900; color:#fff; letter-spacing:0.2px;">Live Global CLI Search</div>
-              <div data-i18n="cs_sub" style="font-size:10.5px; color:rgba(255,255,255,0.9); font-weight:700;">SMSIFY HUB · 24H ACTIVE RANGES</div>
+              <div data-i18n="cs_title" style="font-size:17.5px; font-weight:900; color:#fff; letter-spacing:0.2px;">CLI Search</div>
+              <div data-i18n="cs_sub" style="font-size:10.5px; color:rgba(255,255,255,0.9); font-weight:700;">SMSIFY HUB · ACTIVE RANGES</div>
             </div>
           </div>
           <span id="csStatusPill" class="chip ok" style="padding:3px 9px; font-size:10px; font-weight:900; background:rgba(2,6,23,0.6); border-color:rgba(129,140,248,0.7); color:#c7d2fe;">● GLOBAL</span>
@@ -1262,18 +1320,6 @@
           <img id="admAnnPreviewImg" style="max-height:70px; border-radius:9px; border:1px solid rgba(56,189,248,0.35);" alt="Preview" />
         </div>
         <button type="button" class="primary-btn" style="padding:9px 12px; font-size:12.5px;" onclick="saveAdminAnnouncement()">🚀 Publish Announcement</button>
-      </div>
-      <div class="card" style="padding:12px; border-color:rgba(168,85,247,0.38); background:linear-gradient(145deg,rgba(88,28,135,0.16),rgba(15,23,42,0.92)); margin-bottom:12px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px;">
-          <span style="font-weight:900; font-size:13px; color:#d8b4fe;">🔐 Lamix CLI Search Cookie</span>
-          <span id="admLamixCookieStatus" class="chip" style="padding:3px 9px; font-size:10px; color:#cbd5e1;">No Restart</span>
-        </div>
-        <div style="font-size:11px; color:#94a3b8; margin-bottom:7px;">Paste the <code>Cookie:</code> value here and tap Save &amp; Load (no slash command or restart needed).</div>
-        <input id="admLamixCookieInp" type="password" class="search-box" style="margin-bottom:8px; font-size:12px;" placeholder="Paste Lamix Cookie value..." autocomplete="off" />
-        <div style="display:flex; gap:7px;">
-          <button type="button" class="primary-btn" style="flex:1; padding:9px 12px; font-size:12.5px;" onclick="saveAdminLamixCookie()">🔄 Save &amp; Load</button>
-          <button type="button" class="act-btn r" style="padding:9px 12px; font-size:12px;" onclick="clearAdminLamixCookie()">Clear</button>
-        </div>
       </div>
       <div class="hero-grad hero-blue" style="flex-direction:column; align-items:stretch; gap:10px; box-shadow:0 8px 26px rgba(37,99,235,0.22);">
         <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -2104,7 +2150,7 @@
         num_gen: "🧮 Number Generator", btn_sel_range: "⊕ Select Range", btn_gen_num: "⚡ Generate Number",
         btn_dl_txt: "⬇ Download Numbers (.TXT)", max50_hint: "⚠️ Max 50 numbers per range. Need 50+ (100/200/500/1000)? Contact Admin.",
         wd_amt_lbl: "3. WITHDRAW AMOUNT ($ USD)", btn_wd_sub: "✈️ Submit Withdraw Request",
-        nav_feed_full: "Live Feed", nav_tp_full: "Test SMS Panel", nav_cs_full: "Live Global CLI Search", cs_title: "Live Global CLI Search", cs_sub: "SMSIFY HUB · 24H ACTIVE RANGES", cs_sender_lbl: "SENDER (CLI)", cs_sender_ph: "e.g. Facebook, WhatsApp, Telegram...", cs_msg_lbl: "MESSAGE TEXT (OPTIONAL)", cs_msg_ph: "Any words from the message...", cs_btn: "🔍 Search Active Ranges", tp_title: "Test SMS Panel", tp_sub: "SMSIFY HUB · LIVE INBOUND", tp_inbound: "INBOUND", tp_ranges: "ACTIVE RANGES", tp_search_ph: "Search range, country, number or CLI...", tp_hint: "💡 Tap Number or CLI directly to copy · Use Copy button for Range",
+        nav_feed_full: "Live Feed", nav_tp_full: "Test SMS Panel", nav_cs_full: "CLI Search", cs_title: "CLI Search", cs_sub: "SMSIFY HUB · ACTIVE RANGES", cs_sender_lbl: "SENDER (CLI)", cs_sender_ph: "e.g. Facebook, WhatsApp, Telegram...", cs_msg_lbl: "MESSAGE TEXT (OPTIONAL)", cs_msg_ph: "Any words from the message...", cs_btn: "🔍 Search Active Ranges", tp_title: "Test SMS Panel", tp_sub: "SMSIFY HUB · LIVE INBOUND", tp_inbound: "INBOUND", tp_ranges: "ACTIVE RANGES", tp_search_ph: "Search range, country, number or CLI...", tp_hint: "💡 Tap Number or CLI directly to copy · Use Copy button for Range",
         feed_title: "Live Feed", feed_sub: "SMSIFY HUB · REAL-TIME STREAM", feed_live: "● LIVE", feed_refresh: "Refresh",
         feed_msgs: "MESSAGES", feed_ctys: "COUNTRIES", feed_search_ph: "Search app, country, OTP or message...",
         finder_title: "CLI Range Finder", finder_sub: "Search & copy active CLI routes", finder_search_ph: "🔍 Search service or range (e.g. WhatsApp, 1XBet...)",
@@ -2133,7 +2179,7 @@
         num_gen: "🧮 নাম্বার জেনারেটর", btn_sel_range: "⊕ রেঞ্জ সিলেক্ট করুন", btn_gen_num: "⚡ নাম্বার জেনারেট করুন",
         btn_dl_txt: "⬇ ডাউনলোড (.TXT বটে পাঠান)", max50_hint: "⚠️ প্রতি রেঞ্জে সর্বোচ্চ ৫০টি নেওয়া যাবে। ৫০+ (১০০/২০০/৫০০/১০০০) লাগলে অ্যাডমিনকে বলুন।",
         wd_amt_lbl: "৩. উইথড্র অ্যামাউন্ট ($ ডলার)", btn_wd_sub: "✈️ উইথড্র রিকোয়েস্ট পাঠান",
-        nav_feed_full: "লাইভ ফিড", nav_tp_full: "টেস্ট SMS প্যানেল", nav_cs_full: "লাইভ গ্লোবাল CLI সার্চ", cs_title: "লাইভ গ্লোবাল CLI সার্চ", cs_sub: "SMSIFY HUB · ২৪ ঘণ্টার সক্রিয় রেঞ্জ", cs_sender_lbl: "সেন্ডার (CLI)", cs_sender_ph: "যেমন Facebook, WhatsApp, Telegram...", cs_msg_lbl: "মেসেজের লেখা (ঐচ্ছিক)", cs_msg_ph: "মেসেজের যেকোনো শব্দ...", cs_btn: "🔍 সক্রিয় রেঞ্জ খুঁজুন", tp_title: "টেস্ট SMS প্যানেল", tp_sub: "SMSIFY HUB · লাইভ ইনবাউন্ড", tp_inbound: "ইনবাউন্ড", tp_ranges: "সক্রিয় রেঞ্জ", tp_search_ph: "রেঞ্জ, দেশ, নাম্বার বা CLI খুঁজুন...", tp_hint: "💡 নাম্বার বা CLI-তে চাপ দিলেই কপি হবে · রেঞ্জের জন্য Copy বাটন চাপুন",
+        nav_feed_full: "লাইভ ফিড", nav_tp_full: "টেস্ট SMS প্যানেল", nav_cs_full: "CLI সার্চ", cs_title: "CLI সার্চ", cs_sub: "SMSIFY HUB · সক্রিয় রেঞ্জ", cs_sender_lbl: "সেন্ডার (CLI)", cs_sender_ph: "যেমন Facebook, WhatsApp, Telegram...", cs_msg_lbl: "মেসেজের লেখা (ঐচ্ছিক)", cs_msg_ph: "মেসেজের যেকোনো শব্দ...", cs_btn: "🔍 সক্রিয় রেঞ্জ খুঁজুন", tp_title: "টেস্ট SMS প্যানেল", tp_sub: "SMSIFY HUB · লাইভ ইনবাউন্ড", tp_inbound: "ইনবাউন্ড", tp_ranges: "সক্রিয় রেঞ্জ", tp_search_ph: "রেঞ্জ, দেশ, নাম্বার বা CLI খুঁজুন...", tp_hint: "💡 নাম্বার বা CLI-তে চাপ দিলেই কপি হবে · রেঞ্জের জন্য Copy বাটন চাপুন",
         feed_title: "লাইভ ফিড", feed_sub: "SMSIFY HUB · রিয়েল-টাইম স্ট্রিম", feed_live: "● লাইভ", feed_refresh: "রিফ্রেশ",
         feed_msgs: "মেসেজ", feed_ctys: "দেশ", feed_search_ph: "অ্যাপ, দেশ, OTP বা মেসেজ খুঁজুন...",
         finder_title: "CLI রেঞ্জ ফাইন্ডার", finder_sub: "সক্রিয় CLI রুট খুঁজুন ও কপি করুন", finder_search_ph: "🔍 সার্ভিস বা রেঞ্জ খুঁজুন (যেমন WhatsApp, 1XBet...)",
@@ -2162,7 +2208,7 @@
         num_gen: "🧮 नंबर जनरेटर", btn_sel_range: "⊕ रेंज चुनें", btn_gen_num: "⚡ नंबर जनरेट करें",
         btn_dl_txt: "⬇ डाउनलोड (.TXT बॉट में भेजें)", max50_hint: "⚠️ प्रति रेंज अधिकतम 50 नंबर। 50+ (100/200/500/1000) के लिए एडमिन से संपर्क करें।",
         wd_amt_lbl: "3. निकासी राशि ($ USD)", btn_wd_sub: "✈️ निकासी अनुरोध भेजें",
-        nav_feed_full: "लाइव फ़ीड", nav_tp_full: "टेस्ट SMS पैनल", nav_cs_full: "लाइव ग्लोबल CLI सर्च", cs_title: "लाइव ग्लोबल CLI सर्च", cs_sub: "SMSIFY HUB · 24 घंटे सक्रिय रेंज", cs_sender_lbl: "सेंडर (CLI)", cs_sender_ph: "जैसे Facebook, WhatsApp, Telegram...", cs_msg_lbl: "संदेश टेक्स्ट (वैकल्पिक)", cs_msg_ph: "संदेश का कोई भी शब्द...", cs_btn: "🔍 सक्रिय रेंज खोजें", tp_title: "टेस्ट SMS पैनल", tp_sub: "SMSIFY HUB · लाइव इनबाउंड", tp_inbound: "इनबाउंड", tp_ranges: "सक्रिय रेंज", tp_search_ph: "रेंज, देश, नंबर या CLI खोजें...", tp_hint: "💡 नंबर या CLI पर टैप करके कॉपी करें · रेंज के लिए Copy बटन दबाएं",
+        nav_feed_full: "लाइव फ़ीड", nav_tp_full: "टेस्ट SMS पैनल", nav_cs_full: "CLI सर्च", cs_title: "CLI सर्च", cs_sub: "SMSIFY HUB · सक्रिय रेंज", cs_sender_lbl: "सेंडर (CLI)", cs_sender_ph: "जैसे Facebook, WhatsApp, Telegram...", cs_msg_lbl: "संदेश टेक्स्ट (वैकल्पिक)", cs_msg_ph: "संदेश का कोई भी शब्द...", cs_btn: "🔍 सक्रिय रेंज खोजें", tp_title: "टेस्ट SMS पैनल", tp_sub: "SMSIFY HUB · लाइव इनबाउंड", tp_inbound: "इनबाउंड", tp_ranges: "सक्रिय रेंज", tp_search_ph: "रेंज, देश, नंबर या CLI खोजें...", tp_hint: "💡 नंबर या CLI पर टैप करके कॉपी करें · रेंज के लिए Copy बटन दबाएं",
         feed_title: "लाइव फ़ीड", feed_sub: "SMSIFY HUB · रीयल-टाइम स्ट्रीम", feed_live: "● लाइव", feed_refresh: "रिफ्रेश",
         feed_msgs: "संदेश", feed_ctys: "देश", feed_search_ph: "ऐप, देश, OTP या संदेश खोजें...",
         finder_title: "CLI रेंज फ़ाइंडर", finder_sub: "सक्रिय CLI रूट खोजें और कॉपी करें", finder_search_ph: "🔍 सेवा या रेंज खोजें (जैसे WhatsApp, 1XBet...)",
@@ -2191,7 +2237,7 @@
         num_gen: "🧮 نمبر جنریٹر", btn_sel_range: "⊕ رینج منتخب کریں", btn_gen_num: "⚡ نمبر جنریٹ کریں",
         btn_dl_txt: "⬇ ڈاؤن لوڈ (.TXT بوٹ میں بھیجیں)", max50_hint: "⚠️ فی رینج زیادہ سے زیادہ 50 نمبر۔ 50+ (100/200/500/1000) کے لیے ایڈمن سے رابطہ کریں۔",
         wd_amt_lbl: "3. رقم نکلوانے کی مقدار ($ USD)", btn_wd_sub: "✈️ رقم نکلوانے کی درخواست بھیجیں",
-        nav_feed_full: "لائیو فیڈ", nav_tp_full: "ٹیسٹ SMS پینل", nav_cs_full: "لائیو گلوبل CLI سرچ", cs_title: "لائیو گلوبل CLI سرچ", cs_sub: "SMSIFY HUB · 24 گھنٹے فعال رینجز", cs_sender_lbl: "سینڈر (CLI)", cs_sender_ph: "مثلاً Facebook, WhatsApp, Telegram...", cs_msg_lbl: "پیغام کا متن (اختیاری)", cs_msg_ph: "پیغام کا کوئی بھی لفظ...", cs_btn: "🔍 فعال رینجز تلاش کریں", tp_title: "ٹیسٹ SMS پینل", tp_sub: "SMSIFY HUB · لائیو ان باؤنڈ", tp_inbound: "ان باؤنڈ", tp_ranges: "فعال رینجز", tp_search_ph: "رینج، ملک، نمبر یا CLI تلاش کریں...", tp_hint: "💡 نمبر یا CLI پر ٹیپ کرکے کاپی کریں · رینج کے لیے Copy بٹن دبائیں",
+        nav_feed_full: "لائیو فیڈ", nav_tp_full: "ٹیسٹ SMS پینل", nav_cs_full: "CLI سرچ", cs_title: "CLI سرچ", cs_sub: "SMSIFY HUB · فعال رینجز", cs_sender_lbl: "سینڈر (CLI)", cs_sender_ph: "مثلاً Facebook, WhatsApp, Telegram...", cs_msg_lbl: "پیغام کا متن (اختیاری)", cs_msg_ph: "پیغام کا کوئی بھی لفظ...", cs_btn: "🔍 فعال رینجز تلاش کریں", tp_title: "ٹیسٹ SMS پینل", tp_sub: "SMSIFY HUB · لائیو ان باؤنڈ", tp_inbound: "ان باؤنڈ", tp_ranges: "فعال رینجز", tp_search_ph: "رینج، ملک، نمبر یا CLI تلاش کریں...", tp_hint: "💡 نمبر یا CLI پر ٹیپ کرکے کاپی کریں · رینج کے لیے Copy بٹن دبائیں",
         feed_title: "لائیو فیڈ", feed_sub: "SMSIFY HUB · رئیل ٹائم اسٹریم", feed_live: "● لائیو", feed_refresh: "ریفریش",
         feed_msgs: "پیغامات", feed_ctys: "ممالک", feed_search_ph: "ایپ، ملک، OTP یا پیغام تلاش کریں...",
         finder_title: "CLI رینج فائنڈر", finder_sub: "فعال CLI روٹس تلاش اور کاپی کریں", finder_search_ph: "🔍 سروس یا رینج تلاش کریں (مثلاً WhatsApp, 1XBet...)",
@@ -2985,6 +3031,10 @@
       const gnUsBtn = document.getElementById("gnCopyUsedBtn");
       if (gnUnBtn) gnUnBtn.textContent = gnUnSelCnt ? `📋 Copy Selected (${gnUnSelCnt})` : (gnUnusedRangeFilter ? `📋 Copy Range (${fTaken.length})` : "📋 Copy Range");
       if (gnUsBtn) gnUsBtn.textContent = gnUsSelCnt ? `📋 Copy Selected (${gnUsSelCnt})` : (gnUsedRangeFilter ? `📋 Copy Range (${fOtps.length})` : "📋 Copy Range");
+      const gnAllUnBtn = document.getElementById("gnCopyAllUnusedBtn");
+      const gnAllUsBtn = document.getElementById("gnCopyAllUsedBtn");
+      if (gnAllUnBtn) gnAllUnBtn.textContent = `📋 Copy All (${taken.length})`;
+      if (gnAllUsBtn) gnAllUsBtn.textContent = `📋 Copy All (${otps.length})`;
 
       document.getElementById("gnActiveCnt").textContent = taken.length;
       document.getElementById("gnActiveList").innerHTML = fTaken.length ? fTaken.map(x => {
@@ -3019,17 +3069,48 @@
       const filteredGnOtps = recQ ? flatGnOtps.filter(x => String(x.num||"").includes(recQ) || (x.app||"").toLowerCase().includes(recQ) || String(x.otp||"").includes(recQ) || (x.range||"").toLowerCase().includes(recQ)) : flatGnOtps;
       document.getElementById("gnRecOtpCount").textContent = filteredGnOtps.length;
       document.getElementById("gnRecOtpList").innerHTML = filteredGnOtps.length ? filteredGnOtps.slice(0, 40).map((x, idx) => {
-        const rwUsd = x.reward ? `+$${(Number(x.reward)/rate).toFixed(4)}` : "";
-        const safeMsg = (x.msg || `OTP Code: ${x.otp||""}`).replace(/</g,"&lt;").replace(/>/g,"&gt;");
-        const hlMsg = x.otp ? safeMsg.replace(x.otp, `<span class="otp-hl" onclick="copyText('${x.otp}')">${x.otp}</span>`) : safeMsg;
-        return `<div class="sms-card" style="border-color:rgba(16,185,129,0.4);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <div><span class="panel-tag">#${idx+1}</span> <b style="font-size:14px;">${x.app||"SMS"}</b> <span class="chip ok" style="padding:2px 7px; font-size:10px;">${x.cnt} OTP${x.cnt>1?"s":""}</span></div>
-            ${rwUsd?`<span class="price-pill">${rwUsd}</span>`:""}
+        const cleanRng = (() => {
+          const pts = String(x.range || "").trim().split(/\s+/).filter(Boolean);
+          if (pts.length >= 2 && pts[0].toLowerCase() === pts[1].toLowerCase()) pts.shift();
+          return pts.join(" ");
+        })();
+        let rwBdt = Number(x.reward || 0);
+        // If older OTP stored fallback 0.1 BDT or 0, match exact live batch rate for display
+        if (rwBdt <= 0.1001 && cleanRng && typeof liveData !== "undefined" && Array.isArray(liveData.batches)) {
+          const rLow = cleanRng.toLowerCase();
+          const mb = liveData.batches.find(b => {
+            const bn = String(b.name || "").trim().toLowerCase();
+            return bn && (bn === rLow || bn.includes(rLow) || rLow.includes(bn));
+          });
+          if (mb && Number(mb.rate || 0) > 0) rwBdt = Number(mb.rate);
+        }
+        const rwUsd = rwBdt > 0 ? `+$${(rwBdt / rate).toFixed(4)}` : "";
+        const numClean = "+" + String(x.num || "").replace(/^\+/, "");
+        const otpVal = String(x.otp || "").trim();
+        const otpEsc = otpVal.replace(/'/g, "\\'");
+        const safeMsg = (x.msg || `OTP Code: ${otpVal}`).replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        const hlMsg = otpVal ? safeMsg.replace(otpVal, `<span class="otp-hl" style="background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(16,185,129,0.22)); border:1px solid rgba(251,191,36,0.65); color:#fde68a; font-weight:900; padding:1px 7px; border-radius:6px; letter-spacing:0.8px; cursor:pointer; font-variant-numeric:tabular-nums;" onclick="copyText('${otpEsc}')">${otpVal}</span>`) : safeMsg;
+        return `<div class="sms-card" style="border:1px solid rgba(56,189,248,0.28); border-left:3.5px solid #10b981; background:linear-gradient(145deg,rgba(8,15,30,0.97),rgba(15,28,48,0.90)); box-shadow:0 6px 20px rgba(0,0,0,0.34); border-radius:14px; padding:11px 12px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+              <span class="panel-tag" style="background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; font-weight:900; font-size:10px; padding:2px 7px; border-radius:6px;">#${idx+1}</span>
+              <b style="font-size:14.5px; color:#f8fafc; letter-spacing:0.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${String(x.app||"SMS").replace(/</g,"&lt;")}</b>
+              <span class="chip ok" style="padding:2px 7px; font-size:9.5px; font-weight:800; background:rgba(16,185,129,0.18); border-color:rgba(52,211,153,0.55); color:#6ee7b7;">${x.cnt} OTP${x.cnt>1?"s":""}</span>
+            </div>
+            ${rwUsd?`<span class="price-pill" style="background:linear-gradient(135deg,rgba(16,185,129,0.26),rgba(6,182,212,0.2)); border:1px solid rgba(52,211,153,0.7); color:#a7f3d0; font-weight:900; font-size:11.5px; padding:3px 9px; border-radius:999px; font-variant-numeric:tabular-nums; white-space:nowrap;">${rwUsd}</span>`:""}
           </div>
-          <div class="meta-row"><div><div style="font-weight:800;"><code>+${String(x.num||"").replace(/^\+/,"")}</code></div><div style="font-size:11px; color:var(--muted);">${x.range||""}</div></div><button class="copy-btn" style="border-color:rgba(59,130,246,0.5); color:#93c5fd;" onclick="copyText('${x.otp||""}')">Copy: ${x.otp||""}</button></div>
-          <div class="sms-body">${hlMsg}</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:6px;">🕒 ${x.time||""}</div>
+          <div class="meta-row" style="background:rgba(2,6,23,0.68); border:1px solid rgba(56,189,248,0.2); border-radius:10px; padding:8px 10px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-weight:900; font-size:13.5px; color:#e2e8f0; cursor:pointer; font-variant-numeric:tabular-nums; letter-spacing:0.3px;" onclick="copyText('${numClean}')">${numClean}</div>
+              <div style="font-size:10.5px; color:#94a3b8; font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${cleanRng.replace(/</g,"&lt;")}</div>
+            </div>
+            <button type="button" class="copy-btn" style="flex-shrink:0; background:linear-gradient(135deg,#0ea5e9,#2563eb); border:1px solid rgba(125,211,252,0.45); color:#fff; font-weight:900; font-size:11.5px; padding:7px 11px; border-radius:9px; letter-spacing:0.5px; font-variant-numeric:tabular-nums; white-space:nowrap;" onclick="copyText('${otpEsc}')">Copy: ${otpVal}</button>
+          </div>
+          <div class="sms-body" style="background:rgba(3,10,24,0.72); border:1px solid rgba(148,163,184,0.16); border-radius:10px; padding:9px 10px; font-size:12.5px; color:#e2e8f0; line-height:1.5;">${hlMsg}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;">
+            <span style="font-size:10.5px; color:#94a3b8; font-weight:700; font-variant-numeric:tabular-nums;">🕒 ${String(x.time||"").replace(/</g,"&lt;")}</span>
+            ${otpVal?`<span style="font-size:10px; color:#38bdf8; font-weight:800; letter-spacing:0.5px; cursor:pointer;" onclick="copyText('${otpEsc}')">● TAP OTP</span>`:""}
+          </div>
         </div>`;
       }).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px;">No OTPs received on your numbers yet.</div>`;
     }
@@ -3123,6 +3204,19 @@
       const inRange = (userDoc.otp_numbers || []).filter(x => getNumRangeLabel(x) === gnUsedRangeFilter);
       const checked = inRange.filter(x => selectedNumSet.has(String(x.num || "")));
       const list = (checked.length ? checked : inRange).map(x => formatNumByCc(x.num));
+      if (!list.length) return showToast("No used numbers");
+      copyText(list.join("\n"));
+    }
+    function copyEveryUnusedGn() {
+      const usedSet = new Set((userDoc.otp_numbers || []).map(o => String(o.num || "").replace(/\D/g, "")));
+      const allUnused = (userDoc.my_numbers || []).filter(x => !usedSet.has(String(x.num || "").replace(/\D/g, "")));
+      const list = allUnused.map(x => formatNumByCc(x.num)).filter(Boolean);
+      if (!list.length) return showToast("No unused numbers");
+      copyText(list.join("\n"));
+    }
+    function copyEveryUsedGn() {
+      const allUsed = (userDoc.otp_numbers || []);
+      const list = allUsed.map(x => formatNumByCc(x.num)).filter(Boolean);
       if (!list.length) return showToast("No used numbers");
       copyText(list.join("\n"));
     }
@@ -4979,33 +5073,7 @@
                 </div>`;
     }
 
-    async function saveAdminLamixCookie() {
-      const inp = document.getElementById("admLamixCookieInp");
-      const st = document.getElementById("admLamixCookieStatus");
-      let val = (inp?.value || "").trim();
-      if (val.toLowerCase().startsWith("cookie:")) val = val.slice(7).trim();
-      if (val.length < 10) return showToast("⚠️ Paste valid Cookie value first");
-      try {
-        await pushAdminAction({ type: "set_lamix_cookie", cookie: val });
-        if (inp) inp.value = "";
-        if (st) { st.textContent = "● SENT"; st.className = "chip ok"; }
-        showToast("✅ Request sent! Bot is saving & testing...");
-      } catch (e) {
-        showToast("⚠️ Failed to send cookie");
-      }
-    }
-    async function clearAdminLamixCookie() {
-      const st = document.getElementById("admLamixCookieStatus");
-      try {
-        await pushAdminAction({ type: "clear_lamix_cookie" });
-        if (st) { st.textContent = "CLEARED"; st.className = "chip"; }
-        showToast("🗑 Cookie clear request sent");
-      } catch (e) {
-        showToast("⚠️ Failed to clear cookie");
-      }
-    }
-
-    // ===== LIVE GLOBAL CLI SEARCH =====
+    // ===== CLI SEARCH =====
     function quickCliSearch(name) {
       const inp = document.getElementById("csSenderInp");
       if (inp) inp.value = name;
@@ -5063,7 +5131,7 @@
       } catch (e) {
         if (pill) pill.textContent = "● OFFLINE";
         if (meta) meta.textContent = "⚠️ Search unreachable right now.";
-        showToast("⚠️ Live CLI Search unreachable");
+        showToast("⚠️ CLI Search unreachable");
       } finally {
         if (btn) {
           btn.disabled = false;
