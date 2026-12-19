@@ -734,18 +734,18 @@
       .admin-subpill { font-size: 8px; padding: 1.5px 7px; }
       #langTopBtn { padding: 5px 8px !important; font-size: 10.5px !important; }
       #userLivePill, #adminSyncPill { padding: 5px 9px !important; font-size: 10.5px !important; gap: 4px !important; }
-      #adminToggleBtn { width: 35px !important; height: 35px !important; font-size: 16.5px !important; }
+      #adminToggleBtn, #userSupportTopBtn { width: 35px !important; height: 35px !important; font-size: 16.5px !important; }
     }
     @media (min-width: 400px) {
       .topbar { padding: 10px 8px; gap: 8px; }
       .menu-btn { width: 38px; height: 38px; font-size: 19px; border-radius: 10px; }
-      .brand { font-size: 19px; gap: 9px; margin-left: 3px; }
+      .brand { font-size: 19.5px; gap: 10px; margin-left: 3px; }
       .brand-icon { width: 44px; height: 44px; }
       .admin-subpill { font-size: 8.5px; padding: 1.5px 8px; letter-spacing: 0.75px; }
       #langTopBtn { padding: 6px 9px !important; font-size: 11px !important; }
       #userLivePill, #adminSyncPill { padding: 6px 10px !important; font-size: 11px !important; gap: 5px !important; }
       #userLivePill .live-dot, #adminSyncPill .live-dot { width: 7px !important; height: 7px !important; }
-      #adminToggleBtn { width: 38px !important; height: 38px !important; font-size: 18px !important; border-radius: 10px !important; }
+      #adminToggleBtn, #userSupportTopBtn { width: 38px !important; height: 38px !important; font-size: 18px !important; border-radius: 10px !important; }
     }
   </style>
 </head>
@@ -765,6 +765,7 @@
       <div id="userLivePill" class="live-pill" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0;" onclick="switchMode('user','live')"><div class="live-dot" style="width:6px; height:6px;"></div> LIVE</div>
       <div id="adminSyncPill" class="live-pill hidden" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.20)); border-color:rgba(56,189,248,0.5); color:#7dd3fc;" onclick="if(typeof loadAdminStreams==='function'){loadAdminStreams();}if(typeof showToast==='function'){showToast('Admin synced!');}"><div class="live-dot" style="width:6px; height:6px; background:#38bdf8;"></div> SYNC</div>
       <button id="adminToggleBtn" class="shield-btn hidden" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0;" title="Toggle Admin Console" onclick="toggleAdminMode()">🛡️</button>
+      <button id="userSupportTopBtn" class="shield-btn" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22)); border-color:rgba(56,189,248,0.48);" title="Support" onclick="switchMode('user','support')">🎧</button>
     </div>
   </div>
 
@@ -2816,6 +2817,7 @@
     function checkAccessAndRender() {
       const isAdm = isAdminUser();
       document.getElementById("adminToggleBtn").classList.toggle("hidden", !isAdm);
+      const ustb = document.getElementById("userSupportTopBtn"); if (ustb) ustb.classList.toggle("hidden", isAdm);
       document.getElementById("drawerGoAdminBtn").classList.toggle("hidden", !isAdm);
 
       const needApproval = liveDoc.miniapp_approval_required !== false;
