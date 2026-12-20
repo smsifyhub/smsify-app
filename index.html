@@ -463,7 +463,7 @@
     .theme-dot { width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.72); cursor: pointer; transition: transform 0.15s ease; box-shadow: 0 0 10px rgba(255,255,255,0.26), inset 0 1px 2px rgba(255,255,255,0.55); }
     .theme-dot:active { transform: scale(0.9); }
 
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .quick-tile {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 11px 8px; text-align: center; cursor: pointer; transition: transform 0.12s;
@@ -749,6 +749,126 @@
       #userLivePill .live-dot, #adminSyncPill .live-dot { width: 7px !important; height: 7px !important; }
       #adminToggleBtn, #userSupportTopBtn { width: 38px !important; height: 38px !important; font-size: 18px !important; border-radius: 10px !important; }
     }
+    .guide-tile:active { transform: scale(0.96); }
+    .card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(2,6,23,0.34); }
+    #scrollTopBtn {
+      position: fixed; right: 14px; bottom: 78px; z-index: 95;
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.55);
+      background: linear-gradient(135deg, rgba(14,165,233,0.92), rgba(79,70,229,0.92));
+      color: #fff; font-size: 16px; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(14,165,233,0.38); cursor: pointer;
+    }
+    #scrollTopBtn.show { display: flex; }
+    #scrollTopBtn:active { transform: scale(0.92); }
+
+    /* === CYBER-AURORA LUXE DESIGN SYSTEM (100% LAG-FREE) === */
+    :root {
+      --bg: #03060f;
+      --card: rgba(11, 17, 34, 0.96);
+      --card2: rgba(15, 24, 46, 0.98);
+      --border: rgba(125, 211, 252, 0.16);
+      --aurora-line: linear-gradient(90deg, rgba(34,211,238,0.0), rgba(34,211,238,0.65), rgba(168,85,247,0.75), rgba(52,211,153,0.55), rgba(34,211,238,0.0));
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 8% 12%, var(--bg-glow-1), transparent 44%),
+        radial-gradient(circle at 92% 24%, var(--bg-glow-2), transparent 44%),
+        radial-gradient(circle at 50% 94%, var(--bg-glow-3), transparent 54%),
+        repeating-linear-gradient(135deg, rgba(148,163,184,0.018) 0px, rgba(148,163,184,0.018) 1px, transparent 1px, transparent 18px);
+    }
+    .topbar {
+      background: linear-gradient(180deg, rgba(6,10,22,0.98) 0%, rgba(10,16,32,0.96) 100%) !important;
+      border-bottom: 1px solid rgba(56,189,248,0.28) !important;
+      box-shadow: 0 4px 22px rgba(2,6,23,0.55), inset 0 -1px 0 rgba(168,85,247,0.22) !important;
+    }
+    .card {
+      background: linear-gradient(155deg, rgba(13,20,39,0.96) 0%, rgba(7,12,25,0.98) 100%) !important;
+      border: 1px solid rgba(125,211,252,0.18) !important;
+      border-radius: 17px !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(56,189,248,0.06), 0 10px 28px rgba(2,6,23,0.46) !important;
+    }
+    .card-header {
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148,163,184,0.10);
+      margin-bottom: 10px !important;
+    }
+    .stat-box {
+      border-radius: 15px !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 20px rgba(2,6,23,0.36) !important;
+    }
+    .stat-num, .mono { font-variant-numeric: tabular-nums; }
+    .primary-btn {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 52%, #a855f7 100%) !important;
+      border: 1px solid rgba(255,255,255,0.22) !important;
+      border-radius: 13px !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), 0 8px 22px rgba(79,70,229,0.36) !important;
+      letter-spacing: 0.2px;
+      transition: transform 0.12s ease;
+    }
+    .primary-btn:active { transform: scale(0.965); }
+    .chip {
+      background: rgba(15,23,42,0.82);
+      border: 1px solid rgba(148,163,184,0.24);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.12s ease;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, rgba(14,165,233,0.28), rgba(99,102,241,0.34)) !important;
+      border-color: rgba(56,189,248,0.72) !important;
+      color: #f0f9ff !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 12px rgba(14,165,233,0.22) !important;
+    }
+    .chip.ok {
+      background: rgba(16,185,129,0.16) !important;
+      border-color: rgba(52,211,153,0.48) !important;
+      color: #a7f3d0 !important;
+    }
+    .chip:active, .copy-btn:active, .act-btn:active, .nav-btn:active { transform: scale(0.95); }
+    .search-box {
+      background: rgba(4,8,19,0.88) !important;
+      border: 1px solid rgba(125,211,252,0.22) !important;
+      border-radius: 12px !important;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35) !important;
+      transition: border-color 0.15s ease;
+    }
+    .search-box:focus {
+      outline: none !important;
+      border-color: rgba(34,211,238,0.82) !important;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), 0 0 0 3px rgba(34,211,238,0.16) !important;
+    }
+    .bottom-nav {
+      background: linear-gradient(180deg, rgba(8,13,28,0.98) 0%, rgba(4,7,16,0.99) 100%) !important;
+      border-top: 1px solid rgba(56,189,248,0.28) !important;
+      box-shadow: 0 -6px 24px rgba(2,6,23,0.62), inset 0 1px 0 rgba(168,85,247,0.22) !important;
+    }
+    .nav-btn.active {
+      background: linear-gradient(180deg, rgba(14,165,233,0.18), rgba(99,102,241,0.08)) !important;
+      border-top: 2px solid #38bdf8 !important;
+      border-radius: 10px 10px 0 0;
+    }
+    .quick-tile {
+      border-radius: 15px !important;
+      background: linear-gradient(155deg, rgba(15,23,42,0.92), rgba(9,14,28,0.96)) !important;
+      border: 1px solid rgba(125,211,252,0.18) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px rgba(2,6,23,0.35) !important;
+      transition: transform 0.12s ease;
+    }
+    .quick-tile:active { transform: scale(0.95); }
+    #admQuickBar button {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 14px rgba(2,6,23,0.34);
+      transition: transform 0.12s ease;
+    }
+    #admQuickBar button:active { transform: scale(0.95); }
+    #profLastOtpCard {
+      box-shadow: inset 0 1px 0 rgba(167,243,208,0.22), 0 8px 24px rgba(16,185,129,0.20) !important;
+    }
+    #scrollTopBtn {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7) !important;
+      border: 1px solid rgba(255,255,255,0.28) !important;
+      box-shadow: 0 8px 22px rgba(99,102,241,0.44) !important;
+    }
   </style>
 </head>
 <body>
@@ -1008,13 +1128,36 @@
         <div id="profBadgesGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;"></div>
       </div>
 
+      <div id="profLastOtpCard" class="card hidden" style="border-color:rgba(16,185,129,0.45); background:linear-gradient(145deg,rgba(6,78,59,0.34),rgba(15,23,42,0.95)); padding:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <span style="font-size:12.5px; font-weight:900; color:#6ee7b7;">⚡ Latest OTP Shortcut</span>
+          <button type="button" class="chip" style="padding:2px 9px; font-size:10px; font-weight:800;" onclick="switchUserTab('getnum')">View All →</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="profLastOtpLogo" style="flex-shrink:0;"></div>
+          <div style="flex:1; min-width:0;">
+            <div id="profLastOtpNum" style="font-size:12.5px; font-weight:800; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+            <div id="profLastOtpMeta" style="font-size:11px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+          </div>
+          <button id="profLastOtpCopyBtn" type="button" class="copy-btn" style="padding:7px 11px; font-size:11.5px; font-weight:900; background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; white-space:nowrap; flex-shrink:0;" onclick="copyLatestUserOtp()">📋 Copy OTP</button>
+        </div>
+      </div>
+
       <div id="profAppGuideCard" class="card" style="border-color:rgba(56,189,248,0.42); background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,58,138,0.26));">
         <div class="card-header">
           <span style="color:#7dd3fc; font-weight:900;" data-i18n="prof_guides_title">🎬 App Work Guides &amp; Video</span>
           <span id="profGuideCnt" class="chip ok" style="padding:2px 9px; font-size:11px;">0 Apps</span>
         </div>
         <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">Tap any app below to view work rules &amp; jump directly to its tutorial video group.</div>
-        <div id="profAppGuideGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;"></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <input id="profGuideSearch" class="search-box" placeholder="🔍 Search app guide (e.g. Uber, Bybit, eBay)..." oninput="renderProfileAppGuides()" style="margin:0; padding:8px 12px; font-size:12px;" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="pgFilterAll" class="chip active" onclick="setProfGuideFilter('all')" style="padding:4px 10px; font-size:10.5px; font-weight:800;">All</button>
+            <button id="pgFilterVideo" class="chip" onclick="setProfGuideFilter('video')" style="padding:4px 10px; font-size:10.5px; font-weight:800;">▶ Video</button>
+            <button id="pgFilterRules" class="chip" onclick="setProfGuideFilter('rules')" style="padding:4px 10px; font-size:10.5px; font-weight:800;">📖 Rules</button>
+          </div>
+        </div>
+        <div id="profAppGuideGrid" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; box-sizing:border-box; align-items:stretch;"></div>
       </div>
 
     </div>
@@ -1390,6 +1533,28 @@
   <div id="adminApp" class="container hidden">
     <!-- ADMIN 1: DASHBOARD -->
     <div id="atab-dashboard" class="anim-in">
+      <div id="admQuickBar" style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:10px;">
+        <button type="button" onclick="switchAdminTab('pending')" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 4px; border-radius:12px; border:1px solid rgba(251,191,36,0.42); background:rgba(245,158,11,0.12); color:#fde68a; font-size:10.5px; font-weight:800; cursor:pointer; min-width:0;">
+          <span id="aqPendingCnt" style="font-size:14px; font-weight:900; color:#fbbf24;">0</span>
+          <span style="white-space:nowrap;">⏳ Pending</span>
+        </button>
+        <button type="button" onclick="switchAdminTab('withdraw')" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 4px; border-radius:12px; border:1px solid rgba(244,63,94,0.42); background:rgba(244,63,94,0.12); color:#fecdd3; font-size:10.5px; font-weight:800; cursor:pointer; min-width:0;">
+          <span id="aqWithdrawCnt" style="font-size:14px; font-weight:900; color:#fb7185;">0</span>
+          <span style="white-space:nowrap;">💸 Payout</span>
+        </button>
+        <button type="button" onclick="switchAdminTab('users')" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 4px; border-radius:12px; border:1px solid rgba(56,189,248,0.42); background:rgba(14,165,233,0.12); color:#bae6fd; font-size:10.5px; font-weight:800; cursor:pointer; min-width:0;">
+          <span id="aqUsersCnt" style="font-size:14px; font-weight:900; color:#38bdf8;">0</span>
+          <span style="white-space:nowrap;">👥 Users</span>
+        </button>
+        <button type="button" onclick="switchAdminTab('chat')" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:8px 4px; border-radius:12px; border:1px solid rgba(168,85,247,0.42); background:rgba(168,85,247,0.12); color:#e9d5ff; font-size:10.5px; font-weight:800; cursor:pointer; min-width:0;">
+          <span style="font-size:14px; font-weight:900; color:#c084fc;">💬</span>
+          <span style="white-space:nowrap;">Support</span>
+        </button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px;">
+        <button type="button" onclick="switchAdminTab('upload')" style="padding:7px 10px; border-radius:10px; border:1px solid rgba(16,185,129,0.42); background:rgba(16,185,129,0.12); color:#a7f3d0; font-size:11px; font-weight:800; cursor:pointer;">⬆ Upload Numbers</button>
+        <button type="button" onclick="switchAdminTab('botctrl')" style="padding:7px 10px; border-radius:10px; border:1px solid rgba(99,102,241,0.42); background:rgba(99,102,241,0.14); color:#c7d2fe; font-size:11px; font-weight:800; cursor:pointer;">⚙ Bot Controls</button>
+      </div>
       <div class="card" style="padding:12px; border-color:rgba(56,189,248,0.38); background:linear-gradient(145deg,rgba(14,165,233,0.12),rgba(15,23,42,0.92)); margin-bottom:12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
           <span style="font-weight:900; font-size:13px; color:#7dd3fc;">📢 Live Announcement Banner</span>
@@ -2179,36 +2344,41 @@
     };
 
     const COUNTRIES_DB = [
-      ["Afghanistan","AF","+93"],["Albania","AL","+355"],["Algeria","DZ","+213"],["Angola","AO","+244"],["Argentina","AR","+54"],
-      ["Armenia","AM","+374"],["Australia","AU","+61"],["Austria","AT","+43"],["Azerbaijan","AZ","+994"],["Bahrain","BH","+973"],
-      ["Bangladesh","BD","+880"],["Belarus","BY","+375"],["Belgium","BE","+32"],["Benin","BJ","+229"],["Bolivia","BO","+591"],
-      ["Bosnia & Herzegovina","BA","+387"],["Botswana","BW","+267"],["Brazil","BR","+55"],["Bulgaria","BG","+359"],["Burkina Faso","BF","+226"],
-      ["Burundi","BI","+257"],["Cambodia","KH","+855"],["Cameroon","CM","+237"],["Canada","CA","+1"],["Chad","TD","+235"],
-      ["Chile","CL","+56"],["China","CN","+86"],["Colombia","CO","+57"],["Congo","CG","+242"],["DR Congo","CD","+243"],
-      ["Costa Rica","CR","+506"],["Croatia","HR","+385"],["Cuba","CU","+53"],["Cyprus","CY","+357"],["Czechia","CZ","+420"],
-      ["Denmark","DK","+45"],["Djibouti","DJ","+253"],["Dominican Rep.","DO","+1"],["Ecuador","EC","+593"],["Egypt","EG","+20"],
-      ["El Salvador","SV","+503"],["Estonia","EE","+372"],["Ethiopia","ET","+251"],["Finland","FI","+358"],["France","FR","+33"],
-      ["Gabon","GA","+241"],["Gambia","GM","+220"],["Georgia","GE","+995"],["Germany","DE","+49"],["Ghana","GH","+233"],
-      ["Greece","GR","+30"],["Guatemala","GT","+502"],["Guinea","GN","+224"],["Haiti","HT","+509"],["Honduras","HN","+504"],
-      ["Hong Kong","HK","+852"],["Hungary","HU","+36"],["India","IN","+91"],["Indonesia","ID","+62"],["Iran","IR","+98"],
-      ["Iraq","IQ","+964"],["Ireland","IE","+353"],["Israel","IL","+972"],["Italy","IT","+39"],["Ivory Coast","CI","+225"],
-      ["Jamaica","JM","+1"],["Japan","JP","+81"],["Jordan","JO","+962"],["Kazakhstan","KZ","+7"],["Kenya","KE","+254"],
-      ["Kuwait","KW","+965"],["Kyrgyzstan","KG","+996"],["Laos","LA","+856"],["Latvia","LV","+371"],["Lebanon","LB","+961"],
-      ["Liberia","LR","+231"],["Libya","LY","+218"],["Lithuania","LT","+370"],["Luxembourg","LU","+352"],["Madagascar","MG","+261"],
-      ["Malawi","MW","+265"],["Malaysia","MY","+60"],["Maldives","MV","+960"],["Mali","ML","+223"],["Mauritania","MR","+222"],
-      ["Mexico","MX","+52"],["Moldova","MD","+373"],["Mongolia","MN","+976"],["Morocco","MA","+212"],["Mozambique","MZ","+258"],
-      ["Myanmar","MM","+95"],["Namibia","NA","+264"],["Nepal","NP","+977"],["Netherlands","NL","+31"],["New Zealand","NZ","+64"],
-      ["Nicaragua","NI","+505"],["Niger","NE","+227"],["Nigeria","NG","+234"],["North Macedonia","MK","+389"],["Norway","NO","+47"],
-      ["Oman","OM","+968"],["Pakistan","PK","+92"],["Palestine","PS","+970"],["Panama","PA","+507"],["Paraguay","PY","+595"],
-      ["Peru","PE","+51"],["Philippines","PH","+63"],["Poland","PL","+48"],["Portugal","PT","+351"],["Qatar","QA","+974"],
-      ["Romania","RO","+40"],["Russia","RU","+7"],["Rwanda","RW","+250"],["Saudi Arabia","SA","+966"],["Senegal","SN","+221"],
-      ["Serbia","RS","+381"],["Sierra Leone","SL","+232"],["Singapore","SG","+65"],["Slovakia","SK","+421"],["Slovenia","SI","+386"],
-      ["Somalia","SO","+252"],["South Africa","ZA","+27"],["South Korea","KR","+82"],["Spain","ES","+34"],["Sri Lanka","LK","+94"],
-      ["Sudan","SD","+249"],["Sweden","SE","+46"],["Switzerland","CH","+41"],["Syria","SY","+963"],["Taiwan","TW","+886"],
-      ["Tajikistan","TJ","+992"],["Tanzania","TZ","+255"],["Thailand","TH","+66"],["Togo","TG","+228"],["Tunisia","TN","+216"],
-      ["Turkey","TR","+90"],["Turkmenistan","TM","+993"],["Uganda","UG","+256"],["Ukraine","UA","+380"],["UAE","AE","+971"],
-      ["United Kingdom","GB","+44"],["United States","US","+1"],["Uruguay","UY","+598"],["Uzbekistan","UZ","+998"],["Venezuela","VE","+58"],
-      ["Vietnam","VN","+84"],["Yemen","YE","+967"],["Zambia","ZM","+260"],["Zimbabwe","ZW","+263"]
+      ["Afghanistan", "AF", "+93"],["Albania", "AL", "+355"],["Algeria", "DZ", "+213"],["Angola", "AO", "+244"],["Argentina", "AR", "+54"],
+      ["Armenia", "AM", "+374"],["Australia", "AU", "+61"],["Austria", "AT", "+43"],["Azerbaijan", "AZ", "+994"],["Bahrain", "BH", "+973"],
+      ["Bangladesh", "BD", "+880"],["Belarus", "BY", "+375"],["Belgium", "BE", "+32"],["Belize", "BZ", "+501"],["Benin", "BJ", "+229"],
+      ["Bhutan", "BT", "+975"],["Bolivia", "BO", "+591"],["Bosnia & Herzegovina", "BA", "+387"],["Botswana", "BW", "+267"],["Brazil", "BR", "+55"],
+      ["Brunei", "BN", "+673"],["Bulgaria", "BG", "+359"],["Burkina Faso", "BF", "+226"],["Burundi", "BI", "+257"],["Cambodia", "KH", "+855"],
+      ["Cameroon", "CM", "+237"],["Canada", "CA", "+1"],["Cape Verde", "CV", "+238"],["Central", "CF", "+236"],["Central African Republic", "CF", "+236"],
+      ["Chad", "TD", "+235"],["Chile", "CL", "+56"],["China", "CN", "+86"],["Colombia", "CO", "+57"],["Comoros", "KM", "+269"],
+      ["Congo", "CG", "+242"],["Costa Rica", "CR", "+506"],["Croatia", "HR", "+385"],["Cuba", "CU", "+53"],["Cyprus", "CY", "+357"],
+      ["Czechia", "CZ", "+420"],["Denmark", "DK", "+45"],["Djibouti", "DJ", "+253"],["Dominican Rep.", "DO", "+1"],["DR Congo", "CD", "+243"],
+      ["Ecuador", "EC", "+593"],["Egypt", "EG", "+20"],["El Salvador", "SV", "+503"],["Equatorial Guinea", "GQ", "+240"],["Eritrea", "ER", "+291"],
+      ["Estonia", "EE", "+372"],["Eswatini", "SZ", "+268"],["Ethiopia", "ET", "+251"],["Fiji", "FJ", "+679"],["Finland", "FI", "+358"],
+      ["France", "FR", "+33"],["Gabon", "GA", "+241"],["Gambia", "GM", "+220"],["Georgia", "GE", "+995"],["Germany", "DE", "+49"],
+      ["Ghana", "GH", "+233"],["Greece", "GR", "+30"],["Guatemala", "GT", "+502"],["Guinea", "GN", "+224"],["Guinea-Bissau", "GW", "+245"],
+      ["Guyana", "GY", "+592"],["Haiti", "HT", "+509"],["Honduras", "HN", "+504"],["Hong Kong", "HK", "+852"],["Hungary", "HU", "+36"],
+      ["Iceland", "IS", "+354"],["India", "IN", "+91"],["Indonesia", "ID", "+62"],["Iran", "IR", "+98"],["Iraq", "IQ", "+964"],
+      ["Ireland", "IE", "+353"],["Israel", "IL", "+972"],["Italy", "IT", "+39"],["Ivory Coast", "CI", "+225"],["Jamaica", "JM", "+1"],
+      ["Japan", "JP", "+81"],["Jordan", "JO", "+962"],["Kazakhstan", "KZ", "+7"],["Kenya", "KE", "+254"],["Kuwait", "KW", "+965"],
+      ["Kyrgyzstan", "KG", "+996"],["Laos", "LA", "+856"],["Latvia", "LV", "+371"],["Lebanon", "LB", "+961"],["Lesotho", "LS", "+266"],
+      ["Liberia", "LR", "+231"],["Libya", "LY", "+218"],["Lithuania", "LT", "+370"],["Luxembourg", "LU", "+352"],["Macau", "MO", "+853"],
+      ["Madagascar", "MG", "+261"],["Malawi", "MW", "+265"],["Malaysia", "MY", "+60"],["Maldives", "MV", "+960"],["Mali", "ML", "+223"],
+      ["Malta", "MT", "+356"],["Mauritania", "MR", "+222"],["Mauritius", "MU", "+230"],["Mexico", "MX", "+52"],["Moldova", "MD", "+373"],
+      ["Mongolia", "MN", "+976"],["Montenegro", "ME", "+382"],["Morocco", "MA", "+212"],["Mozambique", "MZ", "+258"],["Myanmar", "MM", "+95"],
+      ["Namibia", "NA", "+264"],["Nepal", "NP", "+977"],["Netherlands", "NL", "+31"],["New Zealand", "NZ", "+64"],["Nicaragua", "NI", "+505"],
+      ["Niger", "NE", "+227"],["Nigeria", "NG", "+234"],["North Macedonia", "MK", "+389"],["Norway", "NO", "+47"],["Oman", "OM", "+968"],
+      ["Pakistan", "PK", "+92"],["Palestine", "PS", "+970"],["Panama", "PA", "+507"],["Papua New Guinea", "PG", "+675"],["Paraguay", "PY", "+595"],
+      ["Peru", "PE", "+51"],["Philippines", "PH", "+63"],["Poland", "PL", "+48"],["Portugal", "PT", "+351"],["Puerto Rico", "PR", "+1"],
+      ["Qatar", "QA", "+974"],["Romania", "RO", "+40"],["Russia", "RU", "+7"],["Rwanda", "RW", "+250"],["Sao Tome", "ST", "+239"],
+      ["Saudi Arabia", "SA", "+966"],["Senegal", "SN", "+221"],["Serbia", "RS", "+381"],["Seychelles", "SC", "+248"],["Sierra Leone", "SL", "+232"],
+      ["Singapore", "SG", "+65"],["Slovakia", "SK", "+421"],["Slovenia", "SI", "+386"],["Somalia", "SO", "+252"],["South Africa", "ZA", "+27"],
+      ["South Korea", "KR", "+82"],["South Sudan", "SS", "+211"],["Spain", "ES", "+34"],["Sri Lanka", "LK", "+94"],["Sudan", "SD", "+249"],
+      ["Suriname", "SR", "+597"],["Sweden", "SE", "+46"],["Switzerland", "CH", "+41"],["Syria", "SY", "+963"],["Taiwan", "TW", "+886"],
+      ["Tajikistan", "TJ", "+992"],["Tanzania", "TZ", "+255"],["Thailand", "TH", "+66"],["Timor-Leste", "TL", "+670"],["Togo", "TG", "+228"],
+      ["Tunisia", "TN", "+216"],["Turkey", "TR", "+90"],["Turkmenistan", "TM", "+993"],["UAE", "AE", "+971"],["Uganda", "UG", "+256"],
+      ["Ukraine", "UA", "+380"],["United Kingdom", "GB", "+44"],["United States", "US", "+1"],["Uruguay", "UY", "+598"],["Uzbekistan", "UZ", "+998"],
+      ["Venezuela", "VE", "+58"],["Vietnam", "VN", "+84"],["Yemen", "YE", "+967"],["Zambia", "ZM", "+260"],["Zimbabwe", "ZW", "+263"]
     ];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -2438,29 +2608,35 @@
     let selectedBatchId = null;
     let uploadBatchTarget = "both";
     const CALLING_COUNTRY_MAP = {
-      "93":"Afghanistan","355":"Albania","213":"Algeria","244":"Angola","54":"Argentina","374":"Armenia",
-      "61":"Australia","43":"Austria","994":"Azerbaijan","973":"Bahrain","880":"Bangladesh","375":"Belarus",
-      "32":"Belgium","229":"Benin","591":"Bolivia","387":"Bosnia","267":"Botswana","55":"Brazil","359":"Bulgaria",
-      "226":"Burkina Faso","257":"Burundi","855":"Cambodia","237":"Cameroon","1":"USA / Canada","235":"Chad",
-      "56":"Chile","86":"China","57":"Colombia","242":"Congo","243":"DR Congo","506":"Costa Rica","385":"Croatia",
-      "53":"Cuba","357":"Cyprus","420":"Czechia","45":"Denmark","253":"Djibouti","593":"Ecuador","20":"Egypt",
-      "503":"El Salvador","372":"Estonia","251":"Ethiopia","358":"Finland","33":"France","241":"Gabon",
-      "220":"Gambia","995":"Georgia","49":"Germany","233":"Ghana","30":"Greece","502":"Guatemala","224":"Guinea",
-      "509":"Haiti","504":"Honduras","852":"Hong Kong","36":"Hungary","91":"India","62":"Indonesia","98":"Iran",
-      "964":"Iraq","353":"Ireland","972":"Israel","39":"Italy","225":"Ivory Coast","81":"Japan","962":"Jordan",
-      "7":"Russia / Kazakhstan","254":"Kenya","965":"Kuwait","996":"Kyrgyzstan","856":"Laos","371":"Latvia",
-      "961":"Lebanon","231":"Liberia","218":"Libya","370":"Lithuania","352":"Luxembourg","261":"Madagascar",
-      "265":"Malawi","60":"Malaysia","960":"Maldives","223":"Mali","222":"Mauritania","52":"Mexico",
-      "373":"Moldova","976":"Mongolia","212":"Morocco","258":"Mozambique","95":"Myanmar","264":"Namibia",
-      "977":"Nepal","31":"Netherlands","64":"New Zealand","505":"Nicaragua","227":"Niger","234":"Nigeria",
-      "389":"North Macedonia","47":"Norway","968":"Oman","92":"Pakistan","970":"Palestine","507":"Panama",
-      "595":"Paraguay","51":"Peru","63":"Philippines","48":"Poland","351":"Portugal","974":"Qatar",
-      "40":"Romania","250":"Rwanda","966":"Saudi Arabia","221":"Senegal","381":"Serbia","232":"Sierra Leone",
-      "65":"Singapore","421":"Slovakia","386":"Slovenia","252":"Somalia","27":"South Africa","82":"South Korea",
-      "34":"Spain","94":"Sri Lanka","249":"Sudan","46":"Sweden","41":"Switzerland","963":"Syria","886":"Taiwan",
-      "992":"Tajikistan","255":"Tanzania","66":"Thailand","228":"Togo","216":"Tunisia","90":"Turkey",
-      "993":"Turkmenistan","256":"Uganda","380":"Ukraine","971":"UAE","44":"United Kingdom","598":"Uruguay",
-      "998":"Uzbekistan","58":"Venezuela","84":"Vietnam","967":"Yemen","260":"Zambia","263":"Zimbabwe"
+      "1":"USA / Canada","7":"Russia / Kazakhstan","20":"Egypt","27":"South Africa","30":"Greece","31":"Netherlands",
+      "32":"Belgium","33":"France","34":"Spain","36":"Hungary","39":"Italy","40":"Romania",
+      "41":"Switzerland","43":"Austria","44":"United Kingdom","45":"Denmark","46":"Sweden","47":"Norway",
+      "48":"Poland","49":"Germany","51":"Peru","52":"Mexico","53":"Cuba","54":"Argentina",
+      "55":"Brazil","56":"Chile","57":"Colombia","58":"Venezuela","60":"Malaysia","61":"Australia",
+      "62":"Indonesia","63":"Philippines","64":"New Zealand","65":"Singapore","66":"Thailand","81":"Japan",
+      "82":"South Korea","84":"Vietnam","86":"China","90":"Turkey","91":"India","92":"Pakistan",
+      "93":"Afghanistan","94":"Sri Lanka","95":"Myanmar","98":"Iran","211":"South Sudan","212":"Morocco",
+      "213":"Algeria","216":"Tunisia","218":"Libya","220":"Gambia","221":"Senegal","222":"Mauritania",
+      "223":"Mali","224":"Guinea","225":"Ivory Coast","226":"Burkina Faso","227":"Niger","228":"Togo",
+      "229":"Benin","230":"Mauritius","231":"Liberia","232":"Sierra Leone","233":"Ghana","234":"Nigeria",
+      "235":"Chad","236":"Central African Republic","237":"Cameroon","238":"Cape Verde","239":"Sao Tome","240":"Equatorial Guinea",
+      "241":"Gabon","242":"Congo","243":"DR Congo","244":"Angola","245":"Guinea-Bissau","248":"Seychelles",
+      "249":"Sudan","250":"Rwanda","251":"Ethiopia","252":"Somalia","253":"Djibouti","254":"Kenya",
+      "255":"Tanzania","256":"Uganda","257":"Burundi","258":"Mozambique","260":"Zambia","261":"Madagascar",
+      "263":"Zimbabwe","264":"Namibia","265":"Malawi","266":"Lesotho","267":"Botswana","268":"Eswatini",
+      "269":"Comoros","291":"Eritrea","351":"Portugal","352":"Luxembourg","353":"Ireland","354":"Iceland",
+      "355":"Albania","356":"Malta","357":"Cyprus","358":"Finland","359":"Bulgaria","370":"Lithuania",
+      "371":"Latvia","372":"Estonia","373":"Moldova","374":"Armenia","375":"Belarus","380":"Ukraine",
+      "381":"Serbia","382":"Montenegro","385":"Croatia","386":"Slovenia","387":"Bosnia","389":"North Macedonia",
+      "420":"Czechia","421":"Slovakia","501":"Belize","502":"Guatemala","503":"El Salvador","504":"Honduras",
+      "505":"Nicaragua","506":"Costa Rica","507":"Panama","509":"Haiti","591":"Bolivia","592":"Guyana",
+      "593":"Ecuador","595":"Paraguay","597":"Suriname","598":"Uruguay","670":"Timor-Leste","673":"Brunei",
+      "675":"Papua New Guinea","679":"Fiji","852":"Hong Kong","853":"Macau","855":"Cambodia","856":"Laos",
+      "880":"Bangladesh","886":"Taiwan","960":"Maldives","961":"Lebanon","962":"Jordan","963":"Syria",
+      "964":"Iraq","965":"Kuwait","966":"Saudi Arabia","967":"Yemen","968":"Oman","970":"Palestine",
+      "971":"UAE","972":"Israel","973":"Bahrain","974":"Qatar","975":"Bhutan","976":"Mongolia",
+      "977":"Nepal","992":"Tajikistan","993":"Turkmenistan","994":"Azerbaijan","995":"Georgia","996":"Kyrgyzstan",
+      "998":"Uzbekistan"
     };
     let includeCountryCode = localStorage.getItem("smsify_cc_mode") !== "off";
     let gnUnusedRangeFilter = "";
@@ -2566,6 +2742,12 @@
       } catch (e) {
         return false;
       }
+    }
+    function copyLatestUserOtp() {
+      const val = String(window._latestUserOtpCode || "").trim();
+      if (!val) return showToast("No OTP yet!");
+      try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred("light"); } catch (e) {}
+      copyText(val);
     }
     function copyText(txt) {
       const str = String(txt == null ? "" : txt);
@@ -3041,6 +3223,33 @@
       if (document.getElementById("profSuccessChip")) document.getElementById("profSuccessChip").textContent = hitPct + "% Hit Rate";
       if (document.getElementById("profSuccessPctTxt")) document.getElementById("profSuccessPctTxt").textContent = hitPct + "%";
       if (document.getElementById("profSuccessBar")) document.getElementById("profSuccessBar").style.width = hitPct + "%";
+
+      // Populate Latest OTP Quick Shortcut Card
+      const lastCard = document.getElementById("profLastOtpCard");
+      if (lastCard) {
+        if (otpNums.length > 0) {
+          const latest = otpNums[otpNums.length - 1];
+          const otpsArr = Array.isArray(latest.otps) ? latest.otps : [];
+          const lastOtpObj = otpsArr.length ? otpsArr[otpsArr.length - 1] : latest;
+          const otpCode = String((lastOtpObj && (lastOtpObj.otp || lastOtpObj.code)) || latest.otp || latest.code || "").trim();
+          const appLbl = String(latest.app || latest.service || "SMS");
+          const numLbl = String(latest.num || "");
+          const tLbl = String((lastOtpObj && lastOtpObj.time) || latest.time || "");
+          window._latestUserOtpCode = otpCode;
+          const lgEl = document.getElementById("profLastOtpLogo");
+          const nmEl = document.getElementById("profLastOtpNum");
+          const mtEl = document.getElementById("profLastOtpMeta");
+          const cbEl = document.getElementById("profLastOtpCopyBtn");
+          if (lgEl) lgEl.innerHTML = getAppLogoHtml(appLbl, 34);
+          if (nmEl) nmEl.textContent = numLbl || appLbl;
+          if (mtEl) mtEl.textContent = `${appLbl}${otpCode ? " • OTP: " + otpCode : ""}${tLbl ? " • " + tLbl : ""}`;
+          if (cbEl) cbEl.textContent = otpCode ? `📋 ${otpCode}` : "📋 Copy Num";
+          if (!otpCode) window._latestUserOtpCode = numLbl;
+          lastCard.classList.remove("hidden");
+        } else {
+          lastCard.classList.add("hidden");
+        }
+      }
 
       const hasPaid = Number(userDoc.total_withdrawn || 0) > 0 || userWithdrawals.some(w => w.status === "approved");
       const badges = [
@@ -3549,55 +3758,199 @@
       showToast("OTP history cleared!");
     }
 
+    const APP_LOGO_DOMAINS = [
+      ["1xcasino", "1xcasino.com"],
+      ["1xbet", "1xbet.com"],
+      ["22bet", "22bet.com"],
+      ["linebet", "linebet.com"],
+      ["melbet", "melbet.com"],
+      ["unibet", "unibet.com"],
+      ["mostbet", "mostbet.com"],
+      ["bet365", "bet365.com"],
+      ["betway", "betway.com"],
+      ["parimatch", "parimatch.com"],
+      ["brevo", "brevo.com"],
+      ["badoo", "badoo.com"],
+      ["worldfirst", "worldfirst.com"],
+      ["bybit", "bybit.com"],
+      ["gate", "gate.io"],
+      ["keeta", "keeta-global.com"],
+      ["foodora", "foodora.com"],
+      ["foodpanda", "foodpanda.com"],
+      ["activision", "activision.com"],
+      ["huawei", "huawei.com"],
+      ["tunetalk", "tunetalk.com"],
+      ["tune talk", "tunetalk.com"],
+      ["hkticketing", "hkticketing.com"],
+      ["hk ticketing", "hkticketing.com"],
+      ["iatsms", "hkticketing.com"],
+      ["ticket", "hkticketing.com"],
+      ["qtr airways", "qatarairways.com"],
+      ["qatar", "qatarairways.com"],
+      ["coinw", "coinw.com"],
+      ["idcat", "aoc.cat"],
+      ["heytea", "heytea.com"],
+      ["iqos", "iqos.com"],
+      ["apole", "apple.com"],
+      ["apple", "apple.com"],
+      ["aia", "aia.com"],
+      ["gitlab", "gitlab.com"],
+      ["github", "github.com"],
+      ["dhl", "dhl.com"],
+      ["alipay", "alipay.com"],
+      ["uber", "uber.com"],
+      ["coinbase", "coinbase.com"],
+      ["binance", "binance.com"],
+      ["kucoin", "kucoin.com"],
+      ["bitget", "bitget.com"],
+      ["mexc", "mexc.com"],
+      ["kraken", "kraken.com"],
+      ["okx", "okx.com"],
+      ["paypal", "paypal.com"],
+      ["ebay", "ebay.com"],
+      ["grab", "grab.com"],
+      ["gojek", "gojek.com"],
+      ["bolt", "bolt.eu"],
+      ["bumble", "bumble.com"],
+      ["shopee", "shopee.com"],
+      ["tinder", "tinder.com"],
+      ["threads", "threads.net"],
+      ["instagram", "instagram.com"],
+      ["whatsapp", "whatsapp.com"],
+      ["telegram", "telegram.org"],
+      ["facebook", "facebook.com"],
+      ["tiktok", "tiktok.com"],
+      ["snapchat", "snapchat.com"],
+      ["snap", "snapchat.com"],
+      ["discord", "discord.com"],
+      ["youtube", "youtube.com"],
+      ["amazon", "amazon.com"],
+      ["wechat", "wechat.com"],
+      ["viber", "viber.com"],
+      ["signal", "signal.org"],
+      ["openai", "openai.com"],
+      ["chatgpt", "openai.com"],
+      ["yango", "yango.com"],
+      ["taobao", "taobao.com"],
+      ["aliexpress", "aliexpress.com"],
+      ["lazada", "lazada.com"],
+      ["tokopedia", "tokopedia.com"],
+      ["temu", "temu.com"],
+      ["shein", "shein.com"],
+      ["microsoft", "microsoft.com"],
+      ["outlook", "microsoft.com"],
+      ["hotmail", "microsoft.com"],
+      ["google", "google.com"],
+      ["gmail", "google.com"],
+      ["yahoo", "yahoo.com"],
+      ["netflix", "netflix.com"],
+      ["spotify", "spotify.com"],
+      ["booking", "booking.com"],
+      ["airbnb", "airbnb.com"],
+      ["agoda", "agoda.com"],
+      ["wise", "wise.com"],
+      ["payoneer", "payoneer.com"],
+      ["skrill", "skrill.com"],
+      ["neteller", "neteller.com"],
+      ["revolut", "revolut.com"],
+      ["reddit", "reddit.com"],
+      ["linkedin", "linkedin.com"],
+      ["pinterest", "pinterest.com"],
+      ["quora", "quora.com"],
+      ["twitch", "twitch.tv"],
+      ["steam", "steampowered.com"],
+      ["roblox", "roblox.com"],
+      ["epic games", "epicgames.com"],
+      ["zoom", "zoom.us"],
+      ["slack", "slack.com"],
+      ["canva", "canva.com"],
+      ["figma", "figma.com"],
+      ["notion", "notion.so"],
+      ["zoho", "zoho.com"],
+      ["deliveroo", "deliveroo.co.uk"],
+      ["doordash", "doordash.com"],
+      ["glovo", "glovoapp.com"],
+      ["wolt", "wolt.com"],
+      ["talabat", "talabat.com"],
+      ["daraz", "daraz.com.bd"],
+      ["bkash", "bkash.com"],
+      ["nagad", "nagad.com.bd"],
+      ["flipkart", "flipkart.com"],
+      ["paytm", "paytm.com"],
+      ["phonepe", "phonepe.com"],
+      ["swiggy", "swiggy.com"],
+      ["zomato", "zomato.com"],
+      ["imo", "imo.im"],
+      ["bigo", "bigo.tv"],
+      ["likee", "likee.video"],
+      ["kwai", "kwai.com"],
+      ["twitter", "x.com"],
+      ["line", "line.me"],
+      ["vk", "vk.com"]
+    ];
+
+    function _resolveAppLogoDomain(rawName) {
+      const a = String(rawName || "").trim().toLowerCase();
+      if (!a || a === "sms" || a === "otp" || a === "all" || a === "oneapi") return "";
+      if (a === "fb") return "facebook.com";
+      if (a === "tg") return "telegram.org";
+      if (a === "ig") return "instagram.com";
+      if (a === "x") return "x.com";
+      const norm = a.replace(/\s+\d+\s*$/g, "").replace(/[_\-]+/g, " ").trim();
+      for (const [k, dom] of APP_LOGO_DOMAINS) {
+        if (norm === k || a.includes(k)) {
+          if (k === "line" && a.includes("linebet")) continue;
+          if (k === "vk" && a.length > 4 && !/\bvk\b/.test(a)) continue;
+          if (k === "gate" && a.length > 10 && !/\bgate\b/.test(a)) continue;
+          return dom;
+        }
+      }
+      // Future-proof: auto-guess domain for newly uploaded app names (e.g. "MyApp 2" -> "myapp.com")
+      const slug = norm.split("/")[0].replace(/[^a-z0-9]/g, "");
+      if (slug.length >= 3 && slug.length <= 24) return slug + ".com";
+      return "";
+    }
+
+    function _getAppFallbackSvgHtml(a, size, r, iSz) {
+      const wrap = (bg, inner) => `<span style="width:${size}px;height:${size}px;border-radius:${r}px;background:${bg};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.38);font-weight:900;color:#fff;font-size:${Math.round(size*0.42)}px;overflow:hidden;">${inner}</span>`;
+      const cols = ["linear-gradient(135deg,#3b82f6,#06b6d4)", "linear-gradient(135deg,#8b5cf6,#ec4899)", "linear-gradient(135deg,#10b981,#059669)", "linear-gradient(135deg,#f59e0b,#ef4444)", "linear-gradient(135deg,#6366f1,#3b82f6)"];
+      let h = 0; for (let i = 0; i < a.length; i++) h = (h * 31 + a.charCodeAt(i)) % cols.length;
+      if (a.includes("keeta")) return wrap("linear-gradient(135deg,#ffd100,#f59e0b)", `<span style="font-size:${Math.round(size*0.50)}px;font-weight:900;color:#111;line-height:1;">K</span>`);
+      if (a.includes("idcat")) return wrap("linear-gradient(135deg,#0284c7,#1d4ed8)", `<span style="font-size:${Math.round(size*0.36)}px;font-weight:900;color:#fff;letter-spacing:-0.4px;line-height:1;">ID</span>`);
+      if (a.includes("ebay")) return wrap("#fff", `<span style="font-size:${Math.round(size*0.30)}px;font-weight:900;letter-spacing:-0.5px;line-height:1;"><span style="color:#e53238;">e</span><span style="color:#0064d2;">b</span><span style="color:#f5af02;">a</span><span style="color:#86b817;">y</span></span>`);
+      const letter = (String(a || "S").replace(/[^a-z0-9]/gi, "").charAt(0) || "S").toUpperCase();
+      return wrap(cols[h], `<span style="font-size:${Math.round(size*0.48)}px;font-weight:900;line-height:1;">${letter}</span>`);
+    }
+
     function getAppLogoHtml(appName, size = 28) {
       const a = String(appName || "SMS").trim().toLowerCase();
       const s = size, r = Math.round(size * 0.28), iSz = Math.round(size * 0.62);
       const wrap = (bg, inner) => `<span style="width:${s}px;height:${s}px;border-radius:${r}px;background:${bg};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.38);font-weight:900;color:#fff;font-size:${Math.round(s*0.42)}px;overflow:hidden;">${inner}</span>`;
+      if (a.includes("test app") || a.includes("testapp") || a === "test") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${s}px;height:${s}px;border-radius:${r}px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 6px rgba(99,102,241,0.35);"><img src="data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAACwGQCdASpYAFgAPmEskkakIiGhJXVciIAMCWIAuoBWEQfQ8qh2VMaepjSbajnlPR75rv9u60/0AOlg/cH9mfaKeUoPZ6SlcKPP0GP9/zMfSP69/AT+s++mmFv8o1EpEPabYOHp0mqYEXyzB/+jJwc5O7+c+LfyMAApEINBUEn5cRTvmY1uPMw4JpV5YcCUrCtK7LAAReubAeGkw6/Sor+32hfXeXiVEVYpLnZv4ydfiYo/Fzeaqz9Ba6ieTVDJfSSkVcBM5JXFWJYDN7KWFGNy82aGp2XgAP7/EzwmmjGmpLDBA8PMdGh16+c1PXxOxXIYD9EjAX4E8eSVOaA5KCn4SemBBx2a3egEyenOpzywNvEB+Y2XxlSagZIYqClzDv7f7DIv5OduSQkptLa52KUiGakTxX/zn+R+m5q1LVt/+B/x5WEpgv3L9ieSoa5TL/RK4jpFPdT+8syRCyWS7x0VlJXO1P3+6G5enVOc9ufzODd4lZbSJ4MH+Zy6FkeaayTNZGApi2h5KzHrLsbQtKwjGTjS2ZMmZ0O24fNug0gBnXQSSkTJ/OYSkrCWH+m8G2wAGeG23pK3J+zAFNKVXcmonsMjMxalSbkG82JBuA3VpkM/ZsRGCerZj75uLm2atxWbE3L7Cde5lm4+LJQfCLd7ggJf3fNM5JglyFolbCI/md1N6Lz/eeXN7NxvdWHzDCd97E+wZ2nZ5ktMayb6NcEFT6YfmgWXB/Oi/+XEk4seZixX/E7BqfNfxKrimjZ9Q3gb/X+YX73eNmkwrQO5CGFT8+HaMQqnVMEVeX7HIyF5BwqwfsdL5cTJX4JjtwBiLiiWiLuzxHYZmEzMaZr3uCGcWDE1hWoCRzVvJZt4fW5jBdzQ5uMfUCId6ITIACoRzvf+1Z4oAx6c8agRQ6YthjL8bgoHHf+P9pgVpCAN88yx03YnlbsXsYWaGevFHZXO96UURk8BSkUOf1G96pMmrVrP/j3YSfmLVHvvIKtEt9eqKwmMUkzdI6YQtnY2vlkjZ6ZcDtoPchwjlgi20ySSf68jaTQ7b3Nv3quSXXTZrEtHUG/2Di81CNl99FGPc8NfEy31VhOW8MxhFbzq0oyXu34Rcdy15YYX34P7smdTofm5wxhAsWPU0sIZ1HGhrBlT7eRr3g03QTJaA/R+gjUSJEsv/Uzl4VTfnh62fNv3ec+/kakrBa53E2HZIY/4MswTlhdpeGI6v1daAlKRAFJo6GsohM+RKAAOi7LT6LUsFHb+HrUUw621aXcszk5PEOL65badXJhGct2R+GEWei2BU3viMwYx9tDBVGslcYhjGcW7hZaV/AgjwoJdV7nKCy9g/89CXXtn5AQ2wKG/1PujUpe2OjwCAdQPyZwZV//eXgIYDselJZcwFupQXvSNhDifyUHF+nPPcZgS/9be4SbvtLkyL0GDyZRUG+vqv+Puc3VmLw74yTRZFxvV+n9Aje1iF+BTKyHchg6Kr4GlQ6p/h77FOoC8Jo92IerZusO+/Oz3ldfneFaIh27Yv2zXjve0E0Ms6mUoViF4oAai6olw3kK8xbBYdAqTFSP1LUxxKbsTpsKMUKVBfT5Ae8arWjyrPyiXaUpJ188IS6lZVqF02SBE9gSjHqsKKTJ7ilPn5RJcP1l5pFNj1v38g4OirlpYYxwf+5Loqz4Ltx3pf616mqqWLwUNFj2NB4d4+OA8TGdhd6E4SZHR3Qjj+TWex9s+v7jaaLbkx1Bf+qHum5LE4is3uC4OIwA/qPYPLepYO/mgiYjmt+H4F1i9SuPs7/G+YhnwRESYhtOVL3ro45yIIGELb5RuZltP3eOhlOrm5Lhuw+rGZL5iRGeT8AtP5TYt9JqmXcFQAAA=" alt="Test App's" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>`;
       if (a.includes("whatsapp")) return wrap("linear-gradient(135deg,#25d366,#128c7e)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.7-.1l2.1 1c.3.1.5.2.5.4.1.2.1.9-.1 1.5z"/></svg>`);
       if (a.includes("facebook") || a === "fb") return wrap("linear-gradient(135deg,#1877f2,#0d5bd9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`);
       if (a.includes("telegram") || a === "tg") return wrap("linear-gradient(135deg,#2aabee,#229ed9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 4.2L2.9 11.4c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.7-1.4z"/></svg>`);
-      if (a.includes("threads")) return wrap("linear-gradient(135deg,#0f172a,#1f2937); border:1px solid rgba(255,255,255,0.32)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>`);
       if (a.includes("instagram") || a === "ig") return wrap("linear-gradient(135deg,#f58529,#dd2a7b,#8134af)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>`);
+      if (a.includes("threads")) return wrap("linear-gradient(135deg,#0f172a,#1f2937); border:1px solid rgba(255,255,255,0.32)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>`);
       if (a.includes("tiktok")) return wrap("linear-gradient(135deg,#0f172a,#1e293b); border:1px solid rgba(37,244,238,0.5)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#25f4ee"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2c-1.5 0-2.9-.5-4-1.3v6.1a5.5 5.5 0 1 1-4.8-5.5v3.3a2.3 2.3 0 1 0 1.6 2.2V3h3.2z"/></svg>`);
       if (a.includes("tinder")) return wrap("linear-gradient(135deg,#fd297b,#ff655b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2s.5 3.5-1.5 5.5C10.5 9 9 8 9 8S6 11 6 14.5A6 6 0 0 0 18 14c0-4.5-4.5-12-4.5-12z"/></svg>`);
-      if (a.includes("bolt")) return wrap("linear-gradient(135deg,#34d186,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`);
-      if (a.includes("bumble")) return wrap("linear-gradient(135deg,#ffc629,#f59e0b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#111"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zm-4 7h8M7 12h10M8 15h8" stroke="#111" stroke-width="1.8"/></svg>`);
-      if (a.includes("test app") || a.includes("testapp") || a === "test") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${s}px;height:${s}px;border-radius:${r}px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 6px rgba(99,102,241,0.35);"><img src="data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAACwGQCdASpYAFgAPmEskkakIiGhJXVciIAMCWIAuoBWEQfQ8qh2VMaepjSbajnlPR75rv9u60/0AOlg/cH9mfaKeUoPZ6SlcKPP0GP9/zMfSP69/AT+s++mmFv8o1EpEPabYOHp0mqYEXyzB/+jJwc5O7+c+LfyMAApEINBUEn5cRTvmY1uPMw4JpV5YcCUrCtK7LAAReubAeGkw6/Sor+32hfXeXiVEVYpLnZv4ydfiYo/Fzeaqz9Ba6ieTVDJfSSkVcBM5JXFWJYDN7KWFGNy82aGp2XgAP7/EzwmmjGmpLDBA8PMdGh16+c1PXxOxXIYD9EjAX4E8eSVOaA5KCn4SemBBx2a3egEyenOpzywNvEB+Y2XxlSagZIYqClzDv7f7DIv5OduSQkptLa52KUiGakTxX/zn+R+m5q1LVt/+B/x5WEpgv3L9ieSoa5TL/RK4jpFPdT+8syRCyWS7x0VlJXO1P3+6G5enVOc9ufzODd4lZbSJ4MH+Zy6FkeaayTNZGApi2h5KzHrLsbQtKwjGTjS2ZMmZ0O24fNug0gBnXQSSkTJ/OYSkrCWH+m8G2wAGeG23pK3J+zAFNKVXcmonsMjMxalSbkG82JBuA3VpkM/ZsRGCerZj75uLm2atxWbE3L7Cde5lm4+LJQfCLd7ggJf3fNM5JglyFolbCI/md1N6Lz/eeXN7NxvdWHzDCd97E+wZ2nZ5ktMayb6NcEFT6YfmgWXB/Oi/+XEk4seZixX/E7BqfNfxKrimjZ9Q3gb/X+YX73eNmkwrQO5CGFT8+HaMQqnVMEVeX7HIyF5BwqwfsdL5cTJX4JjtwBiLiiWiLuzxHYZmEzMaZr3uCGcWDE1hWoCRzVvJZt4fW5jBdzQ5uMfUCId6ITIACoRzvf+1Z4oAx6c8agRQ6YthjL8bgoHHf+P9pgVpCAN88yx03YnlbsXsYWaGevFHZXO96UURk8BSkUOf1G96pMmrVrP/j3YSfmLVHvvIKtEt9eqKwmMUkzdI6YQtnY2vlkjZ6ZcDtoPchwjlgi20ySSf68jaTQ7b3Nv3quSXXTZrEtHUG/2Di81CNl99FGPc8NfEy31VhOW8MxhFbzq0oyXu34Rcdy15YYX34P7smdTofm5wxhAsWPU0sIZ1HGhrBlT7eRr3g03QTJaA/R+gjUSJEsv/Uzl4VTfnh62fNv3ec+/kakrBa53E2HZIY/4MswTlhdpeGI6v1daAlKRAFJo6GsohM+RKAAOi7LT6LUsFHb+HrUUw621aXcszk5PEOL65badXJhGct2R+GEWei2BU3viMwYx9tDBVGslcYhjGcW7hZaV/AgjwoJdV7nKCy9g/89CXXtn5AQ2wKG/1PujUpe2OjwCAdQPyZwZV//eXgIYDselJZcwFupQXvSNhDifyUHF+nPPcZgS/9be4SbvtLkyL0GDyZRUG+vqv+Puc3VmLw74yTRZFxvV+n9Aje1iF+BTKyHchg6Kr4GlQ6p/h77FOoC8Jo92IerZusO+/Oz3ldfneFaIh27Yv2zXjve0E0Ms6mUoViF4oAai6olw3kK8xbBYdAqTFSP1LUxxKbsTpsKMUKVBfT5Ae8arWjyrPyiXaUpJ188IS6lZVqF02SBE9gSjHqsKKTJ7ilPn5RJcP1l5pFNj1v38g4OirlpYYxwf+5Loqz4Ltx3pf616mqqWLwUNFj2NB4d4+OA8TGdhd6E4SZHR3Qjj+TWex9s+v7jaaLbkx1Bf+qHum5LE4is3uC4OIwA/qPYPLepYO/mgiYjmt+H4F1i9SuPs7/G+YhnwRESYhtOVL3ro45yIIGELb5RuZltP3eOhlOrm5Lhuw+rGZL5iRGeT8AtP5TYt9JqmXcFQAAA=" alt="Test App's" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>`;
       if (a.includes("shopee")) return wrap("linear-gradient(135deg,#ee4d2d,#d73211)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z" fill="rgba(255,255,255,0.16)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M14 12.2c0-1-1-1.5-2-1.5s-2 .5-2 1.4c0 1.8 4 1.3 4 3.2 0 1-.9 1.7-2 1.7s-2-.6-2-1.5" stroke-linecap="round"/></svg>`);
-      if (a.includes("vk")) return wrap("linear-gradient(135deg,#0077ff,#0055cc)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M13.1 17.5c-5.4 0-8.5-3.7-8.6-9.9h2.7c.1 4.5 2.1 6.4 3.7 6.8V7.6h2.6v3.9c1.6-.2 3.2-2 3.8-3.9h2.6c-.4 2.4-2.1 4.2-3.4 4.9 1.3.6 3.3 2.1 4 5h-2.8c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.5z"/></svg>`);
-      if (a.includes("22bet")) return wrap("linear-gradient(135deg,#064e3b,#0284c7)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.8" fill="rgba(255,255,255,0.08)"/><path d="M6.8 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8M13.3 9.8c0-1.1.9-1.8 2-1.8s1.9.7 1.9 1.7c0 .8-.5 1.4-1.4 2.1l-2.3 1.9h3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-      if (a.includes("ebay")) return wrap("linear-gradient(135deg,#ef4444,#f59e0b,#10b981)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 8h14l-1.2 11H6.2L5 8z" fill="rgba(255,255,255,0.18)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><circle cx="12" cy="13.5" r="2.2" fill="#fff"/></svg>`);
-      if (a.includes("paypal")) return wrap("linear-gradient(135deg,#003087,#0070ba)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M7.5 19H5l1.9-12h5.2c2.5 0 4 1.3 3.6 3.7-.4 2.5-2.2 3.8-4.7 3.8H9.2L8.4 19h-.9zm3.8-7c1.2 0 2-.6 2.2-1.7.2-1-.4-1.5-1.6-1.5H9.3L8.8 12h2.5z"/><path d="M11 20.5H8.8l1.5-9.5h4.2c2.1 0 3.3 1.1 3 3-.4 2.1-1.9 3.2-4 3.2h-1.6l-.9 3.3z" opacity="0.65"/></svg>`);
-      if (a.includes("apple")) return wrap("linear-gradient(135deg,#1f2937,#0f172a); border:1px solid rgba(255,255,255,0.22)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8s-1.6-.8-2.7-.8c-1.4 0-2.7.8-3.4 2-.7 1.2-.6 3.6.7 5.8.7 1.2 1.6 2.5 2.7 2.4 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.1 0 1.9-1.1 2.6-2.3.8-1.3 1.1-2.5 1.1-2.6-.1 0-2.3-.9-2.3-3.4zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>`);
-      if (a.includes("aia")) return wrap("linear-gradient(135deg,#d31145,#991b1b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 4L4.5 19h15L12 4z" fill="rgba(255,255,255,0.16)" stroke-linejoin="round"/><path d="M8.5 15l3.5-6 3.5 6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-      if (a.includes("gitlab")) return wrap("linear-gradient(135deg,#1e293b,#0f172a); border:1px solid rgba(252,109,38,0.45)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24"><path d="M12 21L8.5 10.5h7L12 21z" fill="#fc6d26"/><path d="M12 21l-3.5-10.5H3.8L12 21z" fill="#e24329"/><path d="M3.8 10.5L2.5 14.5c-.1.4 0 .8.3 1L12 21 3.8 10.5z" fill="#fca326"/><path d="M3.8 10.5h4.7L6.5 4.2c-.1-.3-.5-.3-.6 0L3.8 10.5z" fill="#e24329"/><path d="M12 21l3.5-10.5h4.7L12 21z" fill="#e24329"/><path d="M20.2 10.5l1.3 4c.1.4 0 .8-.3 1L12 21l8.2-10.5z" fill="#fca326"/><path d="M20.2 10.5h-4.7l2-6.3c.1-.3.5-.3.6 0l2.1 6.3z" fill="#e24329"/></svg>`);
-      if (a.includes("heytea")) return wrap("linear-gradient(135deg,#0f172a,#334155); border:1px solid rgba(255,255,255,0.22)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 9h10l-1 10H8L7 9z" fill="rgba(255,255,255,0.18)"/><path d="M6 9h12M10 9l1.5-4h2" stroke-linecap="round"/><path d="M9.5 13.5c1 .8 4 .8 5 0" stroke-linecap="round"/></svg>`);
-      if (a.includes("dhl")) return wrap("linear-gradient(135deg,#ffcc00,#eab308)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><path d="M3 9h14l-2 6H3l2-6z" fill="#d40511"/><path d="M2 12h4M18 10h4M17 13h4" stroke="#d40511" stroke-width="1.8" stroke-linecap="round"/></svg>`);
-      if (a.includes("alipay")) return wrap("linear-gradient(135deg,#1677ff,#0958d9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12M12 4v6M7 10h10M15.5 10c-.6 3.5-3.2 6.8-7.5 8.5M9.5 13.5c2.5 1.8 6 3.5 9.5 4.2" stroke-linecap="round"/></svg>`);
-      if (a.includes("uber")) return wrap(a.includes("2") ? "linear-gradient(135deg,#059669,#047857)" : "linear-gradient(135deg,#111827,#374151); border:1px solid rgba(255,255,255,0.25)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13v4h-2v-1.5H7V17H5v-4z" fill="rgba(255,255,255,0.15)"/><circle cx="8" cy="13" r="1" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></svg>`);
-      if (a.includes("ticket")) return wrap(a.includes("2") ? "linear-gradient(135deg,#0d9488,#0284c7)" : "linear-gradient(135deg,#db2777,#7c3aed)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z" fill="rgba(255,255,255,0.16)"/><path d="M10 9v6M14 10.5l-2 1.5 2 1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-      if (a.includes("coinbase")) return wrap("linear-gradient(135deg,#0052ff,#1d4ed8)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M15 9.6A4 4 0 1 0 15 14.4" stroke="#0052ff" stroke-width="2.6" stroke-linecap="round"/></svg>`);
-      if (a.includes("binance")) return wrap("linear-gradient(135deg,#f3ba2f,#d97706)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 3l4 4-4 4-4-4 4-4zm0 10l4 4-4 4-4-4 4-4zM4 11l3 3-3 3-3-3 3-3zm16 0l3 3-3 3-3-3 3-3z"/></svg>`);
-      if (a.includes("google") || a.includes("gmail")) return wrap("linear-gradient(135deg,#4285f4,#ea4335)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/></svg>`);
-      if (a.includes("snap")) return wrap("linear-gradient(135deg,#facc15,#eab308)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.3"><path d="M12 3c-3 0-5 2.2-5 5.2v2.1c-.7.3-1.5.5-1.5 1.1 0 .5.7.8 1.3 1-.3 1.4-1.5 2.5-2.8 3 .5.6 1.8 1 2.8 1.1.4.8 1.3 1.5 2.4 1.5.8 0 1.4-.4 2.8-.4s2 .4 2.8.4c1.1 0 2-.7 2.4-1.5 1-.1 2.3-.5 2.8-1.1-1.3-.5-2.5-1.6-2.8-3 .6-.2 1.3-.5 1.3-1 0-.6-.8-.8-1.5-1.1V8.2C17 5.2 15 3 12 3z"/></svg>`);
-      if (a.includes("twitter") || a === "x") return wrap("linear-gradient(135deg,#0f172a,#334155)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M18.2 3h3l-6.6 7.5L22 21h-6l-4.7-6.1L6 21H3l7-8-6.7-10h6.1l4.2 5.6L18.2 3z"/></svg>`);
-      if (a.includes("discord")) return wrap("linear-gradient(135deg,#5865f2,#4752c4)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M19.5 6.5a15 15 0 0 0-3.7-1.2l-.5 1a13 13 0 0 0-6.6 0l-.5-1a15 15 0 0 0-3.7 1.2C2.3 10 1.8 13.4 2 16.8a15 15 0 0 0 4.5 2.3l1-1.5a10 10 0 0 1-1.5-.7l.4-.3a11 11 0 0 0 11.2 0l.4.3c-.5.3-1 .5-1.5.7l1 1.5a15 15 0 0 0 4.5-2.3c.3-3.9-.5-7.3-2.5-10.3zM9.2 14.3c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7zm5.6 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7z"/></svg>`);
-      if (a.includes("youtube")) return wrap("linear-gradient(135deg,#ff0000,#b91c1c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M21 8.5a2.5 2.5 0 0 0-1.8-1.8C17.6 6.2 12 6.2 12 6.2s-5.6 0-7.2.5A2.5 2.5 0 0 0 3 8.5C2.5 10.1 2.5 12 2.5 12s0 1.9.5 3.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.2.5 7.2.5s5.6 0 7.2-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-3.5.5-3.5s0-1.9-.5-3.5zM10 14.8V9.2l5 2.8-5 2.8z"/></svg>`);
-      if (a.includes("amazon")) return wrap("linear-gradient(135deg,#232f3e,#111827)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none"><path d="M5 15.5c4.5 3 9.5 3 14 0" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 14.5l2.8.8-.8 2.6" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5c0-1.8 1.3-3 3-3s3 1 3 2.8v2.2m0-1.5c-.8-.5-3-.5-3.5 1-.4 1 .5 1.8 1.8 1.8 1 0 1.7-.6 1.7-1.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`);
-      if (a.includes("wechat")) return wrap("linear-gradient(135deg,#07c160,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 2 1.1 3.7 2.8 4.8L4 17.5l2.7-1.4c.9.3 1.8.4 2.8.4.3 0 .6 0 .9-.1-.2-.5-.3-1.1-.3-1.7 0-3 2.7-5.4 6.1-5.4h.7C16.2 6.3 13.2 4 9.5 4zm7.2 6.5c-3 0-5.4 2-5.4 4.5s2.4 4.5 5.4 4.5c.7 0 1.4-.1 2-.3l2 1.1-.6-1.8c1.2-.9 2-2.1 2-3.5 0-2.5-2.4-4.5-5.4-4.5z"/></svg>`);
-      if (a.includes("line")) return wrap("linear-gradient(135deg,#06c755,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.8.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1.1 1 .6 1.2-.5 6.4-3.8 8.7-6.5C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg>`);
-      if (a.includes("viber")) return wrap("linear-gradient(135deg,#7360f2,#5b46d9)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2.5 5.8 2.5 10.8c0 2.9 1.4 5.4 3.8 7v3.4l3.2-1.8c.8.2 1.6.3 2.5.3 5.5 0 9.5-3.8 9.5-8.9S17.5 2 12 2zm4.2 12.3c-.4.7-1.4 1.3-2 1.3-.5 0-2.5-.6-4.4-2.5-1.9-1.9-2.5-3.9-2.5-4.4 0-.6.6-1.6 1.3-2 .4-.2.8-.1 1 .2l1.1 1.6c.2.3.2.7-.1 1l-.5.6c.4.8 1.2 1.6 2 2l.6-.5c.3-.3.7-.3 1-.1l1.6 1.1c.3.2.4.6.2 1z"/></svg>`);
-      if (a.includes("signal")) return wrap("linear-gradient(135deg,#3a76f0,#1d4ed8)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="rgba(255,255,255,0.2)"/></svg>`);
-      if (a.includes("openai") || a.includes("chatgpt")) return wrap("linear-gradient(135deg,#10a37f,#0d9488)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.2 3 4.5 4.5 0 0 1 2.8 6.5 4.5 4.5 0 0 1-4 6.5 4.5 4.5 0 0 1-7-1 4.5 4.5 0 0 1-3-6.5A4.5 4.5 0 0 1 7.8 6 4.5 4.5 0 0 1 12 3z"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>`);
-      if (a.includes("yango")) return wrap("linear-gradient(135deg,#ff1a1a,#b91c1c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M7 5l5 7 5-7M12 12v7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-      if (a.includes("taobao")) return wrap("linear-gradient(135deg,#ff5000,#ea580c)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 9h14l-1.2 10H6.2L5 9z" fill="rgba(255,255,255,0.18)"/><path d="M9 9V7a3 3 0 0 1 6 0v2M9 13h6M12 11v6" stroke-linecap="round"/></svg>`);
+      if (a.includes("jogabet")) return wrap("linear-gradient(135deg,#059669,#047857); border:1px solid rgba(250,204,21,0.55)", `<span style="font-size:${Math.round(s*0.42)}px;font-weight:900;color:#facc15;letter-spacing:-0.5px;line-height:1;">JB</span>`);
       if (a.includes("oneapi")) return wrap("linear-gradient(135deg,#06b6d4,#6366f1)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 7l-3 10" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
       if (a === "test" || a.includes("test")) return wrap("linear-gradient(135deg,#6366f1,#8b5cf6)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-4.5 7.5A2 2 0 0 0 7.2 18.5h9.6a2 2 0 0 0 1.7-3L14 8V3"/><path d="M8.5 14h7" opacity="0.85"/></svg>`);
-      if (a.includes("grab")) return wrap("linear-gradient(135deg,#00b14f,#059669)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M16 9a5 5 0 1 0 0 6h-4v-2.5h5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
-      if (a.includes("microsoft") || a.includes("outlook") || a.includes("hotmail")) return wrap("linear-gradient(135deg,#0f172a,#1e293b)", `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24"><rect x="3" y="3" width="8.5" height="8.5" fill="#f25022"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="#7fba00"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="#ffb900"/></svg>`);
-      const cols = ["linear-gradient(135deg,#3b82f6,#06b6d4)", "linear-gradient(135deg,#8b5cf6,#ec4899)", "linear-gradient(135deg,#10b981,#059669)", "linear-gradient(135deg,#f59e0b,#ef4444)", "linear-gradient(135deg,#6366f1,#3b82f6)"];
-      let h = 0; for (let i = 0; i < a.length; i++) h = (h * 31 + a.charCodeAt(i)) % cols.length;
-      return wrap(cols[h], `<svg width="${iSz}" height="${iSz}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="rgba(255,255,255,0.16)"/><path d="M10 6h4M11 18h2" stroke-linecap="round"/><path d="M9 11.5l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+
+      // Real official brand image via fast Google Favicon CDN (lazy + async + instant fallback)
+      const dom = _resolveAppLogoDomain(a);
+      if (dom) {
+        const imgUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=128`;
+        const pad = Math.max(2, Math.round(s * 0.1));
+        const fbHtml = _getAppFallbackSvgHtml(a, s, r, iSz);
+        return `<span style="position:relative;width:${s}px;height:${s}px;border-radius:${r}px;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.38);overflow:hidden;">` +
+          `<img src="${imgUrl}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:${s - pad*2}px;height:${s - pad*2}px;object-fit:contain;display:block;border-radius:${Math.max(2, r - 2)}px;" onload="if(this.naturalWidth<=16&&this.naturalHeight<=16){this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';}" onerror="this.onerror=null;this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';" />` +
+          `<span style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;">${fbHtml}</span>` +
+          `</span>`;
+      }
+      return _getAppFallbackSvgHtml(a, s, r, iSz);
     }
     function formatWorldTimesHtml(rawTime) {
       const s = String(rawTime || "").trim();
@@ -3744,15 +4097,35 @@
       if (cmp !== 0) return cmp;
       return String((a && a.range) || "").trim().localeCompare(String((b && b.range) || "").trim(), undefined, { sensitivity: "base" });
     }
+    function _resolveGwPriceMeta(p) {
+      let country = String((p && p.country) || "").trim();
+      let iso = String((p && p.iso) || "").trim().toUpperCase();
+      let code = String((p && p.code) || "").trim();
+      const rangeStr = String((p && p.range) || "").trim();
+      if (!iso || !code || country.toLowerCase() === "central" || country.toLowerCase() === "other") {
+        const guessIso = (iso || countryNameToIso(rangeStr) || countryNameToIso(country) || "").toUpperCase();
+        if (guessIso) {
+          iso = guessIso;
+          const row = (typeof COUNTRIES_DB !== "undefined" ? COUNTRIES_DB : []).find(x => String(x[1]).toUpperCase() === guessIso && String(x[0]).toLowerCase() !== "central");
+          if (row) {
+            if (!country || country.toLowerCase() === "central" || country.toLowerCase() === "other") country = row[0];
+            if (!code) code = row[2];
+          }
+        }
+      }
+      if (!country) country = "Other";
+      return { country, iso, code };
+    }
     function renderPriceList() {
       const prices = liveDoc.gateway_prices || [];
       document.getElementById("gwRouteCount").textContent = `${prices.length} Routes`;
       const cCounts = {};
       const cIso = {};
       prices.forEach(p => {
-        const c = (p.country || "Other").trim();
+        const m = _resolveGwPriceMeta(p);
+        const c = m.country;
         cCounts[c] = (cCounts[c] || 0) + 1;
-        if (!cIso[c] && p.iso) cIso[c] = String(p.iso).trim().toLowerCase();
+        if (!cIso[c] && m.iso) cIso[c] = m.iso.toLowerCase();
       });
       if (selectedPriceCountry !== "ALL" && !cCounts[selectedPriceCountry]) selectedPriceCountry = "ALL";
       const allFlagSvg = `<span style="width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#6366f1);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,0.4);"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>`;
@@ -3770,22 +4143,28 @@
         chipBox.innerHTML = ch;
       }
       const q = (document.getElementById("priceSearch").value || "").toLowerCase();
-      const filtered = prices.filter(p => (selectedPriceCountry === "ALL" || (p.country||"Other").trim() === selectedPriceCountry) && (!q || (p.country||"").toLowerCase().includes(q) || (p.iso||"").toLowerCase().includes(q) || (p.code||"").toLowerCase().includes(q) || (p.range||"").toLowerCase().includes(q))).sort(_compareGwPrice);
+      const filtered = prices.filter(p => {
+        const m = _resolveGwPriceMeta(p);
+        if (selectedPriceCountry !== "ALL" && m.country !== selectedPriceCountry) return false;
+        if (!q) return true;
+        return m.country.toLowerCase().includes(q) || m.iso.toLowerCase().includes(q) || m.code.toLowerCase().includes(q) || (p.range||"").toLowerCase().includes(q);
+      }).sort(_compareGwPrice);
       const accents = ["#38bdf8", "#10b981", "#a855f7", "#f59e0b", "#ec4899"];
       document.getElementById("priceList").innerHTML = filtered.length ? filtered.map((p, idx) => {
         const ac = accents[idx % accents.length];
+        const m = _resolveGwPriceMeta(p);
         const rText = String(p.range || "");
         const rEsc = rText.replace(/'/g, "\\'");
         return `<div class="gw-card" style="border-left:3.5px solid ${ac}; background:linear-gradient(145deg, rgba(15,23,42,0.88), rgba(30,41,59,0.72)); box-shadow:0 6px 18px rgba(0,0,0,0.28);">
           <div class="gw-top">
             <div class="gw-country">
-              <div class="flag-circle" style="border-color:${ac}cc; box-shadow:0 0 0 2px ${ac}55, 0 0 14px ${ac}52, 0 4px 12px rgba(0,0,0,0.45);">${flagImg(p.iso)}</div>
+              <div class="flag-circle" style="border-color:${ac}cc; box-shadow:0 0 0 2px ${ac}55, 0 0 14px ${ac}52, 0 4px 12px rgba(0,0,0,0.45);">${flagImg(m.iso)}</div>
               <div>
-                <div style="font-weight:900; font-size:16px; letter-spacing:0.2px; color:#fff;">${p.country||""}</div>
-                <div style="font-size:11px; color:var(--muted); font-weight:700;">ISO: <span style="color:${ac};">${p.iso||""}</span></div>
+                <div style="font-weight:900; font-size:16px; letter-spacing:0.2px; color:#fff;">${m.country}</div>
+                <div style="font-size:11px; color:var(--muted); font-weight:700;">ISO: <span style="color:${ac};">${m.iso}</span></div>
               </div>
             </div>
-            <span class="code-pill" style="font-weight:900; background:${ac}22; border-color:${ac}66; color:#fff;">${p.code||""}</span>
+            <span class="code-pill" style="font-weight:900; background:${ac}22; border-color:${ac}66; color:#fff;">${m.code}</span>
           </div>
           <div class="meta-row" style="margin-bottom:0; background:rgba(2,6,23,0.55); border-color:rgba(148,163,184,0.18); padding:9px 10px; gap:8px; align-items:center;">
             <span style="display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:12.5px; color:#e2e8f0; cursor:pointer; flex:1; min-width:0; word-break:break-word;" onclick="copyText('${rEsc}')">${sigSvg}<span>${rText}</span></span>
@@ -3947,6 +4326,12 @@
       inspectUserFromDash(q);
     }
     function renderAdminDashboard() {
+      const _aqP = document.getElementById("aqPendingCnt");
+      const _aqW = document.getElementById("aqWithdrawCnt");
+      const _aqU = document.getElementById("aqUsersCnt");
+      if (_aqP && typeof allUsers !== "undefined") _aqP.textContent = allUsers.filter(u => u.miniapp_status === "pending").length;
+      if (_aqW && typeof allWithdrawals !== "undefined") _aqW.textContent = allWithdrawals.filter(w => w.status === "pending").length;
+      if (_aqU && typeof allUsers !== "undefined") _aqU.textContent = allUsers.length;
       const todayKey = new Date().toISOString().slice(0, 10);
       let totOtp = 0, todayOtp = 0, totBal = 0, activeToday = 0;
       allUsers.forEach(u => {
@@ -4652,19 +5037,57 @@
       });
       return Object.values(map);
     }
+    let profGuideFilter = "all";
+    function setProfGuideFilter(mode) {
+      profGuideFilter = mode || "all";
+      const map = { all: "pgFilterAll", video: "pgFilterVideo", rules: "pgFilterRules" };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", k === profGuideFilter);
+      });
+      try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred("light"); } catch (e) {}
+      renderProfileAppGuides();
+    }
     function renderProfileAppGuides() {
       const grid = document.getElementById("profAppGuideGrid");
       const cnt = document.getElementById("profGuideCnt");
       if (!grid) return;
-      const list = getMergedAppTutorials();
+      const allList = getMergedAppTutorials();
+      const vidTotal = allList.filter(x => !!(x.link && x.link.trim())).length;
+      const ruleTotal = allList.length - vidTotal;
+      const fAll = document.getElementById("pgFilterAll");
+      const fVid = document.getElementById("pgFilterVideo");
+      const fRul = document.getElementById("pgFilterRules");
+      if (fAll) fAll.textContent = `All (${allList.length})`;
+      if (fVid) fVid.textContent = `▶ Video (${vidTotal})`;
+      if (fRul) fRul.textContent = `📖 Rules (${ruleTotal})`;
+      const q = ((document.getElementById("profGuideSearch") || {}).value || "").trim().toLowerCase();
+      const list = allList.filter(item => {
+        const hasVid = !!(item.link && item.link.trim());
+        if (profGuideFilter === "video" && !hasVid) return false;
+        if (profGuideFilter === "rules" && hasVid) return false;
+        if (q && !String(item.app || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
       if (cnt) cnt.textContent = `${list.length} Apps`;
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:18px 8px; color:var(--muted); font-size:12px;">No matching app guide found.</div>`;
+        return;
+      }
       grid.innerHTML = list.map(item => {
         const hasVid = !!(item.link && item.link.trim());
         const safeApp = String(item.app || "").replace(/'/g, "\\'");
-        return `<div onclick="openAppGuide('${safeApp}')" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:10px 6px; border-radius:13px; background:${hasVid ? 'rgba(14,165,233,0.14)' : 'rgba(15,23,42,0.68)'}; border:1px solid ${hasVid ? 'rgba(56,189,248,0.5)' : 'rgba(148,163,184,0.22)'}; cursor:pointer; text-align:center;">
-          ${getAppLogoHtml(item.app, 30)}
-          <div style="font-size:11.5px; font-weight:800; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">${item.app}</div>
-          <span class="chip ${hasVid ? 'ok' : ''}" style="padding:1px 7px; font-size:9.5px; font-weight:800;">${hasVid ? '▶ Video' : '📖 Rules'}</span>
+        const cardBg = hasVid
+          ? "linear-gradient(155deg,rgba(14,165,233,0.18),rgba(15,23,42,0.88))"
+          : "linear-gradient(155deg,rgba(99,102,241,0.18),rgba(15,23,42,0.88))";
+        const cardBorder = hasVid ? "rgba(56,189,248,0.48)" : "rgba(129,140,248,0.44)";
+        const pillStyle = hasVid
+          ? "display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; padding:2px 8px; font-size:9.5px; font-weight:800; line-height:1.2;"
+          : "display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; flex-shrink:0; padding:2px 8px; font-size:9.5px; font-weight:800; line-height:1.2; background:rgba(99,102,241,0.22); border-color:rgba(129,140,248,0.52); color:#e0e7ff;";
+        return `<div onclick="openAppGuide('${safeApp}')" class="guide-tile" style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:6px; padding:10px 6px; min-width:0; width:100%; min-height:92px; box-sizing:border-box; overflow:hidden; border-radius:13px; background:${cardBg}; border:1px solid ${cardBorder}; cursor:pointer; text-align:center; box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
+          ${getAppLogoHtml(item.app, 32)}
+          <div style="width:100%; max-width:100%; font-size:11px; font-weight:800; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; padding:0 2px; box-sizing:border-box;">${item.app}</div>
+          <span class="chip ${hasVid ? 'ok' : ''}" style="${pillStyle}">${hasVid ? '▶ Video' : '📖 Rules'}</span>
         </div>`;
       }).join("");
     }
@@ -5092,35 +5515,72 @@
     }
 
     const COUNTRY_NAME_TO_ISO = {
-      "afghanistan":"af","algeria":"dz","angola":"ao","argentina":"ar","armenia":"am",
-      "australia":"au","austria":"at","azerbaijan":"az","bahrain":"bh","bangladesh":"bd",
-      "belarus":"by","belgium":"be","benin":"bj","bolivia":"bo","brazil":"br",
-      "bulgaria":"bg","cambodia":"kh","cameroon":"cm","canada":"ca","chile":"cl",
-      "china":"cn","colombia":"co","congo":"cg","croatia":"hr","cuba":"cu","cyprus":"cy",
-      "czech":"cz","denmark":"dk","ecuador":"ec","egypt":"eg","ethiopia":"et",
-      "finland":"fi","france":"fr","germany":"de","ghana":"gh","greece":"gr",
-      "hong kong":"hk","hungary":"hu","india":"in","indonesia":"id","iran":"ir",
-      "iraq":"iq","ireland":"ie","israel":"il","italy":"it","ivory coast":"ci",
-      "jamaica":"jm","japan":"jp","jordan":"jo","kazakhstan":"kz","kenya":"ke",
-      "kuwait":"kw","kyrgyzstan":"kg","laos":"la","lebanon":"lb","libya":"ly",
-      "malaysia":"my","mexico":"mx","moldova":"md","mongolia":"mn","morocco":"ma",
-      "mozambique":"mz","myanmar":"mm","nepal":"np","netherlands":"nl","new zealand":"nz",
-      "nigeria":"ng","norway":"no","oman":"om","pakistan":"pk","palestine":"ps",
-      "peru":"pe","philippines":"ph","poland":"pl","portugal":"pt","qatar":"qa",
-      "romania":"ro","russia":"ru","rwanda":"rw","saudi arabia":"sa","senegal":"sn",
-      "serbia":"rs","singapore":"sg","slovakia":"sk","south africa":"za","south korea":"kr",
-      "spain":"es","sri lanka":"lk","sudan":"sd","sweden":"se","switzerland":"ch",
-      "syria":"sy","taiwan":"tw","tajikistan":"tj","tanzania":"tz","thailand":"th",
-      "tunisia":"tn","turkey":"tr","uganda":"ug","ukraine":"ua","uae":"ae",
-      "united arab emirates":"ae","united kingdom":"gb","uk":"gb","united states":"us",
-      "usa":"us","uzbekistan":"uz","venezuela":"ve","vietnam":"vn","yemen":"ye","zambia":"zm","zimbabwe":"zw"
+      "democratic republic of the congo":"cd", "central african republic":"cf", "united states of america":"us", "bosnia and herzegovina":"ba",
+      "republic of the congo":"cg", "bosnia & herzegovina":"ba", "united arab emirates":"ae", "trinidad and tobago":"tt",
+      "dominican republic":"do", "russian federation":"ru", "congo-brazzaville":"cg", "equatorial guinea":"gq",
+      "papua new guinea":"pg", "north macedonia":"mk", "solomon islands":"sb", "congo-kinshasa":"cd",
+      "czech republic":"cz", "dominican rep.":"do", "united kingdom":"gb", "cote d'ivoire":"ci",
+      "côte d'ivoire":"ci", "great britain":"gb", "guinea bissau":"gw", "guinea-bissau":"gw",
+      "united states":"us", "burkina faso":"bf", "cote divoire":"ci", "saudi arabia":"sa",
+      "sierra leone":"sl", "south africa":"za", "turkmenistan":"tm", "afghanistan":"af",
+      "el salvador":"sv", "ivory coast":"ci", "netherlands":"nl", "new zealand":"nz",
+      "palestinian":"ps", "philippines":"ph", "puerto rico":"pr", "south korea":"kr",
+      "south sudan":"ss", "switzerland":"ch", "timor-leste":"tl", "azerbaijan":"az",
+      "bangladesh":"bd", "cabo verde":"cv", "cape verde":"cv", "costa rica":"cr",
+      "east timor":"tl", "kazakhstan":"kz", "kyrgyzstan":"kg", "luxembourg":"lu",
+      "madagascar":"mg", "mauritania":"mr", "montenegro":"me", "mozambique":"mz",
+      "seychelles":"sc", "tajikistan":"tj", "uzbekistan":"uz", "argentina":"ar",
+      "australia":"au", "guatemala":"gt", "hong kong":"hk", "indonesia":"id",
+      "lithuania":"lt", "macedonia":"mk", "mauritius":"mu", "nicaragua":"ni",
+      "palestine":"ps", "singapore":"sg", "sri lanka":"lk", "swaziland":"sz",
+      "venezuela":"ve", "barbados":"bb", "botswana":"bw", "bulgaria":"bg",
+      "cambodia":"kh", "cameroon":"cm", "colombia":"co", "djibouti":"dj",
+      "dr congo":"cd", "eswatini":"sz", "ethiopia":"et", "honduras":"hn",
+      "hongkong":"hk", "malaysia":"my", "maldives":"mv", "mongolia":"mn",
+      "pakistan":"pk", "paraguay":"py", "portugal":"pt", "sao tome":"st",
+      "slovakia":"sk", "slovenia":"si", "suriname":"sr", "tanzania":"tz",
+      "thailand":"th", "trinidad":"tt", "viet nam":"vn", "zimbabwe":"zw",
+      "albania":"al", "algeria":"dz", "armenia":"am", "austria":"at",
+      "bahamas":"bs", "bahrain":"bh", "belarus":"by", "belgium":"be",
+      "bolivia":"bo", "burundi":"bi", "central":"cf", "comoros":"km",
+      "croatia":"hr", "czechia":"cz", "denmark":"dk", "ecuador":"ec",
+      "england":"gb", "eritrea":"er", "estonia":"ee", "finland":"fi",
+      "georgia":"ge", "germany":"de", "hungary":"hu", "iceland":"is",
+      "ireland":"ie", "jamaica":"jm", "lebanon":"lb", "lesotho":"ls",
+      "liberia":"lr", "moldova":"md", "morocco":"ma", "myanmar":"mm",
+      "namibia":"na", "nigeria":"ng", "romania":"ro", "senegal":"sn",
+      "somalia":"so", "tunisia":"tn", "turkiye":"tr", "türkiye":"tr",
+      "ukraine":"ua", "uruguay":"uy", "vanuatu":"vu", "vietnam":"vn",
+      "angola":"ao", "belize":"bz", "bhutan":"bt", "bosnia":"ba",
+      "brazil":"br", "brunei":"bn", "canada":"ca", "cyprus":"cy",
+      "france":"fr", "gambia":"gm", "greece":"gr", "guinea":"gn",
+      "guyana":"gy", "israel":"il", "jordan":"jo", "kosovo":"xk",
+      "kuwait":"kw", "latvia":"lv", "malawi":"mw", "mexico":"mx",
+      "norway":"no", "panama":"pa", "poland":"pl", "russia":"ru",
+      "rwanda":"rw", "serbia":"rs", "sweden":"se", "taiwan":"tw",
+      "turkey":"tr", "uganda":"ug", "zambia":"zm", "benin":"bj",
+      "burma":"mm", "chile":"cl", "china":"cn", "congo":"cg",
+      "czech":"cz", "egypt":"eg", "gabon":"ga", "ghana":"gh",
+      "haiti":"ht", "india":"in", "italy":"it", "japan":"jp",
+      "kenya":"ke", "korea":"kr", "libya":"ly", "macao":"mo",
+      "macau":"mo", "malta":"mt", "nepal":"np", "niger":"ne",
+      "qatar":"qa", "samoa":"ws", "spain":"es", "sudan":"sd",
+      "syria":"sy", "tonga":"to", "yemen":"ye", "chad":"td",
+      "cuba":"cu", "fiji":"fj", "iran":"ir", "iraq":"iq",
+      "laos":"la", "mali":"ml", "oman":"om", "peru":"pe",
+      "togo":"tg", "uae":"ae", "usa":"us", "uk":"gb"
     };
+    const _COUNTRY_ISO_SORTED = Object.entries(COUNTRY_NAME_TO_ISO).sort((a, b) => b[0].length - a[0].length);
     function countryNameToIso(name) {
       const k = String(name || "").trim().toLowerCase();
       if (!k || k === "unknown") return "";
       if (COUNTRY_NAME_TO_ISO[k]) return COUNTRY_NAME_TO_ISO[k];
-      for (const [cn, iso] of Object.entries(COUNTRY_NAME_TO_ISO)) {
-        if (k.includes(cn)) return iso;
+      for (const [cn, iso] of _COUNTRY_ISO_SORTED) {
+        if (cn.length <= 3) {
+          if (new RegExp("(?:^|[^a-z])" + cn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:$|[^a-z])").test(k)) return iso;
+        } else if (k.includes(cn)) {
+          return iso;
+        }
       }
       return "";
     }
@@ -5477,5 +5937,15 @@
       document.body.classList.toggle("app-hidden", document.hidden);
     });
 </script>
+  <button id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'});">↑</button>
+  <script>
+    (function(){
+      var btn = document.getElementById("scrollTopBtn");
+      if (!btn) return;
+      window.addEventListener("scroll", function() {
+        btn.classList.toggle("show", window.scrollY > 340);
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
