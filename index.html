@@ -851,6 +851,23 @@
   </div>
 
   <!-- ACCESS GATE -->
+  <div id="bannedGate" class="container hidden">
+    <div class="card anim-in" style="text-align:center; padding: 30px 18px; margin-top: 28px; border: 1px solid rgba(244,63,94,0.45); background: linear-gradient(180deg, rgba(60,12,24,0.92), rgba(16,18,28,0.96));">
+      <div style="font-size: 52px; margin-bottom: 10px;">🚫</div>
+      <h2 style="font-size: 20px; margin-bottom: 8px; color: #fda4af;">Account Banned</h2>
+      <p style="font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 16px;">
+        Your account has been banned by an Admin. You cannot access SMSify Hub until your account is unbanned.<br/>
+        <span style="color:#94a3b8; font-size:12px;">অ্যাডমিন আপনার অ্যাকাউন্টটি ব্যান করেছেন। আনব্যান না করা পর্যন্ত আপনি এই মিনি অ্যাপে ঢুকতে পারবেন না।</span>
+      </p>
+      <div class="card" style="background: rgba(15,23,42,0.75); text-align:left; margin-bottom: 16px; border: 1px solid rgba(244,63,94,0.25);">
+        <div style="font-size: 13px;">👤 <b>User:</b> <span id="banGateName">Loading...</span></div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">🆔 <b>ID:</b> <span id="banGateId">—</span></div>
+        <div style="font-size: 12px; margin-top: 6px;">📌 <b>Status:</b> <span style="color:#fb7185; font-weight:700;">⛔ Banned</span></div>
+      </div>
+      <button class="primary-btn" style="background: linear-gradient(135deg,#e11d48,#be123c);" onclick="if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.openTelegramLink('https://t.me/SMSify_Hub_Support_Bot');}else{window.open('https://t.me/SMSify_Hub_Support_Bot','_blank');}">🎧 Contact Support</button>
+    </div>
+  </div>
+
   <div id="accessGate" class="container hidden">
     <div class="card anim-in" style="text-align:center; padding: 28px 18px; margin-top: 24px;">
       <div style="font-size: 48px; margin-bottom: 10px;">🔐</div>
@@ -2674,6 +2691,7 @@
       }
     }
     function toggleDrawer(show) {
+      if (show && userDoc && userDoc.banned && !isAdminUser()) return;
       const d = document.getElementById("drawer");
       const b = document.getElementById("drawerBackdrop");
       const open = Boolean(show);
@@ -2824,6 +2842,23 @@
 
     function checkAccessAndRender() {
       const isAdm = isAdminUser();
+      const isBanned = Boolean(userDoc && userDoc.banned) && !isAdm;
+      const banGate = document.getElementById("bannedGate");
+      if (banGate) banGate.classList.toggle("hidden", !isBanned);
+      if (isBanned) {
+        const _bn = document.getElementById("banGateName"); if (_bn) _bn.textContent = FULL_NAME;
+        const _bi = document.getElementById("banGateId"); if (_bi) _bi.textContent = UID;
+        document.getElementById("accessGate").classList.add("hidden");
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        document.getElementById("adminToggleBtn").classList.add("hidden");
+        const _ustbB = document.getElementById("userSupportTopBtn"); if (_ustbB) _ustbB.classList.add("hidden");
+        document.getElementById("drawerGoAdminBtn").classList.add("hidden");
+        const _admEl = document.getElementById("adminApp"); if (_admEl) _admEl.classList.add("hidden");
+        if (typeof toggleDrawer === "function") { const _sd = document.getElementById("drawer"); if (_sd && _sd.classList.contains("open")) toggleDrawer(false); }
+        return;
+      }
+
       document.getElementById("adminToggleBtn").classList.toggle("hidden", !isAdm);
       const ustb = document.getElementById("userSupportTopBtn"); if (ustb) ustb.classList.toggle("hidden", isAdm);
       document.getElementById("drawerGoAdminBtn").classList.toggle("hidden", !isAdm);
@@ -3880,6 +3915,7 @@
     }
     async function sendUserSupportMsg() {
       const inp = document.getElementById("userChatInput");
+      if (userDoc && userDoc.banned && !isAdminUser()) return showToast("Your account is banned.");
       const txt = inp.value.trim();
       if (!txt || !db) return;
       inp.value = "";
@@ -4224,9 +4260,10 @@
     }
 
     async function toggleBanAdmin(uid, curBan) {
-      await db.collection("users").doc(String(uid)).set({ banned: !curBan }, { merge: true });
-      await pushAdminAction({ type: "toggle_ban", target_uid: uid });
-      showToast(!curBan ? "User Banned" : "User Unbanned");
+      const nextBan = !Boolean(curBan);
+      await db.collection("users").doc(String(uid)).set({ banned: nextBan }, { merge: true });
+      await pushAdminAction({ type: "toggle_ban", target_uid: uid, banned: nextBan });
+      showToast(nextBan ? "🚫 User Banned" : "✅ User Unbanned");
     }
     async function deleteUserAdmin(uid) {
       if (!confirm("Delete this user?")) return;
