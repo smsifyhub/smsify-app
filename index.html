@@ -3887,7 +3887,7 @@
       const snap = await ref.get();
       const cur = snap.exists && Array.isArray(snap.data().messages) ? snap.data().messages : [];
       const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      cur.push({ from: "user", text: txt, time: nowStr });
+      cur.push({ from: "user", text: txt, time: nowStr, source: "miniapp" });
       await ref.set({ user_id: UID, name: FULL_NAME, last_msg: txt, last_time: nowStr, updated_at: Date.now(), messages: cur.slice(-60) }, { merge: true });
     }
 
