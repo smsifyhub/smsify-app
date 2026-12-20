@@ -1820,7 +1820,7 @@
       <div class="card" style="border-color:rgba(139,92,246,0.4);">
         <div class="card-header"><span style="color:#d8b4fe;">🔗 Bot Links &amp; Channels</span></div>
         <span class="label">OTP GROUP LINK</span>
-        <input id="bcOtpLink" class="search-box" placeholder="https://t.me/..." />
+        <input id="bcOtpLink" class="search-box" placeholder="https://t.me/SMSify_Hub_OTP" value="https://t.me/SMSify_Hub_OTP" />
         <span class="label">SUPPORT LINK</span>
         <input id="bcSupportLink" class="search-box" placeholder="https://t.me/..." />
         <span class="label">MINI APP URL</span>
@@ -4747,7 +4747,7 @@
       setInp("bcCooldown", bc.cooldown ?? 10);
       setInp("bcBonusAmt", bc.daily_bonus_amt ?? 0.5);
       setInp("bcReferAmt", bc.refer_reward ?? 0);
-      setInp("bcOtpLink", bc.otp_link || "");
+      setInp("bcOtpLink", (!bc.otp_link || /SMSify_OTP$|SMSify_Hub_OTP_GROUP/i.test(bc.otp_link)) ? "https://t.me/SMSify_Hub_OTP" : bc.otp_link);
       setInp("bcSupportLink", bc.support_link || "");
       setInp("bcMiniappUrl", bc.miniapp_url || "");
       setInp("bcWGroup", bc.w_group || "");
@@ -4985,7 +4985,8 @@
       showToast("Bot rules saved!");
     }
     async function saveBotCtrlLinks() {
-      const otp_link = (document.getElementById("bcOtpLink").value || "").trim();
+      const _rawOtp = (document.getElementById("bcOtpLink").value || "").trim();
+      const otp_link = (!_rawOtp || /SMSify_OTP$|SMSify_Hub_OTP_GROUP/i.test(_rawOtp)) ? "https://t.me/SMSify_Hub_OTP" : _rawOtp;
       const support_link = (document.getElementById("bcSupportLink").value || "").trim();
       const miniapp_url = (document.getElementById("bcMiniappUrl").value || "").trim();
       const w_group = (document.getElementById("bcWGroup").value || "").trim();
