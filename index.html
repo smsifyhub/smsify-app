@@ -144,6 +144,8 @@
       100% { transform: rotate(360deg); }
     }
     .brand-icon {
+      flex-shrink: 0;
+      aspect-ratio: 1 / 1;
       position: relative;
       width: 38px; height: 38px; border-radius: 50%;
       margin: 0;
@@ -729,8 +731,8 @@
     @media (min-width: 375px) {
       .topbar { padding: 9px 8px; gap: 7px; }
       .menu-btn { width: 35px; height: 35px; font-size: 17.5px; }
-      .brand { font-size: 18px; gap: 8px; margin-left: 2px; }
-      .brand-icon { width: 41px; height: 41px; }
+      .brand { font-size: 19px; gap: 9px; margin-left: 2px; }
+      .brand-icon { width: 41px; height: 41px; min-width: 41px; }
       .admin-subpill { font-size: 8px; padding: 1.5px 7px; }
       #langTopBtn { padding: 5px 8px !important; font-size: 10.5px !important; }
       #userLivePill, #adminSyncPill { padding: 5px 9px !important; font-size: 10.5px !important; gap: 4px !important; }
@@ -739,8 +741,8 @@
     @media (min-width: 400px) {
       .topbar { padding: 10px 8px; gap: 8px; }
       .menu-btn { width: 38px; height: 38px; font-size: 19px; border-radius: 10px; }
-      .brand { font-size: 19.5px; gap: 10px; margin-left: 3px; }
-      .brand-icon { width: 44px; height: 44px; }
+      .brand { font-size: 20.5px; gap: 10px; margin-left: 3px; }
+      .brand-icon { width: 44px; height: 44px; min-width: 44px; }
       .admin-subpill { font-size: 8.5px; padding: 1.5px 8px; letter-spacing: 0.75px; }
       #langTopBtn { padding: 6px 9px !important; font-size: 11px !important; }
       #userLivePill, #adminSyncPill { padding: 6px 10px !important; font-size: 11px !important; gap: 5px !important; }
@@ -757,6 +759,7 @@
       <div class="brand-icon" id="brandIcon"><img src="data:image/webp;base64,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" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" /></div>
       <div style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; line-height:1.08; min-width:0;">
         <div class="brand-text">SMSify <span class="brand-hub">Hub</span></div>
+        <div id="userSubPill" class="admin-subpill" style="background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(56,189,248,0.22)); border-color:rgba(52,211,153,0.48); color:#6ee7b7;">OTP HUB</div>
         <div id="adminBadgePill" class="admin-subpill hidden">ADMIN CONSOLE</div>
       </div>
     </div>
@@ -765,7 +768,7 @@
       <div id="userLivePill" class="live-pill" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0;" onclick="switchMode('user','live')"><div class="live-dot" style="width:6px; height:6px;"></div> LIVE</div>
       <div id="adminSyncPill" class="live-pill hidden" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.20)); border-color:rgba(56,189,248,0.5); color:#7dd3fc;" onclick="if(typeof loadAdminStreams==='function'){loadAdminStreams();}if(typeof showToast==='function'){showToast('Admin synced!');}"><div class="live-dot" style="width:6px; height:6px; background:#38bdf8;"></div> SYNC</div>
       <button id="adminToggleBtn" class="shield-btn hidden" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0;" title="Toggle Admin Console" onclick="toggleAdminMode()">🛡️</button>
-      <button id="userSupportTopBtn" class="shield-btn" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22)); border-color:rgba(56,189,248,0.48);" title="Support" onclick="switchMode('user','support')">🎧</button>
+      <button id="userSupportTopBtn" class="shield-btn" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; padding:0; background:linear-gradient(135deg, rgba(14,165,233,0.28), rgba(16,185,129,0.24)); border-color:rgba(56,189,248,0.62); color:#7dd3fc;" title="Support" onclick="switchMode('user','support')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
     </div>
   </div>
 
@@ -1062,6 +1065,8 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="gnCopyUnusedBtn" class="copy-btn" style="font-weight:800;" onclick="copyAllUnusedGn()">📋 Copy Range</button>
               <button id="gnCopyAllUnusedBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; border-color:rgba(56,189,248,0.55);" onclick="copyEveryUnusedGn()">📋 Copy All</button>
+              <button id="gnDlUnusedTxtBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; border-color:rgba(45,212,191,0.55);" onclick="downloadSavedRangeTxt('unused')">⬇ .TXT Range</button>
+              <button id="gnClearUnusedRangeBtn" class="act-btn r" style="font-weight:800; background:rgba(244,63,94,0.16); border-color:rgba(251,113,133,0.55);" onclick="clearUserRangeNums('unused')">🗑 Clear Range</button>
               <button class="act-btn r" style="font-weight:800;" onclick="clearUserTakenNums()">Clear Unused</button>
             </div>
           </div>
@@ -1074,6 +1079,8 @@
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="gnCopyUsedBtn" class="copy-btn" style="font-weight:800;" onclick="copyAllUsedGn()">📋 Copy Range</button>
               <button id="gnCopyAllUsedBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#059669,#10b981); color:#fff; border-color:rgba(52,211,153,0.55);" onclick="copyEveryUsedGn()">📋 Copy All</button>
+              <button id="gnDlUsedTxtBtn" class="copy-btn" style="font-weight:800; background:linear-gradient(135deg,#0f766e,#059669); color:#fff; border-color:rgba(52,211,153,0.55);" onclick="downloadSavedRangeTxt('used')">⬇ .TXT Range</button>
+              <button id="gnClearUsedRangeBtn" class="act-btn r" style="font-weight:800; background:rgba(244,63,94,0.16); border-color:rgba(251,113,133,0.55);" onclick="clearUserRangeNums('used')">🗑 Clear Range</button>
               <button class="act-btn r" style="font-weight:800;" onclick="clearUserOtpNums()">Clear Used</button>
             </div>
           </div>
@@ -2688,6 +2695,7 @@
       document.getElementById("userDrawerMenu").classList.toggle("hidden", isAdm);
       document.getElementById("adminDrawerMenu").classList.toggle("hidden", !isAdm);
       document.getElementById("adminBadgePill").classList.toggle("hidden", !isAdm);
+      const _usp = document.getElementById("userSubPill"); if (_usp) _usp.classList.toggle("hidden", isAdm);
       document.getElementById("userLivePill").classList.toggle("hidden", isAdm);
       const asp = document.getElementById("adminSyncPill"); if (asp) asp.classList.toggle("hidden", !isAdm);
       applyBrandLogo();
@@ -3293,22 +3301,19 @@
       document.getElementById("gnUnusedSec").classList.toggle("hidden", t !== "unused");
       document.getElementById("gnUsedSec").classList.toggle("hidden", t !== "used");
     }
-    async function downloadActiveNumbersTxt() {
+    async function downloadSavedRangeTxt(mode) {
+      const isUsed = (mode === "used");
       const usedSet = new Set((userDoc.otp_numbers || []).map(o => String(o.num || "").replace(/\D/g, "")));
-      let curRange = gnNumTab === "used" ? gnUsedRangeFilter : gnUnusedRangeFilter;
-      if (!curRange && selectedBatchId) {
-        const selB = getMiniAppBatches().find(x => x.name === selectedBatchId);
-        if (selB) curRange = selB.country || selB.filename || selB.name || "";
-      }
-      if (!curRange) return showToast("Select a range first");
-      const inRange = gnNumTab === "used"
+      const curRange = isUsed ? gnUsedRangeFilter : gnUnusedRangeFilter;
+      if (!curRange) return showToast("Select a range chip first!");
+      const inRange = isUsed
         ? (userDoc.otp_numbers || []).filter(x => getNumRangeLabel(x) === curRange)
         : (userDoc.my_numbers || []).filter(x => !usedSet.has(String(x.num || "").replace(/\D/g, "")) && getNumRangeLabel(x) === curRange);
       const checked = inRange.filter(x => selectedNumSet.has(String(x.num || "")));
-      const list = (checked.length ? checked : inRange).map(x => formatNumByCc(x.num));
-      if (!list.length) return showToast("No numbers in this range yet — tap Generate Number first!");
-      const cleanRange = curRange.replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
-      const tag = gnNumTab === "used" ? "Used" : "Unused";
+      const list = (checked.length ? checked : inRange).map(x => formatNumByCc(x.num)).filter(Boolean);
+      if (!list.length) return showToast(isUsed ? "No used numbers in this range." : "No unused numbers in this range.");
+      const cleanRange = String(curRange).replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
+      const tag = isUsed ? "Used" : "Unused";
       const fname = `${cleanRange}_${tag}_${list.length}.txt`;
       if (db && UID) {
         try {
@@ -3321,7 +3326,7 @@
             processed: false,
             created_at: Date.now()
           });
-          return showToast("📤 .TXT file sent to your Telegram Bot!");
+          return showToast(`📤 ${tag} .TXT (${list.length}) sent to your Bot!`);
         } catch (e) {}
       }
       const blob = new Blob([list.join("\n")], { type: "text/plain" });
@@ -3329,12 +3334,166 @@
       a.href = URL.createObjectURL(blob);
       a.download = fname;
       a.click();
+      showToast(`⬇ Downloaded ${fname}`);
+    }
+    async function downloadActiveNumbersTxt() {
+      if (!selectedBatchId || !db) return showToast("Select a range first!");
+      const usedSelf = Number(((userDoc.self_range_counts || {})[selectedBatchId]) || 0);
+      const remSelf = Math.max(0, 50 - usedSelf);
+      if (remSelf <= 0) {
+        return showToast("⛔ Max 50 numbers allowed from this range! Contact Admin for 50+.");
+      }
+      const rawQty = parseInt(document.getElementById("gnQtyInput").value || "1", 10);
+      if (rawQty > remSelf) {
+        document.getElementById("gnQtyInput").value = String(remSelf);
+        showToast(`⚠️ Only ${remSelf} more allowed from this range! Contact Admin for 50+.`);
+      }
+      const qty = Math.max(1, Math.min(remSelf, rawQty));
+      const selB = getMiniAppBatches().find(x => x.name === selectedBatchId);
+      const curRange = (selB && (selB.country || selB.filename || selB.name)) || selectedBatchId;
+      const dlBtn = document.querySelector('[data-i18n="btn_dl_txt"]');
+      const origTxt = dlBtn ? dlBtn.textContent : "";
+      if (dlBtn) { dlBtn.disabled = true; dlBtn.textContent = "⏳ Generating .TXT..."; }
+
+      const _sendTxtBatch = async (freshNums) => {
+        const list = (freshNums || []).map(n => formatNumByCc(n)).filter(Boolean);
+        if (!list.length) return showToast("⚠️ No numbers generated. Try again.");
+        const cleanRange = String(curRange).replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
+        const fname = `${cleanRange}_${list.length}.txt`;
+        if (db && UID) {
+          try {
+            await db.collection("miniapp_user_actions").add({
+              user_id: UID,
+              type: "send_txt_file",
+              filename: fname,
+              content: list.join("\n"),
+              caption: `📄 ${curRange} · ${list.length} fresh number${list.length > 1 ? "s" : ""}`,
+              processed: false,
+              created_at: Date.now()
+            });
+            return showToast(`📤 ${list.length} fresh number${list.length > 1 ? "s" : ""} sent to your Bot (.TXT)!`);
+          } catch (e) {}
+        }
+        const blob = new Blob([list.join("\n")], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = fname;
+        a.click();
+        showToast(`⬇ Downloaded ${list.length} fresh numbers!`);
+      };
+
+      let handledFast = false;
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 4500);
+        const directRes = await fetch(`${getDirectApiBaseUrl()}/api/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        const d = await directRes.json().catch(() => null);
+        if (d && d.status === "done" && Array.isArray(d.numbers) && d.numbers.length) {
+          handledFast = true;
+          if (!userDoc.self_range_counts) userDoc.self_range_counts = {};
+          if (typeof d.self_range_count === "number") {
+            userDoc.self_range_counts[selectedBatchId] = d.self_range_count;
+          }
+          if (Array.isArray(d.added_items) && d.added_items.length) {
+            const cur = Array.isArray(userDoc.my_numbers) ? userDoc.my_numbers.slice() : [];
+            const exist = new Set(cur.map(x => String(x.num || "")));
+            for (let i = d.added_items.length - 1; i >= 0; i--) {
+              const it = d.added_items[i];
+              if (it && it.num && !exist.has(String(it.num))) {
+                cur.unshift(it);
+                exist.add(String(it.num));
+              }
+            }
+            userDoc.my_numbers = cur.slice(0, 2000);
+          }
+          renderGetNumberTab();
+          await _sendTxtBatch(d.numbers);
+        } else if (d && d.status === "error") {
+          handledFast = true;
+          showToast("⛔ " + (d.error || "Limit reached"));
+        }
+      } catch (fastErr) {
+        handledFast = false;
+      }
+
+      if (!handledFast) {
+        try {
+          const ref = await db.collection("miniapp_number_requests").add({
+            user_id: UID,
+            batch_id: selectedBatchId,
+            qty,
+            status: "pending",
+            created_at: Date.now()
+          });
+          showToast("Generating fresh .TXT...");
+          const unsub = ref.onSnapshot(async snap => {
+            const d = snap.data() || {};
+            if (d.status === "error") {
+              showToast("⛔ " + (d.error || "Limit reached"));
+              unsub();
+            } else if (d.status === "done") {
+              unsub();
+              const fresh = Array.isArray(d.numbers) ? d.numbers : (Array.isArray(d.added_items) ? d.added_items.map(x => x.num) : []);
+              if (fresh.length) {
+                await _sendTxtBatch(fresh);
+              } else {
+                showToast("⚡ Numbers ready — check your list!");
+              }
+            }
+          });
+          setTimeout(() => { try { unsub(); } catch(e) {} }, 12000);
+        } catch (e2) {
+          showToast("⚠️ Failed to generate .TXT. Try again.");
+        }
+      }
+      setTimeout(() => {
+        if (dlBtn) {
+          dlBtn.disabled = false;
+          dlBtn.textContent = origTxt || "⬇ Download Numbers (.TXT)";
+        }
+      }, handledFast ? 450 : 1400);
     }
     async function deleteUserTakenNum(num) {
       const cur = (userDoc.my_numbers || []).filter(x => String(x.num||"") !== String(num));
       await db.collection("users").doc(UID).set({ my_numbers: cur }, { merge: true });
       await db.collection("miniapp_user_actions").add({ user_id: UID, type: "delete_taken_num", num, processed: false, created_at: Date.now() });
       showToast("Number removed!");
+    }
+    async function clearUserRangeNums(mode) {
+      const isUsed = (mode === "used");
+      const curRange = isUsed ? gnUsedRangeFilter : gnUnusedRangeFilter;
+      if (!curRange) return showToast("Select a range chip first!");
+      if (isUsed) {
+        const cur = Array.isArray(userDoc.otp_numbers) ? userDoc.otp_numbers : [];
+        const rmNums = cur.filter(x => getNumRangeLabel(x) === curRange).map(x => String(x.num || "")).filter(Boolean);
+        if (!rmNums.length) return showToast("No used numbers in this range.");
+        const keep = cur.filter(x => getNumRangeLabel(x) !== curRange);
+        userDoc.otp_numbers = keep;
+        gnUsedRangeFilter = "";
+        renderGetNumberTab();
+        await db.collection("users").doc(UID).set({ otp_numbers: keep }, { merge: true });
+        await db.collection("miniapp_user_actions").add({ user_id: UID, type: "clear_otp_range", nums: rmNums, range: curRange, processed: false, created_at: Date.now() });
+        showToast(`🗑 Cleared ${rmNums.length} used from ${curRange}`);
+      } else {
+        const usedSet = new Set((userDoc.otp_numbers || []).map(o => String(o.num || "").replace(/\D/g, "")));
+        const cur = Array.isArray(userDoc.my_numbers) ? userDoc.my_numbers : [];
+        const rmNums = cur.filter(x => !usedSet.has(String(x.num || "").replace(/\D/g, "")) && getNumRangeLabel(x) === curRange).map(x => String(x.num || "")).filter(Boolean);
+        if (!rmNums.length) return showToast("No unused numbers in this range.");
+        const rmSet = new Set(rmNums);
+        const keep = cur.filter(x => !rmSet.has(String(x.num || "")));
+        userDoc.my_numbers = keep;
+        gnUnusedRangeFilter = "";
+        renderGetNumberTab();
+        await db.collection("users").doc(UID).set({ my_numbers: keep }, { merge: true });
+        await db.collection("miniapp_user_actions").add({ user_id: UID, type: "clear_taken_range", nums: rmNums, range: curRange, processed: false, created_at: Date.now() });
+        showToast(`🗑 Cleared ${rmNums.length} unused from ${curRange}`);
+      }
     }
     async function clearUserTakenNums() {
       if (!(userDoc.my_numbers || []).length) return;
