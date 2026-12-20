@@ -763,12 +763,12 @@
         <div id="adminBadgePill" class="admin-subpill hidden">ADMIN CONSOLE</div>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0; margin-left:auto; padding-right:2px;">
       <button id="langTopBtn" class="copy-btn" style="padding:4px 6px; font-size:9.5px; font-weight:800; white-space:nowrap; flex-shrink:0;" onclick="cycleLanguage()">🌐 EN</button>
       <div id="userLivePill" class="live-pill" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0;" onclick="switchMode('user','live')"><div class="live-dot" style="width:6px; height:6px;"></div> LIVE</div>
       <div id="adminSyncPill" class="live-pill hidden" style="padding:4px 7px; font-size:9.5px; white-space:nowrap; gap:3px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(99,102,241,0.20)); border-color:rgba(56,189,248,0.5); color:#7dd3fc;" onclick="if(typeof loadAdminStreams==='function'){loadAdminStreams();}if(typeof showToast==='function'){showToast('Admin synced!');}"><div class="live-dot" style="width:6px; height:6px; background:#38bdf8;"></div> SYNC</div>
       <button id="adminToggleBtn" class="shield-btn hidden" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0;" title="Toggle Admin Console" onclick="toggleAdminMode()">🛡️</button>
-      <button id="userSupportTopBtn" class="shield-btn" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; padding:0; background:linear-gradient(135deg, rgba(14,165,233,0.28), rgba(16,185,129,0.24)); border-color:rgba(56,189,248,0.62); color:#7dd3fc;" title="Support" onclick="switchMode('user','support')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>
+      <button id="userSupportTopBtn" class="shield-btn" style="width:32px; height:32px; font-size:15px; border-radius:9px; flex-shrink:0; background:linear-gradient(135deg, rgba(56,189,248,0.22), rgba(168,85,247,0.22)); border-color:rgba(56,189,248,0.48);" title="Support" onclick="switchMode('user','support')">🎧</button>
     </div>
   </div>
 
