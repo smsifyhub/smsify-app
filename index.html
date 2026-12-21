@@ -4502,22 +4502,33 @@
         return `<div class="meta-row" style="margin-bottom:8px;"><div><div style="font-weight:700;">🏦 ${w.method||""} — $${wUsd} <span style="font-size:11px; color:var(--muted);">(৳${wBdt})</span></div><div style="font-size:11px; color:var(--muted);">${w.number||w.id}</div></div><span class="chip ${stCls}">${stLbl}</span></div>`;
       }).join("") : `<div style="font-size:12px; color:var(--muted);">No withdrawal history yet.</div>`;
     }
+    let _wdSubmitting = false;
     async function submitWithdraw() {
+      if (_wdSubmitting) return;
+      if (isCurrentUserBanned()) return showToast("Your account is banned.");
       if (liveDoc.withdraw_on === false) return showToast("Withdrawals paused by Admin");
       const _ps = getPoolStats();
       if (!_ps.unlocked) return showToast(`🔒 Withdraw unlocks at $${_ps.targetUsd.toFixed(2)} Total User Balance! Current: $${_ps.poolUsd.toFixed(2)}`);
       const rate = Number(liveDoc.usdt_bdt_rate || 130);
       const acc = (document.getElementById("wdAccount").value || "").trim();
       const amtUsd = parseFloat(document.getElementById("wdAmount").value || "0");
+      if (!Number.isFinite(amtUsd) || amtUsd <= 0) return showToast("Enter a valid withdraw amount!");
       const amtBdt = Number((amtUsd * rate).toFixed(2));
       const minBdt = Number(liveDoc.min_withdraw || 10);
       if (!acc) return showToast("Enter Account / UID / Address");
-      if (!amtUsd || amtBdt < minBdt) return showToast(`Minimum withdraw is $${(minBdt/rate).toFixed(2)} (৳${minBdt})`);
+      if (!Number.isFinite(amtBdt) || amtBdt < minBdt) return showToast(`Minimum withdraw is $${(minBdt/rate).toFixed(2)} (৳${minBdt})`);
       if (amtBdt > Number(userDoc.balance || 0) + 0.01) return showToast("Insufficient balance!");
-      await db.collection("miniapp_withdrawals").add({ user_id: UID, full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt, status: "pending_bot", created_at: Date.now() });
-      document.getElementById("wdAccount").value = ""; document.getElementById("wdAmount").value = "";
-      updateWdBdtPreview();
-      showToast("Withdraw request submitted!");
+      _wdSubmitting = true;
+      try {
+        await db.collection("miniapp_withdrawals").add({ user_id: UID, full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt, status: "pending_bot", created_at: Date.now() });
+        document.getElementById("wdAccount").value = ""; document.getElementById("wdAmount").value = "";
+        updateWdBdtPreview();
+        showToast("Withdraw request submitted!");
+      } catch (e) {
+        showToast("⚠️ Failed to submit withdrawal. Try again.");
+      } finally {
+        setTimeout(() => { _wdSubmitting = false; }, 1200);
+      }
     }
 
     function renderUserSupportChat(msgs) {
@@ -5197,10 +5208,25 @@
       document.getElementById("admWdList").innerHTML = list.length ? list.map((w, i) => `
         <div class="card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><div style="font-weight:800;">#${i+1} • User ${w.user_id||""}</div><div style="font-size:11px; color:var(--muted);">Req: ${w.id}</div></div><span class="code-pill">$${(Number(w.amount||0)/Number(liveDoc.usdt_bdt_rate||130)).toFixed(4)} (৳${Number(w.amount||0).toFixed(2)})</span></div><div class="meta-row"><div><div style="font-size:11px; color:#93c5fd; font-weight:700;">💳 ${w.method||""}</div><div style="font-weight:700;">${w.number||""}</div></div><button class="copy-btn" onclick="copyText('${w.number||""}')">📋 Copy</button></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;"><span class="chip ${w.status==='approved'?'ok':(w.status==='rejected'?'err':'warn')}">${(w.status||'pending').toUpperCase()}</span>${w.status==='pending'?`<div style="display:flex; gap:6px;"><button class="act-btn g" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'approve_withdraw')">✓ Approve</button><button class="act-btn r" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'reject_withdraw')">✕ Reject</button></div>`:''}</div></div>`).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No withdrawal records.</div>`;
     }
+    const _admWdBusy = new Set();
     async function admWdAction(reqId, uid, amt, type) {
-      await db.collection("withdrawals").doc(reqId).set({ status: type==="approve_withdraw"?"approved":"rejected" }, { merge: true });
-      await pushAdminAction({ type, req_id: reqId, user_id: uid, amount: amt });
-      showToast(type==="approve_withdraw" ? "Approved!" : "Rejected & Refunded!");
+      if (_admWdBusy.has(reqId)) return;
+      const isApp = type === "approve_withdraw";
+      const ok = await tgConfirm(
+        `${isApp ? "Approve" : "Reject & Refund"} withdrawal ${reqId} (৳${Number(amt || 0).toFixed(2)}) for User ${uid}?`,
+        isApp ? "Approve Withdrawal" : "Reject Withdrawal",
+        isApp ? "✓ Approve" : "✕ Reject"
+      );
+      if (!ok) return;
+      _admWdBusy.add(reqId);
+      try {
+        await pushAdminAction({ type, req_id: reqId, user_id: uid, amount: amt });
+        showToast(isApp ? "Approval sent to Bot!" : "Rejection & refund sent to Bot!");
+      } catch (e) {
+        showToast("⚠️ Failed to send action. Try again.");
+      } finally {
+        setTimeout(() => _admWdBusy.delete(reqId), 3000);
+      }
     }
 
     function filterCountryDropdown() {
@@ -5440,7 +5466,7 @@
         if (el && document.activeElement !== el) el.value = val ?? "";
       };
       setInp("bcNumReq", bc.num_req ?? 5);
-      setInp("bcNumShare", bc.num_share ?? 1);
+      setInp("bcNumShare", 1);
       setInp("bcCooldown", bc.cooldown ?? 10);
       setInp("bcBonusAmt", bc.daily_bonus_amt ?? 0.5);
       setInp("bcReferAmt", bc.refer_reward ?? 0);
@@ -5672,7 +5698,8 @@
     }
     async function saveBotCtrlRules() {
       const num_req = parseInt(document.getElementById("bcNumReq").value || "5", 10);
-      const num_share = parseInt(document.getElementById("bcNumShare").value || "1", 10);
+      const num_share = 1;
+      setInp("bcNumShare", 1);
       const cooldown = parseInt(document.getElementById("bcCooldown").value || "10", 10);
       const daily_bonus_amt = parseFloat(document.getElementById("bcBonusAmt").value || "0.5");
       const refer_reward = parseFloat(document.getElementById("bcReferAmt").value || "0");
