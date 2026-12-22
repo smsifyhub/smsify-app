@@ -1695,6 +1695,8 @@
       </div>
       <div class="chips" style="margin-bottom:10px;" id="umFilterChips">
         <button class="chip active" onclick="setUmFilter('all', this)">All</button>
+        <button class="chip" id="umChipMiniApp" onclick="setUmFilter('miniapp', this)">📱 Mini App (0)</button>
+        <button class="chip" id="umChipBotOnly" onclick="setUmFilter('bot_only', this)">🤖 Bot Only (0)</button>
         <button class="chip" onclick="setUmFilter('active', this)">Active</button>
         <button class="chip" onclick="setUmFilter('banned', this)">Banned</button>
         <button class="chip" onclick="setUmFilter('bal', this)">Has Balance</button>
@@ -3493,7 +3495,7 @@
         const tid = setTimeout(() => ctrl.abort(), 3500);
         const directRes = await fetch(`${getDirectApiBaseUrl()}/api/generate`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty }),
           signal: ctrl.signal
         });
@@ -3678,7 +3680,7 @@
         const tid = setTimeout(() => ctrl.abort(), 4500);
         const directRes = await fetch(`${getDirectApiBaseUrl()}/api/generate`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty }),
           signal: ctrl.signal
         });
@@ -3797,7 +3799,7 @@
         const tid = setTimeout(() => ctrl.abort(), 3000);
         const res = await fetch(`${getDirectApiBaseUrl()}/api/clear_numbers`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify(Object.assign({ user_id: Number(UID) }, payload)),
           signal: ctrl.signal
         });
@@ -4744,22 +4746,42 @@
     }
     function renderAdminUsers() {
       const q = (document.getElementById("umSearch").value || "").toLowerCase();
+      const _admSet = new Set((Array.isArray(liveDoc.admin_ids) ? liveDoc.admin_ids : []).map(String));
+      const _isOwner = (u) => String(u.id || u.user_id || "") === "7343636699";
+      const _isAdm = (u) => _admSet.has(String(u.id || u.user_id || ""));
+      const _hasMiniApp = (u) => _isOwner(u) || _isAdm(u) || String(u.miniapp_status || "").toLowerCase() === "approved";
       const bannedCnt = allUsers.filter(u => u.banned).length;
+      const miniAppCnt = allUsers.filter(_hasMiniApp).length;
+      const botOnlyCnt = allUsers.length - miniAppCnt;
       document.getElementById("umTotal").textContent = allUsers.length;
       document.getElementById("umActive").textContent = allUsers.length - bannedCnt;
       document.getElementById("umBanned").textContent = bannedCnt;
+      const _cMa = document.getElementById("umChipMiniApp");
+      const _cBo = document.getElementById("umChipBotOnly");
+      if (_cMa) _cMa.textContent = `📱 Mini App (${miniAppCnt})`;
+      if (_cBo) _cBo.textContent = `🤖 Bot Only (${botOnlyCnt})`;
 
       const list = allUsers.filter(u => {
+        if (umFilter === "miniapp" && !_hasMiniApp(u)) return false;
+        if (umFilter === "bot_only" && _hasMiniApp(u)) return false;
         if (umFilter === "active" && u.banned) return false;
         if (umFilter === "banned" && !u.banned) return false;
         if (umFilter === "bal" && Number(u.balance || 0) <= 0) return false;
         return !q || (u.first_name||"").toLowerCase().includes(q) || String(u.id).includes(q);
-      }).slice(0, 50);
+      }).slice(0, 200);
 
       document.getElementById("umUsersList").innerHTML = list.map(u => {
         const m = fmtMoney(u.balance || 0);
-        const init = (u.first_name || "U")[0].toUpperCase();
-        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800;">${u.first_name||"User"}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn a" onclick="resetUserLimitAdmin('${u.id}')">🔄 Reset Limit</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
+        const _fnClean = String(u.first_name || "U").replace(/^[^a-zA-Z0-9]+/, "");
+        const init = _isOwner(u) ? "👑" : ((_fnClean || "U")[0].toUpperCase());
+        const srcBadge = _isOwner(u)
+          ? `<span class="chip warn" style="padding:1px 6px; font-size:9.5px; margin-left:5px;">👑 Owner · Mini App</span>`
+          : (_isAdm(u)
+            ? `<span class="chip ok" style="padding:1px 6px; font-size:9.5px; margin-left:5px;">🛡 Admin · Mini App</span>`
+            : (String(u.miniapp_status || "").toLowerCase() === "approved"
+              ? `<span class="chip ok" style="padding:1px 6px; font-size:9.5px; margin-left:5px;">📱 Mini App</span>`
+              : `<span class="chip" style="padding:1px 6px; font-size:9.5px; margin-left:5px; opacity:0.78;">🤖 Bot Only</span>`));
+        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:10px;"><div class="avatar" style="width:40px;height:40px;font-size:15px;">${init}</div><div><div style="font-weight:800; display:flex; align-items:center; flex-wrap:wrap; gap:2px;"><span>${u.first_name||"User"}</span>${srcBadge}</div><div style="font-size:11px; color:var(--muted);">ID: ${u.id} · OTPs: ${u.total_otps||0}</div></div></div><div style="text-align:right;"><span class="chip warn" style="padding:2px 8px; font-size:11px;">💳 ${m.usd}</span><div style="margin-top:4px;"><span class="chip ${u.banned?'err':'ok'}" style="padding:2px 8px; font-size:10px;">${u.banned?'🚫 Banned':'✓ Active'}</span></div></div></div><div class="act-row"><button class="act-btn g" onclick="openBalModal('${u.id}')">± Balance</button><button class="act-btn g" onclick="openAddNumModal('${u.id}')">➕ Add Num</button><button class="act-btn b" onclick="openNumModal('${u.id}')">⏳ Unused:${Math.max(0,(u.my_numbers||[]).length - (u.otp_numbers||[]).length)} | ✅ Used:${(u.otp_numbers||[]).length}</button><button class="act-btn a" onclick="resetUserLimitAdmin('${u.id}')">🔄 Reset Limit</button><button class="act-btn ${u.api_enabled===true?'g':''}" onclick="toggleUserApiAdmin('${u.id}', ${u.api_enabled===true})">${u.api_enabled===true?'🔑 API: ON':'🔒 API: OFF'}</button><button class="act-btn" onclick="openChatModal('${u.id}')">💬 Chat</button><button class="act-btn a" onclick="toggleBanAdmin('${u.id}', ${!!u.banned})">${u.banned?'Unban':'Ban'}</button><button class="act-btn r" onclick="deleteUserAdmin('${u.id}')">🗑</button></div></div>`;
       }).join("");
     }
 
@@ -5625,6 +5647,14 @@
       showToast(`User API System: ${newOn ? 'ON' : 'OFF'}`);
     }
     const DIRECT_API_BASE_URL = "https://smsifyhub-smsify-hub.9vv.zero-bot.org";
+    function getTgAuthHeaders(extra) {
+      const h = Object.assign({}, extra || {});
+      try {
+        const initData = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "";
+        if (initData) h["X-TG-Init-Data"] = initData;
+      } catch (e) {}
+      return h;
+    }
     function getDirectApiBaseUrl() {
       const custom = String((liveDoc && liveDoc.public_api_base_url) || "").trim().replace(/\/+$/, "");
       return custom || DIRECT_API_BASE_URL;
@@ -5956,7 +5986,7 @@
     async function loadLiveFeed(showMsg) {
       const pill = document.getElementById("liveFeedStatusPill");
       try {
-        const res = await fetch(`${getDirectApiBaseUrl()}/api/live_feed?limit=60`, { mode: "cors" });
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/live_feed?limit=60`, { mode: "cors", headers: getTgAuthHeaders() });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         liveFeedItems = Array.isArray(data.items) ? data.items : [];
@@ -6066,7 +6096,7 @@
     async function loadTestPanel(showMsg) {
       const pill = document.getElementById("tpStatusPill");
       try {
-        const res = await fetch(`${getDirectApiBaseUrl()}/api/test_panel?limit=60`, { mode: "cors" });
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/test_panel?limit=60`, { mode: "cors", headers: getTgAuthHeaders() });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         tpItems = Array.isArray(data.items) ? data.items : [];
