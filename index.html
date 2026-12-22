@@ -2993,7 +2993,20 @@
       db = firebase.firestore();
 
       db.collection("settings").doc("miniapp_live").onSnapshot(snap => {
-        if (snap.exists) liveDoc = Object.assign({}, liveDoc, snap.data());
+        if (snap.exists) {
+          const nextLive = Object.assign({}, liveDoc, snap.data());
+          if (typeof _recentlyDeletedBatches !== "undefined" && _recentlyDeletedBatches.size && Array.isArray(nextLive.stock_batches)) {
+            const nowTs = Date.now();
+            for (const [dk, ts] of _recentlyDeletedBatches.entries()) {
+              if (nowTs - ts > 45000) _recentlyDeletedBatches.delete(dk);
+            }
+            nextLive.stock_batches = nextLive.stock_batches.filter(b => {
+              const nm = String((b && b.name) || "").trim().toLowerCase();
+              return !(nm && _recentlyDeletedBatches.has(nm));
+            });
+          }
+          liveDoc = nextLive;
+        }
         const otps = liveDoc.live_otps || [];
         const topHash = otps.length ? `${otps[0].otp}_${otps[0].time}` : "";
         if (lastOtpHash && topHash && topHash !== lastOtpHash && soundAlertOn) playChime();
@@ -5157,12 +5170,30 @@
       document.querySelectorAll("#batchTargetChips .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
     }
+    const _recentlyDeletedBatches = new Map();
+    let _delBatchBusy = false;
     async function deleteBatchAdmin(name) {
-      liveDoc.stock_batches = (liveDoc.stock_batches || []).filter(b => b.name !== name);
-      renderAdminUpload();
-      renderGetNumberTab();
-      await pushAdminAction({ type: "delete_batch", name });
-      showToast("Batch deleted!");
+      if (_delBatchBusy) return;
+      const bObj = (liveDoc.stock_batches || []).find(b => b.name === name);
+      const dispName = (bObj && (bObj.country || bObj.filename || bObj.name)) || name;
+      const numCnt = bObj ? Number(bObj.count || 0) : 0;
+      const svcLbl = (bObj && bObj.service) || "SMS";
+      const ok = await tgConfirm(`Delete "${dispName}" (${svcLbl}, ${numCnt} nums)?\n\nAll numbers in this file will be permanently deleted.`);
+      if (!ok) return;
+      _delBatchBusy = true;
+      try {
+        const key = String(name || "").trim().toLowerCase();
+        if (key) _recentlyDeletedBatches.set(key, Date.now());
+        liveDoc.stock_batches = (liveDoc.stock_batches || []).filter(b => b.name !== name);
+        renderAdminUpload();
+        renderGetNumberTab();
+        await pushAdminAction({ type: "delete_batch", name });
+        showToast("🗑️ Batch deleted permanently");
+      } catch (e) {
+        showToast("Delete failed: " + (e && e.message ? e.message : "Try again"));
+      } finally {
+        setTimeout(() => { _delBatchBusy = false; }, 350);
+      }
     }
 
     function renderAdminChats() {
