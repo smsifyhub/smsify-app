@@ -5225,15 +5225,27 @@
         document.getElementById("batchRangeName").value = ""; document.getElementById("batchFileInput").value = "";
         document.getElementById("filePreviewCount").classList.add("hidden");
         let synced = false;
-        if (ref && ref.get) {
-          for (let i = 0; i < 15; i++) {
-            await new Promise(r => setTimeout(r, 1000));
-            const snap = await ref.get();
-            if (snap.exists && snap.data().processed === true) { synced = true; break; }
-          }
+        if (ref && ref.onSnapshot) {
+          synced = await new Promise(resolve => {
+            let done = false;
+            const finish = (ok) => {
+              if (done) return;
+              done = true;
+              clearTimeout(tm);
+              try { unsub(); } catch (_) {}
+              resolve(ok);
+            };
+            const tm = setTimeout(() => finish(false), 70000);
+            const unsub = ref.onSnapshot(
+              snap => {
+                if (snap && snap.exists && snap.data().processed === true) finish(true);
+              },
+              () => finish(false)
+            );
+          });
         }
         const priceNote = priceAction === "added" ? " + Price List-এ অটো সেভ হয়েছে!" : (priceAction === "updated" ? " + Price List আপডেট হয়েছে!" : "");
-        showToast(synced ? `✅ Uploaded & synced ${nums.length} numbers${priceNote}` : `⚠️ Bot.py did not sync in 15s — check Bot Console for Firebase error!${priceNote}`);
+        showToast(synced ? `✅ Uploaded & synced ${nums.length} numbers${priceNote}` : `⏳ Uploaded ${nums.length} numbers — syncing in background${priceNote}`);
       } catch (e) {
         showToast("❌ Upload failed: " + (e.message || e));
       } finally {
