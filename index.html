@@ -3591,6 +3591,68 @@
       document.getElementById("gnUnusedSec").classList.toggle("hidden", t !== "unused");
       document.getElementById("gnUsedSec").classList.toggle("hidden", t !== "used");
     }
+    function _triggerBrowserTxtDownload(fname, content) {
+      try {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        const _bUrl = URL.createObjectURL(blob);
+        a.href = _bUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { try { a.remove(); URL.revokeObjectURL(_bUrl); } catch (_) {} }, 2000);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+    async function _deliverTxtToBotFast(fname, content, caption, okToast) {
+      if (!UID || !content) return _triggerBrowserTxtDownload(fname, content);
+      // 1. Try fast Direct API route first (~0.5-1s instant Telegram DM delivery)
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/send_txt`, {
+          method: "POST",
+          headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ user_id: Number(UID), filename: fname, content, caption }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        const d = await res.json().catch(() => null);
+        if (d && d.status === "done") {
+          showToast(okToast || `📤 ${fname} sent to your Bot!`);
+          return true;
+        }
+        if (d && d.status === "error") {
+          // Real Telegram error (e.g. bot blocked / never /start) -> auto browser fallback!
+          _triggerBrowserTxtDownload(fname, content);
+          showToast(`⚠️ Bot DM failed (${d.error || "blocked?"}) — downloaded directly!`);
+          return false;
+        }
+      } catch (fastErr) {
+        // Network / timeout -> fall through to Firestore queue
+      }
+      // 2. Fallback to Firestore queue
+      if (db && UID) {
+        try {
+          await db.collection("miniapp_user_actions").add({
+            user_id: UID,
+            type: "send_txt_file",
+            filename: fname,
+            content,
+            caption,
+            processed: false,
+            created_at: Date.now()
+          });
+          showToast(okToast || `📤 ${fname} queued to your Bot!`);
+          return true;
+        } catch (e) {}
+      }
+      _triggerBrowserTxtDownload(fname, content);
+      showToast(`⬇ Downloaded ${fname}`);
+      return true;
+    }
     async function downloadSavedRangeTxt(mode) {
       const isUsed = (mode === "used");
       const usedSet = new Set((userDoc.otp_numbers || []).map(o => String(o.num || "").replace(/\D/g, "")));
@@ -3605,26 +3667,8 @@
       const cleanRange = String(curRange).replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
       const tag = isUsed ? "Used" : "Unused";
       const fname = `${cleanRange}_${tag}_${list.length}.txt`;
-      if (db && UID) {
-        try {
-          await db.collection("miniapp_user_actions").add({
-            user_id: UID,
-            type: "send_txt_file",
-            filename: fname,
-            content: list.join("\n"),
-            caption: `📄 ${curRange} (${tag}) · ${list.length} numbers`,
-            processed: false,
-            created_at: Date.now()
-          });
-          return showToast(`📤 ${tag} .TXT (${list.length}) sent to your Bot!`);
-        } catch (e) {}
-      }
-      const blob = new Blob([list.join("\n")], { type: "text/plain" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = fname;
-      a.click();
-      showToast(`⬇ Downloaded ${fname}`);
+      const cap = `📄 ${curRange} (${tag}) · ${list.length} numbers`;
+      return _deliverTxtToBotFast(fname, list.join("\n"), cap, `📤 ${tag} .TXT (${list.length}) sent to your Bot!`);
     }
     async function downloadActiveNumbersTxt() {
       if (!selectedBatchId || !db) return showToast("Select a range first!");
@@ -3650,28 +3694,8 @@
         if (!list.length) return showToast("⚠️ No numbers generated. Try again.");
         const cleanRange = String(curRange).replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Numbers";
         const fname = `${cleanRange}_${list.length}.txt`;
-        if (db && UID) {
-          try {
-            await db.collection("miniapp_user_actions").add({
-              user_id: UID,
-              type: "send_txt_file",
-              filename: fname,
-              content: list.join("\n"),
-              caption: `📄 ${curRange} · ${list.length} fresh number${list.length > 1 ? "s" : ""}`,
-              processed: false,
-              created_at: Date.now()
-            });
-            return showToast(`📤 ${list.length} fresh number${list.length > 1 ? "s" : ""} sent to your Bot (.TXT)!`);
-          } catch (e) {}
-        }
-        const blob = new Blob([list.join("\n")], { type: "text/plain" });
-        const a = document.createElement("a");
-        const _bUrl = URL.createObjectURL(blob);
-        a.href = _bUrl;
-        a.download = fname;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(_bUrl), 2500);
-        showToast(`⬇ Downloaded ${list.length} fresh numbers!`);
+        const cap = `📄 ${curRange} · ${list.length} fresh number${list.length > 1 ? "s" : ""}`;
+        return _deliverTxtToBotFast(fname, list.join("\n"), cap, `📤 ${list.length} fresh number${list.length > 1 ? "s" : ""} sent to your Bot (.TXT)!`);
       };
 
       let handledFast = false;
@@ -4810,11 +4834,40 @@
       if (!bId) return showToast("Select a Range first!");
       if (!qty || qty < 1) return showToast("Enter valid quantity!");
       const btn = document.getElementById("anmSubmitBtn");
-      btn.disabled = true; btn.textContent = "⏳ Adding...";
+      btn.disabled = true; btn.textContent = "⏳ Sending...";
       try {
-        await pushAdminAction({ type: "admin_add_user_numbers", target_uid: addNumModalUid, batch_id: bId, qty });
-        closeModal("addNumModal");
-        showToast(`✅ Sent ${qty} numbers to user's profile!`);
+        let handledFast = false;
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 10000);
+          const res = await fetch(`${getDirectApiBaseUrl()}/api/admin_send_numbers`, {
+            method: "POST",
+            headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ target_uid: Number(addNumModalUid), batch_id: bId, qty }),
+            signal: ctrl.signal
+          });
+          clearTimeout(tid);
+          const d = await res.json().catch(() => null);
+          if (d && d.status === "done") {
+            handledFast = true;
+            closeModal("addNumModal");
+            if (d.doc_sent) {
+              showToast(`✅ Sent ${d.count} numbers (.TXT) to user's Bot!`);
+            } else {
+              showToast(`⚠️ Added ${d.count} nums to profile, Bot DM failed: ${d.doc_error || "user blocked bot?"}`);
+            }
+          } else if (d && d.status === "error") {
+            handledFast = true;
+            showToast(`⛔ ${d.error || "Failed to send numbers"}`);
+          }
+        } catch (fastErr) {
+          handledFast = false;
+        }
+        if (!handledFast) {
+          await pushAdminAction({ type: "admin_add_user_numbers", target_uid: addNumModalUid, batch_id: bId, qty });
+          closeModal("addNumModal");
+          showToast(`📤 Queued ${qty} numbers to user's Bot & profile!`);
+        }
       } finally {
         btn.disabled = false; btn.textContent = "➕ Add to Profile";
       }
