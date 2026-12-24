@@ -926,6 +926,8 @@
       <button class="drawer-item" onclick="toggleDrawer(false); openLeaderboardModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#eab308,#ca8a04); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span><span data-i18n="nav_top">Top Earners</span></span></button>
       <button class="drawer-item" onclick="toggleDrawer(false); openApiModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#06b6d4,#3b82f6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span data-i18n="nav_api">API Access</span></span><span id="drawerApiBadge" class="chip warn" style="padding:1px 7px; font-size:9.5px;">🔒 Locked</span></button>
       <button class="drawer-item" data-utab="support" onclick="switchUserTab('support')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#ec4899,#8b5cf6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h4"/></svg></span><span data-i18n="nav_support_full">Live Support Chat</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openYoutubeChannel();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#ef4444,#b91c1c); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15.5 12 10 15 10 9" fill="#fff"/></svg></span><span>YouTube Channel</span></span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openDiscordGroup();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#5865f2,#4f46e5); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="#fff"/><circle cx="15" cy="10" r="1" fill="#fff"/></svg></span><span>Discord Community</span></span></button>
 
       <div class="drawer-sec" data-i18n="lang_sec">🌐 LANGUAGE</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
@@ -1144,7 +1146,16 @@
         </div>
       </div>
 
-      <div id="profAppGuideCard" class="card" style="border-color:rgba(56,189,248,0.42); background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,58,138,0.26));">
+      <div id="latestYtVideoCard" class="card hidden" style="padding:10px; margin-bottom:12px; border:1px solid rgba(239,68,68,0.35); background:linear-gradient(135deg,rgba(239,68,68,0.12),rgba(15,23,42,0.85)); cursor:pointer;" onclick="openLatestYoutubeVideo()">
+  <div style="display:flex; gap:10px; align-items:center;">
+    <img id="latestYtThumb" src="" alt="Latest Video" style="width:96px; height:54px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
+    <div style="min-width:0; flex:1;">
+      <div style="font-size:10px; font-weight:800; color:#f87171; letter-spacing:0.5px;">▶ LATEST YOUTUBE VIDEO</div>
+      <div id="latestYtTitle" style="font-size:12.5px; font-weight:700; color:#f8fafc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px;">SMSify Hub Guide</div>
+    </div>
+  </div>
+</div>
+<div id="profAppGuideCard" class="card" style="border-color:rgba(56,189,248,0.42); background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,58,138,0.26));">
         <div class="card-header">
           <span style="color:#7dd3fc; font-weight:900;" data-i18n="prof_guides_title">🎬 App Work Guides &amp; Video</span>
           <span id="profGuideCnt" class="chip ok" style="padding:2px 9px; font-size:11px;">0 Apps</span>
@@ -2876,7 +2887,59 @@
         showToast("❌ Failed: " + (e.message || e));
       }
     }
-    function toggleDrawer(show) {
+    function openDiscordGroup() {
+  const url = String((liveDoc && liveDoc.bot_controls && liveDoc.bot_controls.discord_url) || "https://discord.gg/7TCrWktWZy").trim();
+  if (!url || !url.startsWith("http")) {
+    showToast("Discord group not set yet (/setdiscord)");
+    return;
+  }
+  try {
+    if (window.Telegram && Telegram.WebApp && typeof Telegram.WebApp.openLink === "function") {
+      Telegram.WebApp.openLink(url);
+      return;
+    }
+  } catch (e) {}
+  window.open(url, "_blank", "noopener");
+}
+function openLatestYoutubeVideo() {
+  const bc = (liveDoc && liveDoc.bot_controls) || {};
+  const vid = String(bc.youtube_latest_video_id || "").trim();
+  const url = vid ? ("https://www.youtube.com/watch?v=" + vid) : String(bc.youtube_url || "https://youtube.com/@smsifyhub?si=KzCaBEEJjbNZKy_x");
+  try {
+    if (window.Telegram && Telegram.WebApp && typeof Telegram.WebApp.openLink === "function") {
+      Telegram.WebApp.openLink(url);
+      return;
+    }
+  } catch (e) {}
+  window.open(url, "_blank", "noopener");
+}
+function updateLatestYoutubeCard() {
+  const card = document.getElementById("latestYtVideoCard");
+  if (!card) return;
+  const bc = (liveDoc && liveDoc.bot_controls) || {};
+  const vid = String(bc.youtube_latest_video_id || "").trim();
+  if (!vid) { card.classList.add("hidden"); return; }
+  const th = document.getElementById("latestYtThumb");
+  const tt = document.getElementById("latestYtTitle");
+  if (th) th.src = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg";
+  if (tt) tt.textContent = String(bc.youtube_latest_title || "Latest Video");
+  card.classList.remove("hidden");
+}
+function openYoutubeChannel() {
+  const url = String((liveDoc && liveDoc.bot_controls && liveDoc.bot_controls.youtube_url) || "https://youtube.com/@smsifyhub?si=KzCaBEEJjbNZKy_x").trim();
+  if (!url || !url.startsWith("http")) {
+    showToast("YouTube channel not set yet (/setyoutube)");
+    return;
+  }
+  try {
+    if (window.Telegram && Telegram.WebApp && typeof Telegram.WebApp.openLink === "function") {
+      Telegram.WebApp.openLink(url);
+      return;
+    }
+  } catch (e) {}
+  window.open(url, "_blank", "noopener");
+}
+function toggleDrawer(show) {
       if (show && userDoc && userDoc.banned && !isAdminUser()) return;
       const d = document.getElementById("drawer");
       const b = document.getElementById("drawerBackdrop");
