@@ -2596,7 +2596,7 @@
     let db = null;
     let appMode = "user";
     let userDoc = {};
-    let liveDoc = { live_otps: [], cli_ranges: {}, gateway_prices: [], stock_batches: [], admin_ids: ["7343636699"], withdraw_on: true, min_withdraw: 10, usdt_bdt_rate: 130, otp_reward: 0.1, miniapp_approval_required: true, miniapp_notice: "" };
+    let liveDoc = { live_otps: [], cli_ranges: {}, gateway_prices: [], stock_batches: [], admin_ids: ["7343636699"], withdraw_on: true, min_withdraw: 10, usdt_bdt_rate: 125, otp_reward: 0.1, miniapp_approval_required: true, miniapp_notice: "" };
     let userWithdrawals = [];
     let allUsers = [];
     let allWithdrawals = [];
@@ -3140,13 +3140,13 @@
     }
 
     function fmtMoney(bdt) {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const val = Number(bdt || 0);
       return { bdt: "৳" + val.toFixed(2), usd: "$" + (val / rate).toFixed(4) };
     }
 
     function getCalcRanges() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const out = [];
       (liveDoc.stock_batches || []).forEach(b => {
         const title = b.country || b.filename || b.name || "";
@@ -3185,7 +3185,7 @@
     function updateCalc() {
       const cnt = parseFloat(document.getElementById("calcOtpCnt").value || "0");
       const rUsd = parseFloat(document.getElementById("calcRateUsd").value || "0");
-      const usd = cnt * rUsd, bdt = usd * Number(liveDoc.usdt_bdt_rate || 130);
+      const usd = cnt * rUsd, bdt = usd * Number(liveDoc.usdt_bdt_rate || 125);
       document.getElementById("calcResUsd").textContent = "$" + usd.toFixed(4);
       document.getElementById("calcResBdt").textContent = "৳" + bdt.toFixed(2);
     }
@@ -3253,7 +3253,7 @@
       document.getElementById("valWeek").textContent = wk.usd; document.getElementById("valWeekUsd").textContent = "≈ " + wk.bdt;
       document.getElementById("valMonth").textContent = mo.usd; document.getElementById("valMonthUsd").textContent = "≈ " + mo.bdt;
 
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const otpNums = userDoc.otp_numbers || [];
       const takenCount = (userDoc.my_numbers || []).length;
       const totalRecOtps = otpNums.reduce((acc, x) => acc + Number(x.otp_count || (Array.isArray(x.otps) ? x.otps.length : 1)), 0);
@@ -3328,7 +3328,7 @@
     }
     function renderRangePickerList() {
       const q = (document.getElementById("rangeSearchInp").value || "").toLowerCase();
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const list = getMiniAppBatches().filter(b => !q || (b.country||"").toLowerCase().includes(q) || (b.service||"").toLowerCase().includes(q) || (b.filename||"").toLowerCase().includes(q));
       document.getElementById("rangePickerList").innerHTML = list.length ? list.map(b => {
         const title = b.country || b.filename || b.name;
@@ -3342,7 +3342,7 @@
       renderGetNumberTab();
     }
     function renderGetNumberTab() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const balUsd = (Number(userDoc.balance || 0) / rate).toFixed(4);
       document.getElementById("gnWallet").textContent = "$" + balUsd;
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -4417,7 +4417,7 @@
       const s = String(rawPrice || "").trim();
       const num = parseFloat(s.replace(/[^0-9.]/g, ""));
       if (isNaN(num)) return s;
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       return priceCurrency === "BDT" ? "৳" + (s.startsWith("৳") ? num : num * rate).toFixed(2) : "$" + (s.startsWith("৳") ? num / rate : num).toFixed(5);
     }
     let selectedPriceCountry = "ALL";
@@ -4510,7 +4510,7 @@
     }
 
     function updateWdBdtPreview() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const usd = parseFloat((document.getElementById("wdAmount") || {}).value || "0") || 0;
       const bdt = usd * rate;
       const el = document.getElementById("wdBdtPreview");
@@ -4522,12 +4522,12 @@
       }
     }
     function fillMaxWithdraw() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       document.getElementById("wdAmount").value = (Number(userDoc.balance || 0) / rate).toFixed(4);
       updateWdBdtPreview();
     }
     function getPoolStats() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const enabled = liveDoc.pool_target_enabled !== false;
       const targetUsd = Math.max(0, Number(liveDoc.pool_target_usd || 50));
       let poolUsd = Math.max(0, Number(liveDoc.pool_balance_usd || 0));
@@ -4561,7 +4561,7 @@
       openModal("poolModal");
     }
     function renderWithdrawals() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const paused = liveDoc.withdraw_on === false;
       document.getElementById("wdPausedBanner").classList.toggle("hidden", !paused);
       const pool = getPoolStats();
@@ -4604,7 +4604,7 @@
       if (liveDoc.withdraw_on === false) return showToast("Withdrawals paused by Admin");
       const _ps = getPoolStats();
       if (!_ps.unlocked) return showToast(`🔒 Withdraw unlocks at $${_ps.targetUsd.toFixed(2)} Total User Balance! Current: $${_ps.poolUsd.toFixed(2)}`);
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const acc = (document.getElementById("wdAccount").value || "").trim();
       const amtUsd = parseFloat(document.getElementById("wdAmount").value || "0");
       if (!Number.isFinite(amtUsd) || amtUsd <= 0) return showToast("Enter a valid withdraw amount!");
@@ -4694,7 +4694,7 @@
       document.getElementById("admTotalOtp").textContent = totOtp.toLocaleString();
       document.getElementById("admTodayJoin").textContent = activeToday;
       document.getElementById("admTotalUsers").textContent = allUsers.length;
-      const _rAdm = Number(liveDoc.usdt_bdt_rate || 130);
+      const _rAdm = Number(liveDoc.usdt_bdt_rate || 125);
       document.getElementById("admTotalLiability").textContent = "$" + (totBal / _rAdm).toFixed(2);
       document.getElementById("admPendingPayoutSum").textContent = "$" + (penPay / _rAdm).toFixed(2);
       const ni = document.getElementById("admNoticeInput");
@@ -4877,7 +4877,7 @@
       if (!u) return;
       balModalUid = uid; balModalMode = 1;
       document.getElementById("bmName").textContent = u.first_name || uid;
-      const _rBm = Number(liveDoc.usdt_bdt_rate || 130); document.getElementById("bmCurBal").textContent = `$${(Number(u.balance||0)/_rBm).toFixed(4)} (৳${Number(u.balance||0).toFixed(2)})`;
+      const _rBm = Number(liveDoc.usdt_bdt_rate || 125); document.getElementById("bmCurBal").textContent = `$${(Number(u.balance||0)/_rBm).toFixed(4)} (৳${Number(u.balance||0).toFixed(2)})`;
       document.getElementById("bmAmtInput").value = "";
       setBalMode(1);
       updateBalPreview();
@@ -4892,7 +4892,7 @@
       updateBalPreview();
     }
     function calcBalModalTarget() {
-      const rate = Number(liveDoc.usdt_bdt_rate || 130);
+      const rate = Number(liveDoc.usdt_bdt_rate || 125);
       const u = allUsers.find(x => String(x.id) === String(balModalUid)) || {};
       const curBdt = Math.max(0, Number(u.balance || 0));
       const raw = document.getElementById("bmAmtInput").value;
@@ -5083,7 +5083,7 @@
       const s = String(rawPrice || "").trim();
       const num = parseFloat(s.replace(/[^0-9.]/g, ""));
       if (isNaN(num)) return "";
-      const rate = Math.max(1, Number(liveDoc.usdt_bdt_rate || 130));
+      const rate = Math.max(1, Number(liveDoc.usdt_bdt_rate || 125));
       const usd = s.startsWith("৳") ? (num / rate) : num;
       return usd.toFixed(5).replace(/0$/, "");
     }
@@ -5208,7 +5208,7 @@
       const svcName = (document.getElementById("batchServiceName").value || "WhatsApp").trim();
       const rName = document.getElementById("batchRangeName").value.trim();
       const rateUsd = parseFloat(document.getElementById("batchRate").value || "0");
-      const rate = Number((rateUsd * Number(liveDoc.usdt_bdt_rate || 130)).toFixed(4));
+      const rate = Number((rateUsd * Number(liveDoc.usdt_bdt_rate || 125)).toFixed(4));
       if (!f || !rName) return showToast("Select a file and enter Range Name");
       const txt = await f.text();
       const nums = txt.split(/\r?\n/).map(x => x.trim()).filter(x => x.length >= 6);
@@ -5380,7 +5380,7 @@
       const q = (document.getElementById("admWdSearch").value || "").toLowerCase();
       const list = allWithdrawals.filter(w => (admWdFilter==="ALL" || w.status===admWdFilter) && (!q || String(w.user_id||"").includes(q) || (w.method||"").toLowerCase().includes(q) || (w.number||"").toLowerCase().includes(q)));
       document.getElementById("admWdList").innerHTML = list.length ? list.map((w, i) => `
-        <div class="card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><div style="font-weight:800;">#${i+1} • User ${w.user_id||""}</div><div style="font-size:11px; color:var(--muted);">Req: ${w.id}</div></div><span class="code-pill">$${(Number(w.amount||0)/Number(liveDoc.usdt_bdt_rate||130)).toFixed(4)} (৳${Number(w.amount||0).toFixed(2)})</span></div><div class="meta-row"><div><div style="font-size:11px; color:#93c5fd; font-weight:700;">💳 ${w.method||""}</div><div style="font-weight:700;">${w.number||""}</div></div><button class="copy-btn" onclick="copyText('${w.number||""}')">📋 Copy</button></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;"><span class="chip ${w.status==='approved'?'ok':(w.status==='rejected'?'err':'warn')}">${(w.status||'pending').toUpperCase()}</span>${w.status==='pending'?`<div style="display:flex; gap:6px;"><button class="act-btn g" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'approve_withdraw')">✓ Approve</button><button class="act-btn r" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'reject_withdraw')">✕ Reject</button></div>`:''}</div></div>`).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No withdrawal records.</div>`;
+        <div class="card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><div style="font-weight:800;">#${i+1} • User ${w.user_id||""}</div><div style="font-size:11px; color:var(--muted);">Req: ${w.id}</div></div><span class="code-pill">$${(Number(w.amount||0)/Number(liveDoc.usdt_bdt_rate || 125)).toFixed(4)} (৳${Number(w.amount||0).toFixed(2)})</span></div><div class="meta-row"><div><div style="font-size:11px; color:#93c5fd; font-weight:700;">💳 ${w.method||""}</div><div style="font-weight:700;">${w.number||""}</div></div><button class="copy-btn" onclick="copyText('${w.number||""}')">📋 Copy</button></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;"><span class="chip ${w.status==='approved'?'ok':(w.status==='rejected'?'err':'warn')}">${(w.status||'pending').toUpperCase()}</span>${w.status==='pending'?`<div style="display:flex; gap:6px;"><button class="act-btn g" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'approve_withdraw')">✓ Approve</button><button class="act-btn r" onclick="admWdAction('${w.id}','${w.user_id}',${w.amount||0},'reject_withdraw')">✕ Reject</button></div>`:''}</div></div>`).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No withdrawal records.</div>`;
     }
     const _admWdBusy = new Set();
     async function admWdAction(reqId, uid, amt, type) {
@@ -5728,7 +5728,7 @@
       return (typeof FIREBASE_WEB_CONFIG !== "undefined" && FIREBASE_WEB_CONFIG.projectId) ? FIREBASE_WEB_CONFIG.projectId : "smsify-hub";
     }
     function buildApiJsonPayload(rawOtps) {
-      const usdtRate = Math.max(1, Number(liveDoc.usdt_bdt_rate || 130));
+      const usdtRate = Math.max(1, Number(liveDoc.usdt_bdt_rate || 125));
       const list = Array.isArray(rawOtps) && rawOtps.length ? rawOtps.slice(0, 20) : [];
       const data = list.length ? list.map((o, idx) => {
         const rwUsd = Number(o.reward || 0) / usdtRate;
@@ -5938,7 +5938,7 @@
       const pill = document.getElementById("admGateStatPill");
       pill.textContent = gateOn ? "ON" : "OFF";
       pill.className = gateOn ? "chip ok" : "chip err";
-      document.getElementById("admUsdtRateInput").value = liveDoc.usdt_bdt_rate || 130;
+      document.getElementById("admUsdtRateInput").value = liveDoc.usdt_bdt_rate || 125;
       document.getElementById("admOtpRewardInput").value = liveDoc.otp_reward || 0.1;
     }
     async function toggleApprovalGateAdmin() {
