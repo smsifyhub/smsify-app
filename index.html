@@ -2990,6 +2990,7 @@
       });
     }
 
+    const _accessLoaded = { live: false, user: false };
     async function initFirebase() {
       let cfg = FIREBASE_WEB_CONFIG;
       try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.json(); } catch (e) {}
@@ -3015,11 +3016,13 @@
         const topHash = otps.length ? `${otps[0].otp}_${otps[0].time}` : "";
         if (lastOtpHash && topHash && topHash !== lastOtpHash && soundAlertOn) playChime();
         lastOtpHash = topHash;
+        _accessLoaded.live = true;
         checkAccessAndRender();
       });
       db.collection("users").doc(UID).onSnapshot(snap => {
         const nextDoc = snap.exists ? snap.data() : { user_id: Number(UID), first_name: FULL_NAME, balance: 0, total_otps: 0, total_earn: 0, miniapp_status: "none" };
         userDoc = _filterStaleUserNums(nextDoc);
+        _accessLoaded.user = true;
         checkAccessAndRender();
       });
       let _botWdList = [], _maWdList = [];
@@ -3082,11 +3085,20 @@
       const ustb = document.getElementById("userSupportTopBtn"); if (ustb) ustb.classList.toggle("hidden", isAdm);
       document.getElementById("drawerGoAdminBtn").classList.toggle("hidden", !isAdm);
 
+      const _maCacheKey = "smsify_ma_approved_" + String(UID || "");
+      let _cachedApproved = false;
+      try { _cachedApproved = localStorage.getItem(_maCacheKey) === "1"; } catch (e) {}
+      const _bothLoaded = _accessLoaded.live && _accessLoaded.user;
       const needApproval = liveDoc.miniapp_approval_required !== false;
       const status = userDoc.miniapp_status || "none";
-      const approved = !needApproval || status === "approved" || isAdm;
+      const _rawApproved = !needApproval || status === "approved" || isAdm;
+      if (_bothLoaded) {
+        try { localStorage.setItem(_maCacheKey, _rawApproved ? "1" : "0"); } catch (e) {}
+      }
+      // Never flash "Open App Access Required" before both Firestore docs finish loading
+      const approved = _bothLoaded ? _rawApproved : (_cachedApproved || isAdm);
 
-      document.getElementById("accessGate").classList.toggle("hidden", approved);
+      document.getElementById("accessGate").classList.toggle("hidden", !_bothLoaded || approved);
       if (appMode === "user") {
         document.getElementById("mainApp").classList.toggle("hidden", !approved);
         document.getElementById("bottomNav").classList.toggle("hidden", !approved);
