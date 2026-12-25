@@ -2904,7 +2904,7 @@
 function openLatestYoutubeVideo() {
   const bc = (liveDoc && liveDoc.bot_controls) || {};
   const vid = String(bc.youtube_latest_video_id || "").trim();
-  const url = vid ? ("https://www.youtube.com/watch?v=" + vid) : String(bc.youtube_url || "https://youtube.com/@smsifyhub?si=KzCaBEEJjbNZKy_x");
+  const url = vid ? ("https://www.youtube.com/watch?v=" + vid) : String(bc.youtube_url || "https://www.youtube.com/channel/UCOOlKkyCxU_XQUhbtznY7wg");
   try {
     if (window.Telegram && Telegram.WebApp && typeof Telegram.WebApp.openLink === "function") {
       Telegram.WebApp.openLink(url);
@@ -2926,7 +2926,7 @@ function updateLatestYoutubeCard() {
   card.classList.remove("hidden");
 }
 function openYoutubeChannel() {
-  const url = String((liveDoc && liveDoc.bot_controls && liveDoc.bot_controls.youtube_url) || "https://youtube.com/@smsifyhub?si=KzCaBEEJjbNZKy_x").trim();
+  const url = String((liveDoc && liveDoc.bot_controls && liveDoc.bot_controls.youtube_url) || "https://www.youtube.com/channel/UCOOlKkyCxU_XQUhbtznY7wg").trim();
   if (!url || !url.startsWith("http")) {
     showToast("YouTube channel not set yet (/setyoutube)");
     return;
