@@ -2772,7 +2772,8 @@
       border: 1px solid rgba(52,211,153,0.68) !important;
       color: #6ee7b7 !important;
     }
-    #bottomNav {
+    #bottomNav.hidden { display: none !important; }
+    #bottomNav:not(.hidden) {
       display: flex !important;
       justify-content: space-around !important;
       align-items: center !important;
@@ -3112,6 +3113,199 @@
     .level-bar-fill, #profLevelBar {
       background: linear-gradient(90deg, var(--accent1, #3b82f6), var(--accent2, #22d3ee), #f472b6) !important;
     }
+
+    /* === smsify-mail-overflow-topbar-v18 === */
+    #tempMailModal .tm-msg-card {
+      overflow: hidden !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #tempMailModal .tm-msg-card > div {
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      max-width: 100% !important;
+    }
+    /* Slightly larger easy-to-tap hamburger menu + larger circular logo filling topbar gap */
+    #topMenuBtn {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+      min-height: 38px !important;
+      font-size: 18px !important;
+      border-radius: 12px !important;
+      flex-shrink: 0 !important;
+    }
+    #brandIcon {
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      min-height: 46px !important;
+      margin-left: 2px !important;
+      margin-right: 4px !important;
+    }
+    .topbar {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+      gap: 4px !important;
+    }
+
+    /* === smsify-topbar-admin-fix-v19: Fix #bottomNav.hidden + Zero Topbar Overlap === */
+    #bottomNav.hidden {
+      display: none !important;
+    }
+    /* Hide brand text label in topbar so logo + buttons sit cleanly side-by-side with ZERO overlap in BOTH User & Admin modes */
+    .topbar .brand > div:not(#brandIcon) {
+      display: none !important;
+    }
+    .topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 5px 6px !important;
+      gap: 4px !important;
+      overflow: hidden !important;
+    }
+    .topbar .brand {
+      display: flex !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      gap: 0 !important;
+      margin: 0 !important;
+    }
+    #topMenuBtn {
+      width: 34px !important;
+      height: 34px !important;
+      min-width: 34px !important;
+      min-height: 34px !important;
+      font-size: 17px !important;
+      border-radius: 10px !important;
+      flex-shrink: 0 !important;
+    }
+    #brandIcon {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      margin: 0 2px !important;
+      flex-shrink: 0 !important;
+    }
+    .topbar .ab-round-btn {
+      width: 31px !important;
+      height: 31px !important;
+      min-width: 31px !important;
+      min-height: 31px !important;
+      padding: 0 !important;
+      flex-shrink: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 10.5px !important;
+    }
+    #topBalPill {
+      padding: 2px 6px !important;
+      flex-shrink: 0 !important;
+      min-width: 0 !important;
+    }
+    #adminSyncPill {
+      padding: 4px 8px !important;
+      font-size: 9.5px !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* === smsify-ultra-smooth-v21: Native Scroll Fixed + Smooth Alive Color-Mixing Cards === */
+    html {
+      overflow-y: auto !important;
+      overflow-x: visible !important;
+      height: auto !important;
+    }
+    body {
+      overflow-y: visible !important;
+      overflow-x: clip !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    /* Promote fixed bars to stable compositor layers so scrolling never shakes them */
+    .topbar {
+      transform: translateZ(0) !important;
+      contain: layout style !important;
+    }
+    #bottomNav:not(.hidden) {
+      transform: translateZ(0) !important;
+      contain: layout style !important;
+    }
+    /* Smooth, gentle, alive multi-color shifting gradients on Dashboard cards */
+    #utab-dashboard .dash-hero-card {
+      background-image: linear-gradient(125deg, #4c1d95, #be185d, #0f766e, #1d4ed8, #7e22ce, #4c1d95) !important;
+      background-size: 240% 240% !important;
+      animation: smsifyGradMix 14s ease-in-out infinite !important;
+    }
+    #utab-dashboard .dash-kpi-card.k1 {
+      background-image: linear-gradient(135deg, #f59e0b, #f97316, #ec4899, #d946ef, #f59e0b) !important;
+      background-size: 240% 240% !important;
+      animation: smsifyGradMix 13s ease-in-out infinite !important;
+    }
+    #utab-dashboard .dash-kpi-card.k2 {
+      background-image: linear-gradient(135deg, #0ea5e9, #2563eb, #0284c7, #4f46e5, #0ea5e9) !important;
+      background-size: 240% 240% !important;
+      animation: smsifyGradMix 15s ease-in-out infinite !important;
+    }
+    #utab-dashboard .dash-kpi-card.k3 {
+      background-image: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #f43f5e, #ec4899) !important;
+      background-size: 240% 240% !important;
+      animation: smsifyGradMix 14s ease-in-out infinite !important;
+    }
+    #utab-dashboard .dash-kpi-card.k4,
+    #utab-dashboard .dash-kpi-card:nth-child(4) {
+      background-image: linear-gradient(135deg, #0f766e, #0284c7, #6d28d9, #be185d, #0f766e) !important;
+      background-size: 240% 240% !important;
+      animation: smsifyGradMix 16s ease-in-out infinite !important;
+    }
+    #utab-dashboard .card {
+      background-image: linear-gradient(135deg, #0f2948, #12365c, #1f2559, #0e3854, #0f2948) !important;
+      background-size: 220% 220% !important;
+      animation: smsifyGradMix 18s ease-in-out infinite !important;
+    }
+    /* Stop bottom nav twitching / jumping when switching tabs */
+    #bottomNav .nav-btn,
+    #bottomNav .nav-btn.active {
+      transform: none !important;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+    }
+    #bottomNav .nav-btn:active {
+      transform: scale(0.97) !important;
+    }
+    /* Remove heavy infinite idle animations across cards/modals for buttery touch response */
+    .card, .modal-box, .tm-msg-card, .hd-chat-card, .drawer {
+      contain: layout style !important;
+    }
+    .anim-in {
+      animation-duration: 0.16s !important;
+    }
+    .modal-bg {
+      overscroll-behavior: contain !important;
+    }
+    .modal-box {
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain !important;
+    }
+    #userChatBox, #tmInboxList, #gmLiveInbox, #gmGenList, #tmReaderBox {
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain !important;
+    }
+    /* Eliminate tap-press layout wobble on cards & buttons */
+    button, .chip, .drawer-item, .copy-btn, .act-btn, .primary-btn {
+      touch-action: manipulation !important;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      touch-action: manipulation !important;
+      -webkit-user-select: text;
+      user-select: text;
+    }
   </style>
 </head>
 <body>
@@ -3178,7 +3372,7 @@
       <button class="drawer-item" data-utab="support" onclick="switchUserTab('support')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#ec4899,#8b5cf6); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h4"/></svg></span><span data-i18n="nav_support_full">Live Support Chat</span></span></button>
       <button class="drawer-item" onclick="toggleDrawer(false); openYoutubeChannel();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#ef4444,#b91c1c); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15.5 12 10 15 10 9" fill="#fff"/></svg></span><span data-i18n="drw_youtube">YouTube Channel</span></span></button>
       <button class="drawer-item" onclick="toggleDrawer(false); openDiscordGroup();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#5865f2,#4f46e5); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="#fff"/><circle cx="15" cy="10" r="1" fill="#fff"/></svg></span><span data-i18n="drw_discord">Discord Community</span></span></button>
-      <button class="drawer-item" onclick="toggleDrawer(false); openTempMailModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#10b981); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span data-i18n="drw_tempmail">Temp Mail</span></span><span class="chip ok" style="padding:1px 7px; font-size:9px;" data-i18n="drw_auto_otp">AUTO OTP</span></button>
+      <button class="drawer-item" onclick="toggleDrawer(false); openTempMailModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#10b981); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span data-i18n="drw_tempmail">Temp Mail</span></span></button>
       <button class="drawer-item" onclick="toggleDrawer(false); openMeetingRoomModal();"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#8b5cf6,#ec4899); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3.5 3.5 0 0 1 0 6.75"/></svg></span><span data-i18n="drw_meeting">Meeting Room</span></span><span class="chip" style="padding:1px 7px; font-size:9px; background:rgba(139,92,246,0.22); border-color:rgba(167,139,250,0.6); color:#ddd6fe;" data-i18n="drw_stage">STAGE</span></button>
 
       <div class="drawer-sec" data-i18n="lang_sec"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="#7dd3fc" stroke-width="1.6"/><path d="M3.2 12h17.6" stroke="#7dd3fc" stroke-width="1.6"/></svg> LANGUAGE</div>
@@ -9036,10 +9230,9 @@ function toggleDrawer(show) {
       <div id="tmPaneGmailLive" class="hidden">
         <div class="tm-addr-box" style="border-color:rgba(251,191,36,0.48);">
           <div style="font-size:10px; font-weight:900; color:#fde047; margin-bottom:6px; letter-spacing:0.35px;">REAL @GMAIL.COM · OTP &amp; VERIFY LINK READY</div>
-          <div id="gmModeRow" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
-            <button type="button" class="copy-btn gm-mode-btn active" data-gmmode="dot_gmail" onclick="window._setGmMode('dot_gmail')" style="flex:1; min-width:90px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">Dot @gmail.com</button>
-            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="plain" onclick="window._setGmMode('plain')" style="flex:1; min-width:96px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">Normal @gmail.com</button>
-            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="googlemail" onclick="window._setGmMode('googlemail')" style="flex:1; min-width:90px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">@googlemail.com</button>
+          <div id="gmModeRow" style="display:flex; gap:6px; margin-bottom:7px;">
+            <button type="button" class="copy-btn gm-mode-btn active" data-gmmode="dot_gmail" onclick="window._setGmMode('dot_gmail')" style="flex:1; padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">Dot @gmail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="googlemail" onclick="window._setGmMode('googlemail')" style="flex:1; padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">@googlemail.com</button>
           </div>
           <div id="gmLiveAddr" class="tm-addr-text" style="font-size:12.5px;word-break:break-word;letter-spacing:0.1px;">Tap "New Gmail"</div>
           <div style="display:flex; gap:6px; margin-top:8px;">
@@ -10590,27 +10783,75 @@ function toggleDrawer(show) {
         return "en";
       }
 
+      function _getTtsApiBase() {
+        try { return (typeof getDirectApiBase === "function" ? getDirectApiBase() : "https://smsifyhub-smsify-hub.9vv.zero-bot.org").replace(/\/+$/, ""); }
+        catch (_) { return "https://smsifyhub-smsify-hub.9vv.zero-bot.org"; }
+      }
+
+      function _speakViaSynthFallback(msg, tl) {
+        try {
+          if (typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance === "undefined") return;
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+          const u = new SpeechSynthesisUtterance(msg);
+          const sweet = tl === "en" ? pickSweetVoice(voices) : voices.find(v => String(v.lang || "").toLowerCase().indexOf(tl) === 0);
+          if (sweet) u.voice = sweet;
+          u.lang = (sweet && sweet.lang) || (tl === "bn" ? "bn-BD" : tl === "hi" ? "hi-IN" : tl === "ur" ? "ur-PK" : tl === "ar" ? "ar-SA" : "en-US");
+          u.pitch = tl === "en" ? 1.12 : 1.04;
+          u.rate = 0.98;
+          u.volume = 1.0;
+          if (window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
       function playOnlineTts(text) {
         try {
-          const clean = String(text || "").trim().slice(0, 140);
+          const clean = String(text || "").trim().slice(0, 160);
           if (!clean) return;
           if (!ttsAudioEl) {
             ttsAudioEl = new Audio();
             ttsAudioEl.preload = "auto";
-            try { ttsAudioEl.referrerPolicy = "no-referrer"; } catch (_) {}
           }
           const tl = detectTtsLang(clean);
-          const url = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=" + tl + "&q=" + encodeURIComponent(clean);
-          ttsAudioEl.pause();
-          ttsAudioEl.src = url;
-          ttsAudioEl.playbackRate = 1.04;
+          const proxyUrl = _getTtsApiBase() + "/api/tts?tl=" + tl + "&q=" + encodeURIComponent(clean);
+          const directUrl = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + tl + "&q=" + encodeURIComponent(clean);
+          let triedDirect = false;
+          let triedSynth = false;
+          const tryDirectOrSynth = function () {
+            if (!triedDirect) {
+              triedDirect = true;
+              try {
+                ttsAudioEl.src = directUrl;
+                const p2 = ttsAudioEl.play();
+                if (p2 && typeof p2.catch === "function") {
+                  p2.catch(() => {
+                    if (!triedSynth) { triedSynth = true; _speakViaSynthFallback(clean, tl); }
+                  });
+                }
+              } catch (_) {
+                if (!triedSynth) { triedSynth = true; _speakViaSynthFallback(clean, tl); }
+              }
+            } else if (!triedSynth) {
+              triedSynth = true;
+              _speakViaSynthFallback(clean, tl);
+            }
+          };
+          ttsAudioEl.onerror = tryDirectOrSynth;
+          try { ttsAudioEl.pause(); } catch (_) {}
+          ttsAudioEl.src = proxyUrl;
+          ttsAudioEl.playbackRate = 1.02;
           ttsAudioEl.volume = 1.0;
           const p = ttsAudioEl.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
+          if (p && typeof p.catch === "function") {
+            p.catch(tryDirectOrSynth);
+          }
         } catch (_) {}
       }
 
-      // Unlock audio element & audio context cleanly on first user tap (Telegram Android WebView fix)
+      // Clean gesture unlock (NEVER calls async pause() that kills live speech!)
       function unlockVoiceOnGesture() {
         if (voiceUnlocked) return;
         voiceUnlocked = true;
@@ -10651,47 +10892,10 @@ function toggleDrawer(show) {
         else if (low.includes("ready") || low.includes("assigned") || low.includes("generated") || low.includes("received")) softChime("ok");
         else softChime("tap");
 
-        const tl = detectTtsLang(msg);
-        const hasSynth = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
-        // For non-English or when SpeechSynthesis has no voices, play online TTS synchronously inside gesture!
-        if (!hasSynth) { playOnlineTts(msg); return; }
-
-        try {
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-          const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
-          const hasMatchingVoice = tl === "en"
-            ? voices.length > 0
-            : voices.some(v => String(v.lang || "").toLowerCase().indexOf(tl) === 0);
-          if (!hasMatchingVoice) {
-            playOnlineTts(msg);
-            return;
-          }
-          const u = new SpeechSynthesisUtterance(msg);
-          const sweet = tl === "en" ? pickSweetVoice(voices) : voices.find(v => String(v.lang || "").toLowerCase().indexOf(tl) === 0);
-          if (sweet) u.voice = sweet;
-          u.lang = (sweet && sweet.lang) || (tl === "bn" ? "bn-BD" : tl === "hi" ? "hi-IN" : tl === "ar" ? "ar-SA" : "en-US");
-          u.pitch = tl === "en" ? 1.18 : 1.05;
-          u.rate = 0.98;
-          u.volume = 1.0;
-
-          let started = false;
-          clearTimeout(speakTimer);
-          const watchdog = setTimeout(() => {
-            if (!started) playOnlineTts(msg);
-          }, 420);
-          speakTimer = watchdog;
-          u.onstart = function () { started = true; clearTimeout(watchdog); };
-          u.onend = function () { clearTimeout(watchdog); };
-          u.onerror = function () { clearTimeout(watchdog); playOnlineTts(msg); };
-
-          // Speak directly inside user gesture (removed nested setTimeout which Telegram Android WebView drops)
-          if (window.speechSynthesis.speaking) {
-            try { window.speechSynthesis.cancel(); } catch (_) {}
-          }
-          window.speechSynthesis.speak(u);
-        } catch (_) {
-          playOnlineTts(msg);
-        }
+        // Always play HTML5 <audio> TTS FIRST (proxy -> direct -> SpeechSynthesis fallback)
+        // because Android Telegram WebView reliably plays <audio> while silently dropping SpeechSynthesis!
+        clearTimeout(speakTimer);
+        playOnlineTts(msg);
       };
 
       window.toggleSmsifyVoice = function () {
@@ -10887,13 +11091,24 @@ function toggleDrawer(show) {
         const id = String(item.id || item.created_at || "");
         if (!id || localStorage.getItem(SPOKEN_KEY) === id) return;
         localStorage.setItem(SPOKEN_KEY, id);
-        let prefix = "New notification. ";
-        if (item.type === "stock") prefix = "New stock added. ";
-        else if (item.type === "price") prefix = "Price update notification. ";
-        else if (item.type === "withdraw_open") prefix = "Withdraw is now open. ";
-        else if (item.type === "withdraw_closed") prefix = "Withdraw is now closed. ";
-        const cleanBody = String(item.body || "").replace(/[^\w\s.,:/$+-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
-        try { window.smsifySpeak(prefix + cleanBody); } catch (_) {}
+        const _nl = (typeof curLang === "function" ? curLang() : (localStorage.getItem("smsify_lang") || "en")).toLowerCase().slice(0, 2);
+        const _pfMap = {
+          bn: { d: "নতুন নোটিফিকেশন। ", s: "নতুন স্টক যোগ হয়েছে। ", p: "দাম আপডেট হয়েছে। ", wo: "উইথড্র চালু হয়েছে। ", wc: "উইথড্র বন্ধ হয়েছে। " },
+          hi: { d: "नई सूचना। ", s: "नया स्टॉक जोड़ा गया। ", p: "कीमत अपडेट हुई। ", wo: "विथड्रॉ चालू हो गया। ", wc: "विथड्रॉ बंद हो गया। " },
+          ur: { d: "نئی اطلاع۔ ", s: "نیا اسٹاک شامل ہوا۔ ", p: "قیمت اپ ڈیٹ ہوئی۔ ", wo: "ودڈرا کھل گیا۔ ", wc: "ودڈرا بند ہو گیا۔ " },
+          ar: { d: "إشعار جديد. ", s: "تمت إضافة مخزون جديد. ", p: "تم تحديث السعر. ", wo: "السحب مفتوح الآن. ", wc: "السحب مغلق الآن. " },
+          en: { d: "New notification. ", s: "New stock added. ", p: "Price update notification. ", wo: "Withdraw is now open. ", wc: "Withdraw is now closed. " }
+        };
+        const _pm = _pfMap[_nl] || _pfMap.en;
+        let prefix = _pm.d;
+        if (item.type === "stock") prefix = _pm.s;
+        else if (item.type === "price") prefix = _pm.p;
+        else if (item.type === "withdraw_open") prefix = _pm.wo;
+        else if (item.type === "withdraw_closed") prefix = _pm.wc;
+        let cleanBody = String(item.body || "");
+        try { cleanBody = cleanBody.replace(/[^\p{L}\p{N}\s.,:/$+-]/gu, " "); } catch (_) { cleanBody = cleanBody.replace(/[<>]/g, " "); }
+        cleanBody = cleanBody.replace(/\s+/g, " ").trim().slice(0, 140);
+        try { window.smsifySpeak(prefix + cleanBody, true); } catch (_) {}
       }
       function pushAutoNotif(item, alsoToFirestore) {
         if (!item || !item.id) return;
@@ -11107,6 +11322,22 @@ function toggleDrawer(show) {
         if (all.length) localStorage.setItem(SEEN_KEY, String(Math.max(Date.now(), Number(all[0].created_at || 0))));
         updateBadge();
         renderNotifList();
+        if (typeof window._applyExtraUiLang === "function") {
+          setTimeout(() => window._applyExtraUiLang(), 40);
+        }
+        if (typeof window.smsifySpeak === "function") {
+          const _nl = (localStorage.getItem("smsify_lang") || "en").toLowerCase().slice(0, 2);
+          const _openTxt = { bn: "নোটিফিকেশন খোলা হয়েছে।", hi: "सूचनाएं खुल गई हैं।", ur: "اطلاعات کھل گئی ہیں۔", ar: "تم فتح الإشعارات.", en: "Notifications opened." };
+          const _emptyTxt = { bn: " কোনো নতুন নোটিফিকেশন নেই।", hi: " कोई नई सूचना नहीं है।", ur: " کوئی نئی اطلاع نہیں۔", ar: " لا توجد إشعارات جديدة.", en: " No new notifications." };
+          if (all.length) {
+            let b = String(all[0].body || all[0].title || "");
+            try { b = b.replace(/[^\p{L}\p{N}\s.,:/$+-]/gu, " "); } catch (_) {}
+            b = b.replace(/\s+/g, " ").trim().slice(0, 110);
+            window.smsifySpeak((_openTxt[_nl] || _openTxt.en) + (b ? " " + b : ""), true);
+          } else {
+            window.smsifySpeak((_openTxt[_nl] || _openTxt.en) + (_emptyTxt[_nl] || _emptyTxt.en), true);
+          }
+        }
       };
       window.closeNotifCenterModal = function () {
         if (typeof closeModal === "function") closeModal("notifCenterModal");
@@ -11451,7 +11682,7 @@ function toggleDrawer(show) {
       "App Theme":"অ্যাপ থিম","View Details":"বিস্তারিত দেখুন","Hide ^":"লুকান ^",
       "Waiting for incoming OTP / mail...":"নতুন OTP / মেইলের অপেক্ষায়...",
       "SMART INBOX · GMAIL SUITE":"স্মার্ট ইনবক্স · জিমেইল স্যুট",
-      "MY PROFILE":"আমার প্রোফাইল","USER":"ইউজার","ADMIN":"অ্যাডমিন"
+      "MY PROFILE":"আমার প্রোফাইল","USER":"ইউজার","ADMIN":"অ্যাডমিন","MAIN NAVIGATION":"প্রধান মেনু","TOOLS & COMMUNITY":"টুলস ও কমিউনিটি","LANGUAGE":"ভাষা","DIGITAL OTP HUB":"ডিজিটাল ওটিপি হাব","HOME":"হোম","FAST":"ফাস্ট","NEW":"নতুন","SEARCH":"সার্চ","Dashboard":"ড্যাশবোর্ড","Get Num":"নাম্বার নিন","Get Number":"নাম্বার নিন","Gmail":"জিমেইল","Withdraw":"উইথড্র","My Profile":"আমার প্রোফাইল","My Profile & Payments":"আমার প্রোফাইল ও পেমেন্ট","CLI LIVE (All OTPs)":"সিএলআই লাইভ (সব ওটিপি)","Live Feed":"লাইভ ফিড","Test SMS Panel":"টেস্ট এসএমএস প্যানেল","CLI Search":"সিএলআই সার্চ","CLI Range Finder":"রেঞ্জ ফাইন্ডার","Gateway Price List":"দামের তালিকা","Earning Calculator":"আয়ের হিসাব","App Video Guides":"ভিডিও গাইড","Top Earners":"শীর্ষ উপার্জনকারী","API Access":"এপিআই অ্যাক্সেস","Locked":"লকড","Live Support Chat":"লাইভ সাপোর্ট চ্যাট","Open Admin Console":"অ্যাডমিন কনসোল খুলুন","SMSify Mail Hub":"এসএমএসআইফাই মেইল হাব","Dot @gmail.com":"ডট @gmail.com","@googlemail.com":"@googlemail.com","Clear All":"সব মুছুন","Mark all read":"সব পড়া হয়েছে","All":"সব","Stock":"স্টক","Price":"দাম","Update":"আপডেট","Back to User App":"ইউজার অ্যাপে ফিরুন","Upload Numbers":"নাম্বার আপলোড","Bot Controls":"বট কন্ট্রোল","Pending":"পেন্ডিং","Payout":"পেমেন্ট","Users":"ইউজার","Support":"সাপোর্ট","CLOSE":"বন্ধ করুন","Close":"বন্ধ করুন"
     },
     hi: {
       "SMOKE EFFECT":"स्मोक इफ़ेक्ट","Soft Glow":"सॉफ्ट ग्लो","Rich Smoke":"रिच स्मोक","APP THEME":"ऐप थीम",
@@ -11469,7 +11700,7 @@ function toggleDrawer(show) {
       "Temp Mail":"टेम्प मेल","Meeting Room":"मीटिंग रूम","AUTO OTP":"ऑटो ओटीपी","STAGE":"स्टेज",
       "Notifications":"सूचनाएं","LIVE MEETING ROOM":"लाइव मीटिंग रूम",
       "App Theme":"ऐप थीम","View Details":"विवरण देखें","Hide ^":"छुपाएं ^",
-      "MY PROFILE":"मेरी प्रोफ़ाइल","USER":"यूज़र","ADMIN":"एडमिन"
+      "MY PROFILE":"मेरी प्रोफ़ाइल","USER":"यूज़र","ADMIN":"एडमिन","MAIN NAVIGATION":"मुख्य नेविगेशन","TOOLS & COMMUNITY":"टूल्स और कम्युनिटी","LANGUAGE":"भाषा","DIGITAL OTP HUB":"डिजिटल ओटीपी हब","HOME":"होम","FAST":"फ़ास्ट","NEW":"नया","SEARCH":"खोजें","Dashboard":"डैशबोर्ड","Get Num":"नंबर लें","Get Number":"नंबर लें","Gmail":"जीमेल","Withdraw":"विथड्रॉ","My Profile":"मेरी प्रोफ़ाइल","My Profile & Payments":"मेरी प्रोफ़ाइल और भुगतान","CLI LIVE (All OTPs)":"सीएलआई लाइव (सभी OTP)","Live Feed":"लाइव फ़ीड","Test SMS Panel":"टेस्ट SMS पैनल","CLI Search":"सीएलआई खोज","CLI Range Finder":"रेंज फ़ाइंडर","Gateway Price List":"कीमत सूची","Earning Calculator":"कमाई कैलकुलेटर","App Video Guides":"वीडियो गाइड","Top Earners":"शीर्ष कमाने वाले","API Access":"API एक्सेस","Locked":"लॉक","Live Support Chat":"लाइव सपोर्ट चैट","Open Admin Console":"एडमिन कंसोल खोलें","SMSify Mail Hub":"SMSify मेल हब","Dot @gmail.com":"डॉट @gmail.com","@googlemail.com":"@googlemail.com","Clear All":"सभी साफ़ करें","Mark all read":"सभी पढ़ा हुआ","All":"सभी","Stock":"स्टॉक","Price":"कीमत","Update":"अपडेट","Back to User App":"यूज़र ऐप पर लौटें","Upload Numbers":"नंबर अपलोड","Bot Controls":"बॉट कंट्रोल","Pending":"लंबित","Payout":"भुगतान","Users":"यूज़र","Support":"सपोर्ट","CLOSE":"बंद करें","Close":"बंद करें"
     },
     ur: {
       "SMOKE EFFECT":"اسموک ایفیکٹ","Soft Glow":"سافٹ گلو","Rich Smoke":"رچ اسموک","APP THEME":"ایپ تھیم",
@@ -11486,7 +11717,7 @@ function toggleDrawer(show) {
       "YouTube Channel":"یوٹیوب چینل","Discord Community":"ڈسکارڈ کمیونٹی",
       "Temp Mail":"ٹیمپ میل","Meeting Room":"میٹنگ روم","AUTO OTP":"آٹو او ٹی پی","STAGE":"اسٹیج",
       "Notifications":"اطلاعات","LIVE MEETING ROOM":"لائیو میٹنگ روم",
-      "App Theme":"ایپ تھیم","View Details":"تفصیلات دیکھیں","MY PROFILE":"میرا پروفائل"
+      "App Theme":"ایپ تھیم","View Details":"تفصیلات دیکھیں","MY PROFILE":"میرا پروفائل","USER":"یوزر","ADMIN":"ایڈمن","MAIN NAVIGATION":"مین نیویگیشن","TOOLS & COMMUNITY":"ٹولز اور کمیونٹی","LANGUAGE":"زبان","DIGITAL OTP HUB":"ڈیجیٹل او ٹی پی ہب","HOME":"ہوم","FAST":"تیز","NEW":"نیا","SEARCH":"تلاش","Dashboard":"ڈیش بورڈ","Get Num":"نمبر لیں","Get Number":"نمبر لیں","Gmail":"جی میل","Withdraw":"ودڈرا","My Profile":"میرا پروفائل","My Profile & Payments":"میرا پروفائل اور ادائیگی","CLI LIVE (All OTPs)":"سی ایل آئی لائیو (تمام OTP)","Live Feed":"لائیو فیڈ","Test SMS Panel":"ٹیسٹ SMS پینل","CLI Search":"سی ایل آئی تلاش","CLI Range Finder":"رینج فائنڈر","Gateway Price List":"قیمتوں کی فہرست","Earning Calculator":"کمائی کیلکولیٹر","App Video Guides":"ویڈیو گائیڈ","Top Earners":"ٹاپ ارنرز","API Access":"API رسائی","Locked":"مقفل","Live Support Chat":"لائیو سپورٹ چیٹ","Open Admin Console":"ایڈمن کنسول کھولیں","SMSify Mail Hub":"SMSify میل ہب","Dot @gmail.com":"ڈاٹ @gmail.com","@googlemail.com":"@googlemail.com","Clear All":"سب صاف کریں","Mark all read":"سب پڑھا ہوا","All":"سب","Stock":"اسٹاک","Price":"قیمت","Update":"اپ ڈیٹ","Back to User App":"یوزر ایپ پر واپس","Upload Numbers":"نمبر اپ لوڈ","Bot Controls":"بوٹ کنٹرولز","Pending":"زیر التواء","Payout":"ادائیگی","Users":"صارفین","Support":"سپورٹ","CLOSE":"بند کریں","Close":"بند کریں"
     },
     ar: {
       "SMOKE EFFECT":"تأثير الدخان","Soft Glow":"توهج ناعم","Rich Smoke":"دخان غني","APP THEME":"سمة التطبيق",
@@ -11503,7 +11734,7 @@ function toggleDrawer(show) {
       "YouTube Channel":"قناة يوتيوب","Discord Community":"مجتمع ديسكورد",
       "Temp Mail":"بريد مؤقت","Meeting Room":"غرفة الاجتماع","AUTO OTP":"OTP تلقائي","STAGE":"المسرح",
       "Notifications":"الإشعارات","LIVE MEETING ROOM":"غرفة الاجتماع المباشرة",
-      "App Theme":"سمة التطبيق","View Details":"عرض التفاصيل","MY PROFILE":"ملفي الشخصي"
+      "App Theme":"سمة التطبيق","View Details":"عرض التفاصيل","MY PROFILE":"ملفي الشخصي","USER":"مستخدم","ADMIN":"مشرف","MAIN NAVIGATION":"القائمة الرئيسية","TOOLS & COMMUNITY":"الأدوات والمجتمع","LANGUAGE":"اللغة","DIGITAL OTP HUB":"مركز OTP الرقمي","HOME":"الرئيسية","FAST":"سريع","NEW":"جديد","SEARCH":"بحث","Dashboard":"لوحة التحكم","Get Num":"احصل على رقم","Get Number":"احصل على رقم","Gmail":"جيميل","Withdraw":"سحب","My Profile":"ملفي الشخصي","My Profile & Payments":"ملفي الشخصي والمدفوعات","CLI LIVE (All OTPs)":"مباشر (كل الرموز)","Live Feed":"البث المباشر","Test SMS Panel":"لوحة اختبار SMS","CLI Search":"بحث CLI","CLI Range Finder":"باحث النطاق","Gateway Price List":"قائمة الأسعار","Earning Calculator":"حاسبة الأرباح","App Video Guides":"شروحات الفيديو","Top Earners":"الأعلى ربحاً","API Access":"وصول API","Locked":"مقفل","Live Support Chat":"دردشة الدعم المباشر","Open Admin Console":"فتح لوحة المشرف","SMSify Mail Hub":"مركز بريد SMSify","Dot @gmail.com":"نقطة @gmail.com","@googlemail.com":"@googlemail.com","Clear All":"مسح الكل","Mark all read":"تحديد الكل كمقروء","All":"الكل","Stock":"المخزون","Price":"السعر","Update":"تحديث","Back to User App":"العودة لتطبيق المستخدم","Upload Numbers":"رفع الأرقام","Bot Controls":"إعدادات البوت","Pending":"قيد الانتظار","Payout":"الدفعات","Users":"المستخدمون","Support":"الدعم","CLOSE":"إغلاق","Close":"إغلاق"
     }
   };
   function _applyExtraUiLang(lg){
@@ -11565,6 +11796,23 @@ function toggleDrawer(show) {
       var r = _origSwTab.apply(this, arguments);
       if (tab === "profile") setTimeout(populateMyProfileForm, 30);
       if (tab === "dashboard") setTimeout(syncDashAndTopBal, 30);
+      setTimeout(function(){ _applyExtraUiLang(curLang()); }, 60);
+      return r;
+    };
+  }
+  if (typeof window.toggleDrawer === "function") {
+    var _origDrwLang = window.toggleDrawer;
+    window.toggleDrawer = function(show){
+      var r = _origDrwLang.apply(this, arguments);
+      if (show) setTimeout(function(){ _applyExtraUiLang(curLang()); }, 40);
+      return r;
+    };
+  }
+  if (typeof window.openModal === "function") {
+    var _origOmLang = window.openModal;
+    window.openModal = function(){
+      var r = _origOmLang.apply(this, arguments);
+      setTimeout(function(){ _applyExtraUiLang(curLang()); }, 50);
       return r;
     };
   }
@@ -11592,7 +11840,8 @@ function toggleDrawer(show) {
   var _gmMode = "dot_gmail";
   try {
     var _savedGmMode = localStorage.getItem("smsify_gm_mode");
-    if (_savedGmMode === "plain" || _savedGmMode === "dot_gmail" || _savedGmMode === "googlemail") _gmMode = _savedGmMode;
+    if (_savedGmMode === "dot_gmail" || _savedGmMode === "googlemail") _gmMode = _savedGmMode;
+    else _gmMode = "dot_gmail";
   } catch(e){}
   function _syncGmModeButtons(){
     document.querySelectorAll(".gm-mode-btn").forEach(function(b){
@@ -11600,7 +11849,7 @@ function toggleDrawer(show) {
     });
   }
   window._setGmMode = function(mode){
-    if (mode !== "plain" && mode !== "dot_gmail" && mode !== "googlemail") mode = "dot_gmail";
+    if (mode !== "dot_gmail" && mode !== "googlemail") mode = "dot_gmail";
     _gmMode = mode;
     try { localStorage.setItem("smsify_gm_mode", _gmMode); } catch(e){}
     _syncGmModeButtons();
@@ -11938,7 +12187,12 @@ function toggleDrawer(show) {
       if (_tmCur.api === "guerrilla") {
         var gr = await fetch("https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&sid_token=" + encodeURIComponent(_tmCur.token));
         var gd = await gr.json();
-        var gmsgs = (gd && gd.list) || [];
+        var gmsgs = ((gd && gd.list) || []).filter(function(m){
+          var mf = String((m && m.mail_from) || "").toLowerCase();
+          var ms = String((m && m.mail_subject) || "").toLowerCase();
+          if (mf.indexOf("no-reply@guerrillamail.com") !== -1 && ms.indexOf("welcome to guerrilla mail") !== -1) return false;
+          return true;
+        });
         if (cnt) cnt.textContent = gmsgs.length + " MAILS";
         if (!gmsgs.length) {
           list.innerHTML = '<div class="tm-msg-card" style="text-align:center;">Waiting for incoming OTP / mail...</div>';
@@ -12030,16 +12284,20 @@ function toggleDrawer(show) {
         return;
       }
       _gmCurAlias = d.email;
+      var _nowSec = Math.floor(Date.now() / 1000);
       try {
         localStorage.setItem("smsify_gm_alias", _gmCurAlias);
-        if (_gmMode !== "plain" && _gmCurAlias) {
+        localStorage.setItem("smsify_gm_alias_ts", String(_nowSec));
+        if (_gmCurAlias) {
           _excl.push(String(_gmCurAlias).toLowerCase());
           if (_excl.length > 100) _excl = _excl.slice(-100);
           localStorage.setItem("smsify_gm_seen_aliases", JSON.stringify(_excl));
         }
       } catch(e){}
+      _tmSpokenOtps.clear();
       if (disp) disp.textContent = _gmCurAlias;
-      window.refreshGmLiveInbox();
+      document.getElementById("gmLiveInbox").innerHTML = '<div class="tm-msg-card" style="text-align:center;">Waiting for new OTP / verify link for ' + escHtml(_gmCurAlias) + '...</div>';
+      window.refreshGmLiveInbox(true);
     } catch(e){
       if (disp) disp.textContent = "Bot server offline (upload latest Bot.py)";
     }
@@ -12050,7 +12308,7 @@ function toggleDrawer(show) {
     if (!_gmCurAlias || !box) return;
     if (!silent) box.innerHTML = '<div class="tm-msg-card" style="text-align:center;">Checking Gmail inbox...</div>';
     try {
-      var r = await fetch(getApiBase() + "/api/gmail_alias_inbox?email=" + encodeURIComponent(_gmCurAlias), { method: "GET", mode: "cors" });
+      var _gmSinceTs = 0; try { _gmSinceTs = parseInt(localStorage.getItem("smsify_gm_alias_ts") || "0", 10) || 0; } catch(e){} var r = await fetch(getApiBase() + "/api/gmail_alias_inbox?email=" + encodeURIComponent(_gmCurAlias) + (_gmSinceTs > 0 ? ("&since=" + _gmSinceTs) : ""), { method: "GET", mode: "cors" });
       var d = await r.json();
       if (!d.ok) {
         box.innerHTML = '<div class="tm-msg-card" style="color:#fca5a5;">' + escHtml(d.message || d.error || "Unable to read inbox") + '</div>';
