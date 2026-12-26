@@ -3331,6 +3331,96 @@
   #bottomNav.hidden,
   #bannedGate.hidden,
   #accessGate.hidden { display: none !important; }
+
+  /* === smsify-responsive-v22: Fluid Phone + Tablet + Desktop Layout === */
+  .container {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  #bottomNav {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Extra-narrow phones (<= 359px) */
+  @media (max-width: 359px) {
+    .topbar { padding: 4px 4px !important; gap: 3px !important; }
+    #topMenuBtn { width: 30px !important; height: 30px !important; }
+    #brandIcon { width: 34px !important; height: 34px !important; }
+    .topbar .ab-round-btn { width: 28px !important; height: 28px !important; }
+    #topBalPill { padding: 2px 6px !important; font-size: 9.5px !important; }
+    .container { padding: 8px 8px calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+  }
+
+  /* Large phones (420px - 767px) */
+  @media (min-width: 420px) and (max-width: 767px) {
+    .container { max-width: 100% !important; padding: 12px 14px calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+    .topbar { padding: 6px 10px !important; gap: 6px !important; }
+    #topMenuBtn { width: 36px !important; height: 36px !important; }
+    #brandIcon { width: 42px !important; height: 42px !important; }
+    .topbar .ab-round-btn { width: 33px !important; height: 33px !important; }
+  }
+
+  /* Tablets (768px - 1023px) */
+  @media (min-width: 768px) {
+    .topbar {
+      padding: 8px 18px !important;
+      gap: 10px !important;
+      left: 0; right: 0;
+    }
+    #topMenuBtn { width: 38px !important; height: 38px !important; }
+    #brandIcon { width: 44px !important; height: 44px !important; }
+    .topbar .ab-round-btn { width: 36px !important; height: 36px !important; }
+    #topBalPill { padding: 4px 12px !important; font-size: 11.5px !important; }
+    .container {
+      max-width: 820px !important;
+      padding: 18px 20px calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .dash-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    .modal-box {
+      max-width: 560px !important;
+      padding: 20px !important;
+    }
+    #bottomNav {
+      max-width: 680px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) translateZ(0) !important;
+      border-radius: 20px 20px 0 0 !important;
+      border-left: 1px solid var(--border-glow) !important;
+      border-right: 1px solid var(--border-glow) !important;
+    }
+  }
+
+  /* Desktop / PC (>= 1024px) */
+  @media (min-width: 1024px) {
+    .topbar {
+      padding: 10px 28px !important;
+      gap: 14px !important;
+    }
+    #topMenuBtn { width: 40px !important; height: 40px !important; }
+    #brandIcon { width: 46px !important; height: 46px !important; }
+    .topbar .ab-round-btn { width: 38px !important; height: 38px !important; }
+    #topBalPill { padding: 5px 14px !important; font-size: 12px !important; }
+    .container {
+      max-width: 1080px !important;
+      padding: 22px 28px calc(102px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .dash-hero-card { padding: 24px 28px !important; }
+    .dash-kpi-grid { gap: 14px !important; }
+    .modal-box { max-width: 620px !important; }
+    #bottomNav { max-width: 780px !important; }
+    body.is-banned #bannedGate { max-width: 480px !important; margin: 0 auto !important; }
+  }
+
+  /* Wide Desktop (>= 1280px) */
+  @media (min-width: 1280px) {
+    .container { max-width: 1220px !important; }
+    .topbar { padding: 10px 40px !important; }
+  }
 </style>
 </head>
 <body>
