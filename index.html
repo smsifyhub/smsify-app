@@ -2743,23 +2743,53 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.42), 0 1px 0 rgba(255,255,255,0.22) inset !important;
     }
     #topBalPill {
-      background-image: linear-gradient(135deg, #092c30 0%, #0e1e3a 52%, #231847 100%) !important;
-      border: 1.5px solid rgba(56,189,248,0.72) !important;
-      border-radius: 12px !important;
+      background-color: #0b182e !important;
+      background-image: linear-gradient(135deg, #0a2433 0%, #0f1c38 55%, #1c193f 100%) !important;
+      border: 1.5px solid rgba(56,189,248,0.75) !important;
+      border-radius: 11px !important;
       padding: 3px 8px !important;
-      box-shadow: 0 3px 10px rgba(14,165,233,0.28), 0 1px 0 rgba(255,255,255,0.28) inset !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    #topBalPill::before, #topBalPill::after {
+      display: none !important;
+      content: none !important;
     }
     #topBalPill .tb-bdt {
       color: #fde047 !important;
       font-weight: 900 !important;
       letter-spacing: 0.2px;
-      text-shadow: 0 0 8px rgba(250,204,21,0.35);
+      text-shadow: none !important;
     }
     #topBalPill .tb-usd {
       color: #7dd3fc !important;
       font-weight: 900 !important;
       letter-spacing: 0.2px;
-      text-shadow: 0 0 8px rgba(56,189,248,0.38);
+      text-shadow: none !important;
+    }
+    #topLiveOtpBtn {
+      background-image: linear-gradient(145deg, #0d3a32, #0b1f2c) !important;
+      border: 1px solid rgba(52,211,153,0.68) !important;
+      color: #6ee7b7 !important;
+    }
+    #bottomNav {
+      display: flex !important;
+      justify-content: space-around !important;
+      align-items: center !important;
+      gap: 2px !important;
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+    #bottomNav .nav-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+      font-size: 9.8px !important;
+      white-space: nowrap !important;
+    }
+    #bottomNav .nav-btn.nav-mail-btn .ico svg {
+      stroke: #38bdf8 !important;
     }
     #topBalPill .tb-row:first-child {
       padding-bottom: 1px;
@@ -2809,6 +2839,279 @@
       display: block !important;
     }
 
+  
+    /* === smsify-mail-reader-v15: Click-to-Open Full Email Reader === */
+    .gm-mode-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+      color: #fff !important;
+      border-color: rgba(254, 240, 138, 0.72) !important;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+    }
+    .tm-vlink-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; margin: 5px 0; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(14, 165, 233, 0.22));
+      color: #ecfdf5; font-size: 11px; font-weight: 900; text-align: left; cursor: pointer;
+    }
+    .tm-vlink-btn.primary {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border-color: rgba(167, 243, 208, 0.75);
+      color: #ffffff;
+    }
+    .tm-vlink-sub { font-size: 9px; font-weight: 700; color: #bae6fd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+    .tm-inline-link { color: #38bdf8; text-decoration: underline; word-break: break-all; font-weight: 800; }
+    #tempMailModal .tm-msg-card {
+      cursor: pointer;
+    }
+    #tempMailModal .tm-msg-card:active {
+      transform: scale(0.985);
+    }
+    #tmReaderBox {
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 14px;
+      background: #081224;
+      border: 1.5px solid rgba(56,189,248,0.58);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-height: 240px;
+      overflow-y: auto;
+      word-break: break-word;
+    }
+    .tm-tip-banner {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(251,191,36,0.38);
+      color: #fde68a;
+      font-size: 9.8px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+
+    /* === smsify-dash-gradmix-v16: Slow Color-Mixing Dashboard Cards (NO white light sweep) === */
+    @keyframes smsifyGradMix {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #utab-dashboard .card::before,
+    #utab-dashboard .card::after,
+    #utab-dashboard .dash-hero-card::before,
+    #utab-dashboard .dash-hero-card::after,
+    #utab-dashboard .dash-kpi-card::before,
+    #utab-dashboard .dash-kpi-card::after {
+      display: none !important;
+      content: none !important;
+      animation: none !important;
+    }
+    #utab-dashboard .dash-hero-card {
+      background-image: linear-gradient(125deg, #4c1d95, #be185d, #0f766e, #1d4ed8, #7e22ce, #4c1d95) !important;
+      background-size: 380% 380% !important;
+      animation: smsifyGradMix 10s ease-in-out infinite !important;
+      border: 1.5px solid rgba(216, 180, 254, 0.65) !important;
+    }
+    #utab-dashboard .dash-hero-card *,
+    #utab-dashboard #dashWelcomeWords,
+    #utab-dashboard #dashWelcomeWords *,
+    #utab-dashboard .dash-word {
+      text-shadow: none !important;
+      filter: none !important;
+    }
+    #utab-dashboard .dash-kpi-card.k4,
+    #utab-dashboard .dash-kpi-card:nth-child(4) {
+      background-image: linear-gradient(130deg, #0f766e, #0284c7, #6d28d9, #be185d, #0f766e) !important;
+      background-size: 340% 340% !important;
+      animation: smsifyGradMix 12s ease-in-out infinite !important;
+      border: 1.5px solid rgba(94, 234, 212, 0.58) !important;
+    }
+    #utab-dashboard .dash-kpi-card.k1 {
+      background-image: linear-gradient(130deg, #f59e0b, #f97316, #ec4899, #d946ef, #f59e0b) !important;
+      background-size: 320% 320% !important;
+      animation: smsifyGradMix 11s ease-in-out infinite !important;
+      border: 1.5px solid rgba(254, 240, 138, 0.65) !important;
+    }
+    #utab-dashboard .dash-kpi-card.k2 {
+      background-image: linear-gradient(130deg, #0ea5e9, #2563eb, #0284c7, #4f46e5, #0ea5e9) !important;
+      background-size: 320% 320% !important;
+      animation: smsifyGradMix 13s ease-in-out infinite !important;
+      border: 1.5px solid rgba(125, 211, 252, 0.65) !important;
+    }
+    #utab-dashboard .dash-kpi-card.k3 {
+      background-image: linear-gradient(130deg, #ec4899, #8b5cf6, #3b82f6, #f43f5e, #ec4899) !important;
+      background-size: 320% 320% !important;
+      animation: smsifyGradMix 12s ease-in-out infinite !important;
+      border: 1.5px solid rgba(244, 114, 182, 0.62) !important;
+    }
+    #utab-dashboard .dash-kpi-card .dash-kpi-lbl,
+    #utab-dashboard .dash-kpi-card .dash-kpi-val,
+    #utab-dashboard .dash-kpi-card .dash-kpi-sub {
+      color: #ffffff !important;
+    }
+    #utab-dashboard .card {
+      background-image: linear-gradient(125deg, #0f2948, #12365c, #1f2559, #0e3854, #0f2948) !important;
+      background-size: 300% 300% !important;
+      animation: smsifyGradMix 16s ease-in-out infinite !important;
+      border: 1px solid rgba(96, 165, 250, 0.45) !important;
+    }
+
+    /* === smsify-support-media-v16: Image / Video / Voice Composer === */
+    .hd-composer {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    .sup-media-btn {
+      width: 38px; height: 38px; min-width: 38px;
+      border-radius: 11px; border: 1.5px solid rgba(96, 165, 250, 0.72);
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; padding: 0;
+    }
+    .sup-voice-btn {
+      width: 38px; height: 38px; min-width: 38px;
+      border-radius: 11px; border: 1.5px solid rgba(244, 114, 182, 0.75);
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; padding: 0;
+    }
+    .sup-voice-btn.recording {
+      background: linear-gradient(135deg, #ef4444, #b91c1c) !important;
+      border-color: #fecaca !important;
+    }
+    .sup-rec-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 6px; padding: 6px 10px; border-radius: 10px;
+      background: rgba(127, 29, 29, 0.42); border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca; font-size: 11px; font-weight: 800;
+    }
+    .sup-chat-img {
+      max-width: 190px; max-height: 190px; border-radius: 10px; display: block; margin-bottom: 4px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    /* === smsify-dock-theme-v17: Colorful 3D Bottom Nav Dock + Global Theme Sync === */
+    #bottomNav {
+      background-color: #081020 !important;
+      background-image: linear-gradient(180deg, rgba(14, 24, 48, 0.98), rgba(6, 10, 22, 0.99)) !important;
+      border-top: 1.5px solid var(--border-glow, rgba(56, 189, 248, 0.65)) !important;
+      border-radius: 18px 18px 0 0 !important;
+      padding: 6px 6px 8px 6px !important;
+      gap: 4px !important;
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    #bottomNav .nav-btn {
+      position: relative !important;
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding: 5px 2px 4px 2px !important;
+      border-radius: 13px !important;
+      border: 1px solid rgba(148, 163, 184, 0.14) !important;
+      background: rgba(15, 23, 42, 0.58) !important;
+      color: #cbd5e1 !important;
+      font-size: 9.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.1px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      overflow: hidden !important;
+      transform: translateY(0);
+    }
+    #bottomNav .nav-btn .ico {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 10px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    #bottomNav .nav-btn .ico svg {
+      width: 17px !important;
+      height: 17px !important;
+      stroke: #ffffff !important;
+    }
+    /* Individual vibrant jewel icon capsules */
+    #bottomNav .nav-btn[data-utab="dashboard"] .ico {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb) !important;
+    }
+    #bottomNav .nav-btn[data-utab="getnum"] .ico {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    }
+    #bottomNav .nav-btn.nav-mail-btn .ico {
+      background: linear-gradient(135deg, #10b981, #06b6d4) !important;
+    }
+    #bottomNav .nav-btn[data-utab="withdraw"] .ico {
+      background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+    }
+    #bottomNav .nav-btn[data-utab="profile"] .ico {
+      background: linear-gradient(135deg, #ec4899, #f43f5e) !important;
+    }
+    /* Active tab pill — syncs automatically with selected App Theme */
+    #bottomNav .nav-btn.active {
+      background-image: linear-gradient(145deg, var(--glow-soft, rgba(56, 189, 248, 0.28)), rgba(15, 23, 42, 0.92)) !important;
+      border: 1.5px solid var(--border-glow, rgba(56, 189, 248, 0.85)) !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+    }
+    #bottomNav .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, var(--accent1, #3b82f6), var(--accent2, #22d3ee));
+    }
+    #bottomNav .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* === Global Theme Color Sync across Topbar, Cards, Buttons & Modals === */
+    .topbar {
+      border-color: var(--border-glow, rgba(56, 189, 248, 0.58)) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 -1px 0 var(--glow-soft, rgba(34, 211, 238, 0.25)) !important;
+    }
+    #topBalPill {
+      border-color: var(--border-glow, rgba(56, 189, 248, 0.78)) !important;
+    }
+    .card, .hd-chat-card, .modal-box, #tmReaderBox {
+      border-color: var(--border-glow, rgba(56, 189, 248, 0.42)) !important;
+    }
+    #utab-dashboard .card {
+      border-color: var(--border-glow, rgba(96, 165, 250, 0.5)) !important;
+    }
+    #utab-dashboard .dash-hero-card {
+      border-color: var(--border-glow, rgba(216, 180, 254, 0.72)) !important;
+    }
+    .primary-btn, .hd-send-circle {
+      background-image: linear-gradient(135deg, var(--accent1, #3b82f6), var(--accent2, #22d3ee)) !important;
+      border-color: var(--border-glow, rgba(125, 211, 252, 0.7)) !important;
+      color: #ffffff !important;
+    }
+    .drawer-item.active {
+      border-color: var(--border-glow, rgba(56, 189, 248, 0.65)) !important;
+      background-image: linear-gradient(135deg, var(--glow-soft, rgba(56, 189, 248, 0.26)), rgba(15, 23, 42, 0.9)) !important;
+    }
+    .tm-tab-btn.active {
+      background-image: linear-gradient(135deg, var(--accent1, #0ea5e9), var(--accent2, #22d3ee)) !important;
+      border-color: var(--border-glow, rgba(125, 211, 252, 0.7)) !important;
+      color: #ffffff !important;
+    }
+    #langTopBtn, #topLiveOtpBtn, #voiceToggleBtn, #notifBellBtn, #userSupportTopBtn {
+      border-color: var(--border-glow, rgba(56, 189, 248, 0.65)) !important;
+    }
+    .level-bar-fill, #profLevelBar {
+      background: linear-gradient(90deg, var(--accent1, #3b82f6), var(--accent2, #22d3ee), #f472b6) !important;
+    }
   </style>
 </head>
 <body>
@@ -2832,7 +3135,7 @@
         <div class="tb-row"><span class="tb-ico usd">$</span><span id="topBalUsd" class="tb-usd">0.00</span></div>
       </div>
       <button id="langTopBtn" class="ab-round-btn" title="Change Language" onclick="cycleLanguage()">EN</button>
-      <button id="topMailBtn" type="button" class="ab-round-btn" title="Temp Mail &amp; Gmail Suite" onclick="openTempMailModal()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button>
+      <button id="topLiveOtpBtn" type="button" class="ab-round-btn" title="Live OTP Feed" onclick="switchMode('user','live')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2" fill="#6ee7b7"/></svg></button>
       <button id="voiceToggleBtn" class="voice-top-btn ab-round-btn" title="Voice ON/OFF" onclick="toggleSmsifyVoice()"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="#38bdf8"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button id="notifBellBtn" class="ab-round-btn ab-bell-btn" title="Notifications &amp; Broadcasts" onclick="openNotifCenterModal()"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5l-2 2.5h16L18 14V9a6 6 0 0 0-6-6z" fill="#fbbf24"/><circle cx="12" cy="19.5" r="2" fill="#f59e0b"/></svg><span id="notifUnreadBadge" class="ab-notif-badge hidden">0</span></button>
       <button id="userSupportTopBtn" class="shield-btn ab-round-btn" title="Support" onclick="switchMode('user','support')"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" fill="none" stroke="#38bdf8" stroke-width="2.4"/><rect x="3" y="12.5" width="4" height="7" rx="2" fill="#0ea5e9"/><rect x="17" y="12.5" width="4" height="7" rx="2" fill="#6366f1"/></svg></button>
@@ -3552,8 +3855,23 @@
       <div class="hd-chat-card">
         <div id="userChatBox" class="chat-box" style="margin-bottom:0;"></div>
         <div class="hd-composer">
-          <input id="userChatInput" class="hd-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter'){sendUserSupportMsg();}" />
+          <input id="supMediaInput" type="file" accept="image/*,video/*,audio/*" style="display:none;" onchange="window._onSupMediaPicked(this)" />
+          <input id="supAudioFallbackInput" type="file" accept="audio/*" capture="microphone" style="display:none;" onchange="window._onSupMediaPicked(this)" />
+          <button id="supMediaBtn" type="button" class="sup-media-btn" title="Send Photo / Video / Audio" onclick="document.getElementById('supMediaInput').click()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="#fde047" stroke="none"/><path d="m21 15-5-5L5 21"/></svg>
+          </button>
+          <button id="supVoiceBtn" type="button" class="sup-voice-btn" title="Record Voice Message" onclick="window._toggleSupVoiceRecord()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+          </button>
+          <input id="userChatInput" class="hd-input" style="flex:1;min-width:0;" placeholder="Write message..." onkeydown="if(event.key==='Enter'){sendUserSupportMsg();}" />
           <button type="button" class="hd-send-circle" title="Send" onclick="sendUserSupportMsg()">➤</button>
+        </div>
+        <div id="supRecBar" class="sup-rec-bar hidden">
+          <span id="supRecTimer">● Recording 0:00</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="copy-btn" style="padding:3px 8px;font-size:10px;background:rgba(15,23,42,0.8);" onclick="window._cancelSupVoice()">Cancel</button>
+            <button type="button" class="copy-btn" style="padding:3px 8px;font-size:10px;background:#10b981;color:#fff;border:none;" onclick="window._toggleSupVoiceRecord()">Stop &amp; Send</button>
+          </div>
         </div>
       </div>
     </div>
@@ -4072,6 +4390,7 @@
   <div id="bottomNav" class="bottom-nav hidden">
     <button class="nav-btn active" data-utab="dashboard" onclick="switchUserTab('dashboard')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span data-i18n="bn_dashboard">Dashboard</span></button>
     <button class="nav-btn" data-utab="getnum" onclick="switchUserTab('getnum')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span><span data-i18n="bn_getnum">Get Num</span></button>
+    <button class="nav-btn nav-mail-btn" id="bnavMailBtn" type="button" onclick="openTempMailModal()"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span data-i18n="bn_mail">Gmail</span></button>
     <button class="nav-btn" data-utab="withdraw" onclick="switchUserTab('withdraw')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="bn_withdraw">Withdraw</span></button>
     <button class="nav-btn" data-utab="profile" onclick="switchUserTab('profile')"><span class="ico" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="bn_my_profile">My Profile</span></button>
   </div>
@@ -6725,9 +7044,171 @@ function toggleDrawer(show) {
 
     function renderUserSupportChat(msgs) {
       const box = document.getElementById("userChatBox");
-      box.innerHTML = msgs.length ? msgs.map(m => `<div class="chat-msg ${m.from === 'user' ? 'me' : 'other'}"><div>${(m.text||"").replace(/</g,"&lt;")}</div><div style="font-size:10px; opacity:0.7; margin-top:3px;">${m.time||""}</div></div>`).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:24px;">No messages yet. Ask Admin anything!</div>`;
+      box.innerHTML = msgs.length ? msgs.map(m => {
+        const imgHtml = (m && m.img_thumb && /^data:image\//i.test(m.img_thumb)) ? `<img class="sup-chat-img" src="${m.img_thumb}" alt="Photo" />` : "";
+        return `<div class="chat-msg ${m.from === 'user' ? 'me' : 'other'}">${imgHtml}<div>${String(m.text||"").replace(/</g,"&lt;")}</div><div style="font-size:10px; opacity:0.7; margin-top:3px;">${m.time||""}</div></div>`;
+      }).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:24px;">No messages yet. Ask Admin anything!</div>`;
       box.scrollTop = box.scrollHeight;
     }
+
+    let _supRecorder = null;
+    let _supRecChunks = [];
+    let _supRecStream = null;
+    let _supRecTimer = null;
+    let _supRecSecs = 0;
+    let _supRecCanceled = false;
+
+    function _supApiBase() {
+      try { return (typeof getDirectApiBase === "function" ? getDirectApiBase() : "https://smsifyhub-smsify-hub.9vv.zero-bot.org").replace(/\/+$/,""); }
+      catch (e) { return "https://smsifyhub-smsify-hub.9vv.zero-bot.org"; }
+    }
+
+    async function _saveSupportBubble(labelText, imgThumb) {
+      if (!db || !UID) return;
+      const ref = db.collection("support_chats").doc(UID);
+      const snap = await ref.get();
+      const cur = snap.exists && Array.isArray(snap.data().messages) ? snap.data().messages : [];
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      // source: "bot" prevents _support_miniapp_sync_thread from double-forwarding as plain text (already uploaded directly!)
+      const entry = { from: "user", text: labelText, time: nowStr, source: "bot" };
+      if (imgThumb) entry.img_thumb = imgThumb;
+      cur.push(entry);
+      await ref.set({ user_id: UID, name: FULL_NAME, last_msg: labelText, last_time: nowStr, updated_at: Date.now(), messages: cur.slice(-60) }, { merge: true });
+    }
+
+    async function _uploadSupportMedia(fileObj, mediaType, thumbDataUrl) {
+      if (userDoc && userDoc.banned && !isAdminUser()) return showToast("Your account is banned.");
+      if (!UID) return showToast("Open from Telegram to send media.");
+      if (!fileObj) return;
+      if (fileObj.size > 18 * 1024 * 1024) return showToast("File must be under 18 MB.");
+      showToast("Sending to Live Support...");
+      try {
+        const fd = new FormData();
+        fd.append("user_id", String(UID));
+        fd.append("name", String(FULL_NAME || ("User " + UID)));
+        fd.append("media_type", mediaType || "auto");
+        fd.append("caption", String((document.getElementById("userChatInput") || {}).value || "").trim());
+        fd.append("file", fileObj, fileObj.name || (mediaType === "voice" ? "voice.ogg" : "upload.bin"));
+        const res = await fetch(_supApiBase() + "/api/support_media", { method: "POST", body: fd });
+        if (!res.ok) {
+          if (res.status === 404) {
+            showToast("⚠️ Please upload latest Bot.py & Restart Zero-Bot (404).");
+          } else {
+            showToast("⚠️ Upload error (" + res.status + "). Try again.");
+          }
+          return;
+        }
+        let data = null;
+        try { data = await res.json(); } catch (_) { data = null; }
+        if (!data || !data.ok) {
+          showToast("⚠️ " + ((data && data.message) || "Upload failed. Check latest Bot.py & SUPPORT_BOT_TOKEN."));
+          return;
+        }
+        const capEl = document.getElementById("userChatInput");
+        const capTxt = capEl ? capEl.value.trim() : "";
+        if (capEl) capEl.value = "";
+        const label = (data.label || "📎 Media") + (capTxt ? (": " + capTxt) : "");
+        await _saveSupportBubble(label, thumbDataUrl || "");
+        showToast("✓ Sent to Support Group!");
+      } catch (e) {
+        showToast("⚠️ Connection error. Check Bot.py is running & restarted.");
+      }
+    }
+
+    window._onSupMediaPicked = function (inp) {
+      const f = inp && inp.files && inp.files[0];
+      if (!f) return;
+      const mime = String(f.type || "").toLowerCase();
+      let mtype = "document";
+      if (mime.indexOf("image/") === 0) mtype = "photo";
+      else if (mime.indexOf("video/") === 0) mtype = "video";
+      else if (mime.indexOf("audio/") === 0) mtype = "audio";
+      if (mtype === "photo" && f.size <= 120 * 1024) {
+        const fr = new FileReader();
+        fr.onload = function () { _uploadSupportMedia(f, mtype, String(fr.result || "")); };
+        fr.onerror = function () { _uploadSupportMedia(f, mtype, ""); };
+        fr.readAsDataURL(f);
+      } else {
+        _uploadSupportMedia(f, mtype, "");
+      }
+      inp.value = "";
+    };
+
+    function _stopSupRecTracks() {
+      if (_supRecTimer) { clearInterval(_supRecTimer); _supRecTimer = null; }
+      if (_supRecStream) {
+        try { _supRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        _supRecStream = null;
+      }
+      const btn = document.getElementById("supVoiceBtn");
+      const bar = document.getElementById("supRecBar");
+      if (btn) btn.classList.remove("recording");
+      if (bar) bar.classList.add("hidden");
+    }
+
+    window._cancelSupVoice = function () {
+      _supRecCanceled = true;
+      if (_supRecorder && _supRecorder.state !== "inactive") {
+        try { _supRecorder.stop(); } catch (e) {}
+      }
+      _stopSupRecTracks();
+      showToast("Voice canceled");
+    };
+
+    window._toggleSupVoiceRecord = async function () {
+      if (_supRecorder && _supRecorder.state === "recording") {
+        _supRecCanceled = false;
+        try { _supRecorder.stop(); } catch (e) {}
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        return showToast("Voice recording not supported here. Use the media button to attach audio.");
+      }
+      try {
+        _supRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        _supRecChunks = [];
+        _supRecCanceled = false;
+        _supRecSecs = 0;
+        const prefMime = (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("audio/ogg;codecs=opus"))
+          ? "audio/ogg;codecs=opus"
+          : (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))
+            ? "audio/webm;codecs=opus"
+            : "";
+        _supRecorder = prefMime ? new MediaRecorder(_supRecStream, { mimeType: prefMime }) : new MediaRecorder(_supRecStream);
+        _supRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) _supRecChunks.push(ev.data); };
+        _supRecorder.onstop = function () {
+          const canceled = _supRecCanceled;
+          const mimeOut = (_supRecorder && _supRecorder.mimeType) || "audio/ogg";
+          const ext = mimeOut.indexOf("webm") !== -1 ? "webm" : "ogg";
+          const blob = new Blob(_supRecChunks, { type: mimeOut });
+          _stopSupRecTracks();
+          _supRecorder = null;
+          if (!canceled && blob.size > 300) {
+            const vf = new File([blob], "voice_" + Date.now() + "." + ext, { type: mimeOut });
+            _uploadSupportMedia(vf, "voice", "");
+          }
+        };
+        _supRecorder.start();
+        const btn = document.getElementById("supVoiceBtn");
+        const bar = document.getElementById("supRecBar");
+        const tm = document.getElementById("supRecTimer");
+        if (btn) btn.classList.add("recording");
+        if (bar) bar.classList.remove("hidden");
+        if (tm) tm.textContent = "● Recording 0:00";
+        _supRecTimer = setInterval(function () {
+          _supRecSecs++;
+          const mm = Math.floor(_supRecSecs / 60);
+          const ss = String(_supRecSecs % 60).padStart(2, "0");
+          if (tm) tm.textContent = "● Recording " + mm + ":" + ss;
+          if (_supRecSecs >= 120) window._toggleSupVoiceRecord();
+        }, 1000);
+      } catch (e) {
+        _stopSupRecTracks();
+        showToast("Allow Telegram Microphone permission (or select/record audio file).");
+        const af = document.getElementById("supAudioFallbackInput");
+        if (af) { setTimeout(() => { try { af.click(); } catch (_) {} }, 350); }
+      }
+    };
     function sendQuickSupport(txt) {
       document.getElementById("userChatInput").value = txt;
       sendUserSupportMsg();
@@ -8544,6 +9025,8 @@ function toggleDrawer(show) {
           <span style="display:inline-flex; align-items:center; gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;" fill="none" stroke="#7dd3fc" stroke-width="2.2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>INBOX</span></span>
           <span id="tmMailCount">0 MAILS</span>
         </div>
+        <div class="tm-tip-banner" onclick="switchTmTab('gmail_live')">Facebook/Instagram/TikTok often block free temp domains. Tap here to use <b>Live Gmail</b> (@gmail.com) for real OTPs.</div>
+        <div id="tmReaderBox" class="hidden"></div>
         <div id="tmInboxList" style="margin-top:6px; font-size:11.5px; color:var(--muted);">
           <div class="tm-msg-card" style="text-align:center;">Waiting for incoming OTP / mail...</div>
         </div>
@@ -8552,8 +9035,13 @@ function toggleDrawer(show) {
       <!-- TAB 2: LIVE GMAIL OTP (ADMIN REAL GMAIL ALIAS VIA BOT.PY IMAP) -->
       <div id="tmPaneGmailLive" class="hidden">
         <div class="tm-addr-box" style="border-color:rgba(251,191,36,0.48);">
-          <div style="font-size:10px; font-weight:900; color:#fde047; margin-bottom:6px; letter-spacing:0.35px;">REAL @GMAIL.COM / @GOOGLEMAIL.COM ALIAS</div>
-          <div id="gmLiveAddr" class="tm-addr-text">Tap "New Gmail"</div>
+          <div style="font-size:10px; font-weight:900; color:#fde047; margin-bottom:6px; letter-spacing:0.35px;">REAL @GMAIL.COM · OTP &amp; VERIFY LINK READY</div>
+          <div id="gmModeRow" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+            <button type="button" class="copy-btn gm-mode-btn active" data-gmmode="dot_gmail" onclick="window._setGmMode('dot_gmail')" style="flex:1; min-width:90px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">Dot @gmail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="plain" onclick="window._setGmMode('plain')" style="flex:1; min-width:96px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">Normal @gmail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="googlemail" onclick="window._setGmMode('googlemail')" style="flex:1; min-width:90px; padding:5px 6px; font-size:9.5px; font-weight:900; border-radius:9px;">@googlemail.com</button>
+          </div>
+          <div id="gmLiveAddr" class="tm-addr-text" style="font-size:12.5px;word-break:break-word;letter-spacing:0.1px;">Tap "New Gmail"</div>
           <div style="display:flex; gap:6px; margin-top:8px;">
             <button type="button" class="btn" style="flex:1; padding:8px; font-size:11px; font-weight:900; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:5px;" onclick="copyGmLiveAlias()"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;" fill="none" stroke="#fff" stroke-width="2.2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>COPY</span></button>
             <button type="button" class="btn" style="flex:1; padding:8px; font-size:11px; font-weight:900; background:linear-gradient(135deg,#6366f1,#ec4899); color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:5px;" onclick="createNewGmLiveAlias()"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="#e879f9"/></svg><span>NEW GMAIL</span></button>
@@ -8572,8 +9060,8 @@ function toggleDrawer(show) {
           <input id="gmGenInput" class="tm-input" placeholder="Enter your Gmail (e.g. name@gmail.com)" />
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
             <label class="tm-opt-chip"><input type="checkbox" id="gmOptDot" checked /> a.b.c@gmail.com</label>
-            <label class="tm-opt-chip"><input type="checkbox" id="gmOptPlus" checked /> abc+tag@gmail.com</label>
-            <label class="tm-opt-chip"><input type="checkbox" id="gmOptGooglemail" checked /> @googlemail.com</label>
+            <label class="tm-opt-chip"><input type="checkbox" id="gmOptPlus" /> abc+tag@gmail.com</label>
+            <label class="tm-opt-chip"><input type="checkbox" id="gmOptGooglemail" /> @googlemail.com</label>
           </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn" style="flex:1; padding:8px; font-size:11px; font-weight:900; background:linear-gradient(135deg,#8b5cf6,#ec4899); color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:4px;" onclick="runGmailGenerator(false)"><svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:middle;flex-shrink:0;"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#fde047"/></svg><span>GENERATE 100+</span></button>
@@ -10094,28 +10582,54 @@ function toggleDrawer(show) {
           .slice(0, 68);
       }
 
+      function detectTtsLang(text) {
+        const s = String(text || "");
+        if (/[ঀ-৿]/.test(s)) return "bn";
+        if (/[ऀ-ॿ]/.test(s)) return "hi";
+        if (/[؀-ۿ]/.test(s)) return "ar";
+        return "en";
+      }
+
       function playOnlineTts(text) {
         try {
           const clean = String(text || "").trim().slice(0, 140);
           if (!clean) return;
           if (!ttsAudioEl) {
             ttsAudioEl = new Audio();
-            ttsAudioEl.preload = "none";
+            ttsAudioEl.preload = "auto";
             try { ttsAudioEl.referrerPolicy = "no-referrer"; } catch (_) {}
           }
-          const url = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en&q=" + encodeURIComponent(clean);
+          const tl = detectTtsLang(clean);
+          const url = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=" + tl + "&q=" + encodeURIComponent(clean);
           ttsAudioEl.pause();
           ttsAudioEl.src = url;
-          ttsAudioEl.playbackRate = 1.06;
+          ttsAudioEl.playbackRate = 1.04;
           ttsAudioEl.volume = 1.0;
-          ttsAudioEl.play().catch(() => {});
+          const p = ttsAudioEl.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
         } catch (_) {}
       }
+
+      // Unlock audio element & audio context cleanly on first user tap (Telegram Android WebView fix)
+      function unlockVoiceOnGesture() {
+        if (voiceUnlocked) return;
+        voiceUnlocked = true;
+        ensureAudioCtx();
+        try {
+          if (typeof window.speechSynthesis !== "undefined" && window.speechSynthesis.getVoices) {
+            window.speechSynthesis.getVoices();
+          }
+        } catch (_) {}
+      }
+      document.addEventListener("pointerdown", unlockVoiceOnGesture, { once: true, passive: true });
+      document.addEventListener("touchstart", unlockVoiceOnGesture, { once: true, passive: true });
 
       function updateVoiceBtn() {
         const b = document.getElementById("voiceToggleBtn");
         if (!b) return;
-        b.textContent = voiceEnabled ? "🔊" : "🔇";
+        b.innerHTML = voiceEnabled
+          ? '<svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="#38bdf8"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/></svg>'
+          : '<svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="#64748b"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round"/></svg>';
         b.classList.toggle("muted", !voiceEnabled);
         b.title = voiceEnabled ? "Voice ON (tap to mute)" : "Voice OFF (tap to enable)";
       }
@@ -10137,36 +10651,47 @@ function toggleDrawer(show) {
         else if (low.includes("ready") || low.includes("assigned") || low.includes("generated") || low.includes("received")) softChime("ok");
         else softChime("tap");
 
+        const tl = detectTtsLang(msg);
         const hasSynth = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+        // For non-English or when SpeechSynthesis has no voices, play online TTS synchronously inside gesture!
         if (!hasSynth) { playOnlineTts(msg); return; }
 
-        try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (_) {}
-
-        clearTimeout(speakTimer);
-        speakTimer = setTimeout(() => {
-          try {
-            const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
-            if (!voices.length) {
-              playOnlineTts(msg);
-              return;
-            }
-            const u = new SpeechSynthesisUtterance(msg);
-            const sweet = pickSweetVoice(voices);
-            if (sweet) u.voice = sweet;
-            u.lang = (sweet && sweet.lang) || "en-US";
-            // Sweet, light, higher-pitched voice profile
-            u.pitch = 1.24;
-            u.rate = 0.99;
-            u.volume = 1.0;
-            u.onerror = function () { playOnlineTts(msg); };
-            window.speechSynthesis.cancel();
-            setTimeout(() => {
-              try { window.speechSynthesis.speak(u); } catch (_) { playOnlineTts(msg); }
-            }, 45);
-          } catch (_) {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+          const hasMatchingVoice = tl === "en"
+            ? voices.length > 0
+            : voices.some(v => String(v.lang || "").toLowerCase().indexOf(tl) === 0);
+          if (!hasMatchingVoice) {
             playOnlineTts(msg);
+            return;
           }
-        }, 35);
+          const u = new SpeechSynthesisUtterance(msg);
+          const sweet = tl === "en" ? pickSweetVoice(voices) : voices.find(v => String(v.lang || "").toLowerCase().indexOf(tl) === 0);
+          if (sweet) u.voice = sweet;
+          u.lang = (sweet && sweet.lang) || (tl === "bn" ? "bn-BD" : tl === "hi" ? "hi-IN" : tl === "ar" ? "ar-SA" : "en-US");
+          u.pitch = tl === "en" ? 1.18 : 1.05;
+          u.rate = 0.98;
+          u.volume = 1.0;
+
+          let started = false;
+          clearTimeout(speakTimer);
+          const watchdog = setTimeout(() => {
+            if (!started) playOnlineTts(msg);
+          }, 420);
+          speakTimer = watchdog;
+          u.onstart = function () { started = true; clearTimeout(watchdog); };
+          u.onend = function () { clearTimeout(watchdog); };
+          u.onerror = function () { clearTimeout(watchdog); playOnlineTts(msg); };
+
+          // Speak directly inside user gesture (removed nested setTimeout which Telegram Android WebView drops)
+          if (window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          playOnlineTts(msg);
+        }
       };
 
       window.toggleSmsifyVoice = function () {
@@ -11061,6 +11586,155 @@ function toggleDrawer(show) {
   var _gmCurAlias = "";
   var _gmGenResults = [];
   var _tmSpokenOtps = new Set();
+  var _tmLastMsgs = [];
+  var _gmLastMsgs = [];
+  var _tmCurLinks = [];
+  var _gmMode = "dot_gmail";
+  try {
+    var _savedGmMode = localStorage.getItem("smsify_gm_mode");
+    if (_savedGmMode === "plain" || _savedGmMode === "dot_gmail" || _savedGmMode === "googlemail") _gmMode = _savedGmMode;
+  } catch(e){}
+  function _syncGmModeButtons(){
+    document.querySelectorAll(".gm-mode-btn").forEach(function(b){
+      b.classList.toggle("active", b.dataset.gmmode === _gmMode);
+    });
+  }
+  window._setGmMode = function(mode){
+    if (mode !== "plain" && mode !== "dot_gmail" && mode !== "googlemail") mode = "dot_gmail";
+    _gmMode = mode;
+    try { localStorage.setItem("smsify_gm_mode", _gmMode); } catch(e){}
+    _syncGmModeButtons();
+  };
+  setTimeout(_syncGmModeButtons, 120);
+  window._openVerifyLink = function(url){
+    var u = String(url || "").trim();
+    if (!/^https?:\/\//i.test(u)) return;
+    try {
+      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === "function") {
+        window.Telegram.WebApp.openLink(u);
+        return;
+      }
+    } catch(e){}
+    try { window.open(u, "_blank", "noopener,noreferrer"); } catch(e){}
+  };
+  window._openVerifyLinkByIdx = function(i){
+    var u = _tmCurLinks[i];
+    if (u) window._openVerifyLink(u);
+  };
+  function _extractMailLinks(rawHtml, rawText){
+    var bad = [".png",".jpg",".jpeg",".gif",".svg",".webp",".ico",".css",".js","w3.org/","schema.org/","fonts.googleapis.com","fonts.gstatic.com","unsubscribe","optout","opt-out","privacy-policy","privacy_policy","terms-of-service","facebook.com/tr","google-analytics.com","pixel."];
+    var good = ["verify","confirm","activate","validate","token=","auth","magic","signin","sign-in","login","reset","code=","email_confirmation","verify-email","verifyemail","click","redirect","action","account","otp","pass","invite"];
+    var cands = [];
+    if (rawHtml) {
+      var hs = String(rawHtml);
+      var hr = /href\s*=\s*["'](https?:\/\/[^"'\s>]+)["']/gi, hm;
+      while ((hm = hr.exec(hs)) !== null) cands.push(hm[1].replace(/&amp;/g, "&"));
+    }
+    if (rawText) {
+      var ts = String(rawText);
+      var tr = /https?:\/\/[^\s<>"'\)\]]+/gi, tm;
+      while ((tm = tr.exec(ts)) !== null) cands.push(tm[0].replace(/[.,;:!?)]+$/,"").replace(/&amp;/g, "&"));
+    }
+    var seen = new Set(), scored = [];
+    cands.forEach(function(u){
+      u = String(u || "").trim();
+      if (u.length < 12 || u.length > 900 || seen.has(u)) return;
+      var ul = u.toLowerCase();
+      if (bad.some(function(b){ return ul.indexOf(b) !== -1; })) return;
+      seen.add(u);
+      var sc = good.reduce(function(a, kw){ return a + (ul.indexOf(kw) !== -1 ? 1 : 0); }, 0);
+      scored.push({ sc: sc, u: u });
+    });
+    scored.sort(function(a, b){ return (b.sc - a.sc) || (a.u.length - b.u.length); });
+    return scored.slice(0, 6).map(function(x){ return x.u; });
+  }
+  function _linkifyEscHtml(txt){
+    return escHtml(txt || "").replace(/(https?:\/\/[^\s<>"'\)\]]+)/gi, function(m){
+      var clean = m.replace(/&amp;/g, "&").replace(/[.,;:!?)]+$/,"");
+      var safeIdx = _tmCurLinks.indexOf(clean);
+      if (safeIdx === -1) { safeIdx = _tmCurLinks.length; _tmCurLinks.push(clean); }
+      return '<a href="javascript:void(0)" class="tm-inline-link" onclick="window._openVerifyLinkByIdx(' + safeIdx + ')">' + m + '</a>';
+    });
+  }
+  function showTmReader(from, subj, bodyText, otp, links){
+    var rb = document.getElementById("tmReaderBox");
+    if (!rb) return;
+    rb.classList.remove("hidden");
+    var merged = [];
+    var seenL = new Set();
+    (Array.isArray(links) ? links : []).concat(_extractMailLinks("", bodyText || "")).forEach(function(u){
+      u = String(u || "").trim();
+      if (/^https?:\/\//i.test(u) && !seenL.has(u) && merged.length < 6) { seenL.add(u); merged.push(u); }
+    });
+    _tmCurLinks = merged.slice();
+    var otpBtn = otp ? ('<button type="button" class="btn" style="width:100%;margin:6px 0 6px;padding:7px;font-size:11.5px;font-weight:900;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + otp + '\');if(typeof showToast===\'function\')showToast(\'OTP Copied: ' + otp + '\');">COPY OTP: ' + otp + '</button>') : '';
+    var linksHtml = "";
+    if (_tmCurLinks.length) {
+      linksHtml = '<div style="margin:6px 0 8px;">'
+        + '<div style="font-size:9.5px;font-weight:900;color:#6ee7b7;margin-bottom:3px;letter-spacing:0.3px;">VERIFICATION &amp; ACTION LINKS (' + _tmCurLinks.length + ')</div>'
+        + _tmCurLinks.map(function(u, i){
+            var host = u;
+            try { host = (new URL(u)).hostname.replace(/^www\./, ""); } catch(e){}
+            var lbl = (i === 0) ? "OPEN &amp; VERIFY" : ("OPEN LINK #" + (i + 1));
+            return '<button type="button" class="tm-vlink-btn' + (i === 0 ? ' primary' : '') + '" onclick="window._openVerifyLinkByIdx(' + i + ')">'
+              + '<span>' + lbl + '</span>'
+              + '<span class="tm-vlink-sub">' + escHtml(host) + ' &#8599;</span>'
+              + '</button>';
+          }).join("")
+        + '</div>';
+    }
+    var linkedBody = _linkifyEscHtml(bodyText || "(Empty message)");
+    rb.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">'
+      + '<span style="font-size:10px;font-weight:800;color:#7dd3fc;">' + escHtml(from || "Sender") + '</span>'
+      + '<button type="button" class="copy-btn" style="padding:2px 7px;font-size:9.5px;" onclick="document.getElementById(\'tmReaderBox\').classList.add(\'hidden\')">Close</button></div>'
+      + '<div style="font-size:12.5px;font-weight:900;color:#fff;margin-bottom:4px;">' + escHtml(subj || "(No Subject)") + '</div>'
+      + otpBtn
+      + linksHtml
+      + '<div style="white-space:pre-wrap;color:#cbd5e1;font-size:11px;word-break:break-word;">' + linkedBody + '</div>';
+  }
+  window._openTmEmail = async function(idx){
+    var m = _tmLastMsgs[idx];
+    if (!m) return;
+    if (_tmCur.api === "guerrilla") {
+      showTmReader(m.mail_from, m.mail_subject, "Loading full message...", extractOtp((m.mail_subject || "") + " " + (m.mail_excerpt || "")), []);
+      try {
+        var r = await fetch("https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=" + encodeURIComponent(m.mail_id) + "&sid_token=" + encodeURIComponent(_tmCur.token));
+        var d = await r.json();
+        var rawH = (d && d.mail_body) || m.mail_excerpt || "";
+        var body = cleanExcerpt(rawH);
+        var otp = extractOtp((d && d.mail_subject || "") + " " + body);
+        var links = _extractMailLinks(rawH, body);
+        showTmReader(d.mail_from || m.mail_from, d.mail_subject || m.mail_subject, body, otp, links);
+      } catch(e){
+        var ex = cleanExcerpt(m.mail_excerpt || "");
+        showTmReader(m.mail_from, m.mail_subject, ex, extractOtp(ex), _extractMailLinks(m.mail_excerpt || "", ex));
+      }
+      return;
+    }
+    showTmReader((m.from && (m.from.name || m.from.address)) || "Sender", m.subject, "Loading full message...", extractOtp((m.subject || "") + " " + (m.intro || "")), []);
+    try {
+      var mr = await fetch(_tmCur.api + "/messages/" + encodeURIComponent(m.id), { headers: { Authorization: "Bearer " + _tmCur.token } });
+      var md = await mr.json();
+      var rawH2 = Array.isArray(md && md.html) ? md.html.join(" ") : ((md && md.html) || "");
+      var txt = (md && (md.text || cleanExcerpt(rawH2))) || m.intro || "";
+      var otp2 = extractOtp((md && md.subject || "") + " " + txt);
+      var links2 = _extractMailLinks(rawH2, txt);
+      showTmReader((md && md.from && (md.from.name || md.from.address)) || "Sender", (md && md.subject) || m.subject, txt, otp2, links2);
+    } catch(e){
+      showTmReader((m.from && m.from.address) || "Sender", m.subject, m.intro || "", extractOtp(m.intro || ""), _extractMailLinks("", m.intro || ""));
+    }
+  };
+  window._openGmEmail = function(idx){
+    var m = _gmLastMsgs[idx];
+    if (!m) return;
+    var txt = String(m.body || m.snippet || "");
+    var otp = m.otp || extractOtp((m.subject || "") + " " + txt);
+    var links = Array.isArray(m.links) ? m.links : _extractMailLinks("", txt);
+    showTmReader(m.from, m.subject, txt, otp, links);
+    var rb = document.getElementById("tmReaderBox");
+    var gp = document.getElementById("tmPaneGmailLive");
+    if (rb && gp) gp.prepend(rb);
+  };
   function _announceMailOtp(otp, sourceType){
     if (!otp) return;
     var key = String(sourceType || "mail") + ":" + String(otp);
@@ -11103,6 +11777,12 @@ function toggleDrawer(show) {
     document.getElementById("tmPaneInstant").classList.toggle("hidden", tab !== "instant");
     document.getElementById("tmPaneGmailLive").classList.toggle("hidden", tab !== "gmail_live");
     document.getElementById("tmPaneGmailGen").classList.toggle("hidden", tab !== "gmail_gen");
+    var _rb = document.getElementById("tmReaderBox");
+    if (_rb) {
+      _rb.classList.add("hidden");
+      var _il = document.getElementById("tmInboxList");
+      if (tab === "instant" && _il && _il.parentNode) _il.parentNode.insertBefore(_rb, _il);
+    }
     if (tab === "gmail_live" && !_gmCurAlias) {
       try {
         var savedGm = localStorage.getItem("smsify_gm_alias");
@@ -11113,6 +11793,8 @@ function toggleDrawer(show) {
 
   function cleanExcerpt(s){
     return String(s || "")
+      .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<[^>]*>/g, " ")
       .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
       .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ")
@@ -11132,9 +11814,9 @@ function toggleDrawer(show) {
   }
 
   var GM_DOMAINS = [
-    "guerrillamail.com", "guerrillamail.org", "guerrillamail.net",
-    "sharklasers.com", "grr.la", "guerrillamailblock.com",
-    "guerrillamail.biz", "guerrillamail.de", "pokemail.net", "spam4.me"
+    "sharklasers.com", "grr.la", "pokemail.net", "spam4.me",
+    "guerrillamail.de", "guerrillamail.biz", "guerrillamail.net",
+    "guerrillamail.org", "guerrillamailblock.com", "guerrillamail.com"
   ];
   async function loadTmDomains(){
     var sel = document.getElementById("tmDomainSelect");
@@ -11152,6 +11834,13 @@ function toggleDrawer(show) {
       } catch(e){}
     }
     GM_DOMAINS.forEach(function(dm){ all.push({ api: "guerrilla", domain: dm }); });
+    var _seenDom = new Set();
+    all = all.filter(function(x){
+      var k = String(x.domain || "").toLowerCase();
+      if (!k || _seenDom.has(k)) return false;
+      _seenDom.add(k);
+      return true;
+    });
     if (all.length) {
       var prevVal = sel.value || "";
       sel.innerHTML = all.map(function(x){
@@ -11255,12 +11944,13 @@ function toggleDrawer(show) {
           list.innerHTML = '<div class="tm-msg-card" style="text-align:center;">Waiting for incoming OTP / mail...</div>';
           return;
         }
-        list.innerHTML = gmsgs.slice(0, 8).map(function(m){
+        _tmLastMsgs = gmsgs.slice(0, 12);
+        list.innerHTML = _tmLastMsgs.map(function(m, idx){
           var subj = m.mail_subject || "(No Subject)";
           var intro = cleanExcerpt(m.mail_excerpt || "");
           var otp = extractOtp(subj + " " + intro);
           if (otp) _announceMailOtp(otp, "mail");
-          return '<div class="tm-msg-card"><div style="font-size:10px;color:#7dd3fc;font-weight:800;">' + escHtml(m.mail_from || "Sender") + '</div><div style="font-size:12px;color:#fff;font-weight:900;margin:2px 0;">' + escHtml(subj) + '</div><div style="font-size:11px;color:#cbd5e1;">' + escHtml(intro.slice(0, 140)) + '</div>' + (otp ? ('<div class="tm-otp-pill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + otp + '\');if(typeof showToast===\'function\')showToast(\'OTP Copied: ' + otp + '\');">OTP: ' + otp + ' · COPY</div>') : '') + '</div>';
+          return '<div class="tm-msg-card" onclick="window._openTmEmail(' + idx + ')"><div style="display:flex;justify-content:space-between;font-size:10px;color:#7dd3fc;font-weight:800;"><span>' + escHtml(m.mail_from || "Sender") + '</span><span style="color:#94a3b8;">Tap to open</span></div><div style="font-size:12px;color:#fff;font-weight:900;margin:2px 0;">' + escHtml(subj) + '</div><div style="font-size:11px;color:#cbd5e1;">' + escHtml(intro.slice(0, 140)) + '</div>' + (otp ? ('<div class="tm-otp-pill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + otp + '\');if(typeof showToast===\'function\')showToast(\'OTP Copied: ' + otp + '\');">OTP: ' + otp + ' · COPY</div>') : '') + '</div>';
         }).join("");
         return;
       }
@@ -11269,20 +11959,21 @@ function toggleDrawer(show) {
       if (!r.ok) return;
       var d = await r.json();
       var msgs = d["hydra:member"] || [];
+      _tmLastMsgs = msgs.slice(0, 12);
       if (cnt) cnt.textContent = msgs.length + " MAILS";
       if (!msgs.length) {
         list.innerHTML = '<div class="tm-msg-card" style="text-align:center;">Waiting for incoming OTP / mail...</div>';
         return;
       }
       var html = "";
-      for (var i = 0; i < Math.min(msgs.length, 8); i++) {
-        var m = msgs[i];
+      for (var i = 0; i < _tmLastMsgs.length; i++) {
+        var m = _tmLastMsgs[i];
         var subj = m.subject || "(No Subject)";
         var intro = m.intro || "";
         var frm = (m.from && (m.from.name || m.from.address)) || "Sender";
         var otp = extractOtp(subj + " " + intro);
         if (otp) _announceMailOtp(otp, "mail");
-        html += '<div class="tm-msg-card">' +
+        html += '<div class="tm-msg-card" onclick="window._openTmEmail(' + i + ')">' +
           '<div style="font-size:10px;color:#7dd3fc;font-weight:800;">' + escHtml(frm) + '</div>' +
           '<div style="font-size:12px;color:#fff;font-weight:900;margin:2px 0;">' + escHtml(subj) + '</div>' +
           '<div style="font-size:11px;color:#cbd5e1;">' + escHtml(intro.slice(0, 140)) + '</div>' +
@@ -11323,7 +12014,15 @@ function toggleDrawer(show) {
     var disp = document.getElementById("gmLiveAddr");
     if (disp) disp.textContent = "Generating Gmail alias...";
     try {
-      var r = await fetch(getApiBase() + "/api/gmail_alias_new", { method: "GET", mode: "cors" });
+      var _excl = [];
+      try {
+        _excl = JSON.parse(localStorage.getItem("smsify_gm_seen_aliases") || "[]");
+        if (!Array.isArray(_excl)) _excl = [];
+      } catch(e){ _excl = []; }
+      var _exclParam = _excl.slice(-30).join(",");
+      var _gmUrl = getApiBase() + "/api/gmail_alias_new?mode=" + encodeURIComponent(_gmMode || "dot_gmail")
+        + (_exclParam ? ("&exclude=" + encodeURIComponent(_exclParam)) : "");
+      var r = await fetch(_gmUrl, { method: "GET", mode: "cors" });
       var d = await r.json();
       if (!d.ok) {
         if (disp) disp.textContent = "Not configured yet";
@@ -11331,7 +12030,14 @@ function toggleDrawer(show) {
         return;
       }
       _gmCurAlias = d.email;
-      try { localStorage.setItem("smsify_gm_alias", _gmCurAlias); } catch(e){}
+      try {
+        localStorage.setItem("smsify_gm_alias", _gmCurAlias);
+        if (_gmMode !== "plain" && _gmCurAlias) {
+          _excl.push(String(_gmCurAlias).toLowerCase());
+          if (_excl.length > 100) _excl = _excl.slice(-100);
+          localStorage.setItem("smsify_gm_seen_aliases", JSON.stringify(_excl));
+        }
+      } catch(e){}
       if (disp) disp.textContent = _gmCurAlias;
       window.refreshGmLiveInbox();
     } catch(e){
@@ -11351,17 +12057,19 @@ function toggleDrawer(show) {
         return;
       }
       var msgs = d.messages || [];
+      _gmLastMsgs = msgs.slice(0, 12);
       if (!msgs.length) {
         box.innerHTML = '<div class="tm-msg-card" style="text-align:center;">No OTP yet for ' + escHtml(_gmCurAlias) + '.</div>';
         return;
       }
-      box.innerHTML = msgs.map(function(m){
+      box.innerHTML = _gmLastMsgs.map(function(m, idx){
         if (m.otp) _announceMailOtp(m.otp, "gmail");
-        return '<div class="tm-msg-card">' +
+        return '<div class="tm-msg-card" onclick="window._openGmEmail(' + idx + ')">' +
           '<div style="font-size:10px;color:#7dd3fc;font-weight:800;">' + escHtml(m.from) + '</div>' +
           '<div style="font-size:12px;color:#fff;font-weight:900;margin:2px 0;">' + escHtml(m.subject) + '</div>' +
           '<div style="font-size:11px;color:#cbd5e1;">' + escHtml(String(m.snippet || "").slice(0, 160)) + '</div>' +
-          (m.otp ? ('<div class="tm-otp-pill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + m.otp + '\');if(typeof showToast===\'function\')showToast(\'OTP Copied: ' + m.otp + '\');">OTP: ' + m.otp + ' · COPY</div>') : '') +
+          (m.otp ? ('<div class="tm-otp-pill" onclick="event.stopPropagation();navigator.clipboard&&navigator.clipboard.writeText(\'' + m.otp + '\');if(typeof showToast===\'function\')showToast(\'OTP Copied: ' + m.otp + '\');">OTP: ' + m.otp + ' · COPY</div>') : '') +
+          ((Array.isArray(m.links) && m.links.length) ? ('<div class="tm-otp-pill" style="margin-left:5px;background:linear-gradient(135deg,#059669,#0284c7);color:#fff;" onclick="event.stopPropagation();window._openVerifyLink(' + JSON.stringify(m.links[0]).replace(/"/g, '&quot;') + ');">VERIFY LINK &#8599;</div>') : '') +
         '</div>';
       }).join("");
     } catch(e){
