@@ -3306,7 +3306,27 @@
       -webkit-user-select: text;
       user-select: text;
     }
-  </style>
+  
+  /* === Banned User Full Isolation === */
+  body.is-banned .topbar,
+  body.is-banned #bottomNav,
+  body.is-banned #scrollTopBtn,
+  body.is-banned #drawer,
+  body.is-banned #drawerBackdrop,
+  body.is-banned #topBalPill,
+  body.is-banned #langTopBtn,
+  body.is-banned #topLiveOtpBtn,
+  body.is-banned #voiceToggleBtn,
+  body.is-banned #notifBellBtn,
+  body.is-banned #userSupportTopBtn { display: none !important; }
+  body.is-banned #bannedGate {
+    padding-top: 24px !important;
+    min-height: 92vh !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+</style>
 </head>
 <body>
   <!-- TOPBAR -->
@@ -5655,6 +5675,9 @@ function toggleDrawer(show) {
       const isBanned = Boolean(userDoc && userDoc.banned) && !isAdm;
       const banGate = document.getElementById("bannedGate");
       if (banGate) banGate.classList.toggle("hidden", !isBanned);
+      document.body.classList.toggle("is-banned", isBanned);
+      const _tbAll = document.querySelector(".topbar");
+      if (_tbAll) _tbAll.classList.toggle("hidden", isBanned);
       if (isBanned) {
         const _bn = document.getElementById("banGateName"); if (_bn) _bn.textContent = FULL_NAME;
         const _bi = document.getElementById("banGateId"); if (_bi) _bi.textContent = UID;
