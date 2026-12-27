@@ -7289,7 +7289,7 @@ function toggleDrawer(show) {
         snap.forEach(d => allUsers.push(Object.assign({ id: d.id }, d.data())));
         renderAdminAll();
       });
-      db.collection("withdrawals").onSnapshot(snap => {
+      db.collection("withdrawals").limit(100).onSnapshot(snap => {
         allWithdrawals = [];
         snap.forEach(d => allWithdrawals.push(Object.assign({ id: d.id }, d.data())));
         renderAdminWithdraws();
@@ -7351,12 +7351,12 @@ function toggleDrawer(show) {
         userWithdrawals = merged;
         renderWithdrawals();
       }
-      db.collection("withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
+      db.collection("withdrawals").where("user_id", "==", UID).limit(30).onSnapshot(snap => {
         _botWdList = [];
         snap.forEach(d => _botWdList.push(Object.assign({ id: d.id }, d.data())));
         _mergeUserWds();
       });
-      db.collection("miniapp_withdrawals").where("user_id", "==", UID).onSnapshot(snap => {
+      db.collection("miniapp_withdrawals").where("user_id", "==", UID).limit(30).onSnapshot(snap => {
         _maWdList = [];
         snap.forEach(d => _maWdList.push(Object.assign({ id: d.id }, d.data())));
         _mergeUserWds();
@@ -9763,16 +9763,42 @@ function toggleDrawer(show) {
       const btn = document.querySelector('#atab-upload button[onclick="uploadBatchFromAdmin()"]');
       if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading & Syncing..."; }
       try {
-        const ref = await pushAdminAction({ type: "add_batch", name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate });
+        const _withTimeout = (p, ms, label) => Promise.race([
+          p,
+          new Promise((_, rej) => setTimeout(() => rej(new Error(label || "Timeout")), ms))
+        ]);
+        let _apiUploaded = false;
+        try {
+          const _upRes = await _withTimeout(
+            fetch(`${getDirectApiBaseUrl()}/api/admin_upload_batch`, {
+              method: "POST",
+              headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") })
+            }),
+            15000,
+            "Direct API timeout"
+          );
+          const _upData = await _upRes.json().catch(() => null);
+          if (_upData && _upData.status === "done") {
+            _apiUploaded = true;
+          }
+        } catch (_) {
+          _apiUploaded = false;
+        }
+        const ref = _apiUploaded ? null : await _withTimeout(
+          pushAdminAction({ type: "add_batch", name: rName, service: svcName, target: uploadBatchTarget, filename: f.name, numbers: nums, rate }),
+          12000,
+          "Firebase quota full (429) — upload .txt directly in Telegram Bot instead."
+        );
         liveDoc.stock_batches = Array.isArray(liveDoc.stock_batches) ? liveDoc.stock_batches : [];
         liveDoc.stock_batches.unshift({ name: rName, country: rName, service: svcName, target: uploadBatchTarget, filename: f.name, count: nums.length, rate: rate });
         renderAdminUpload();
         renderGetNumberTab();
-        const priceAction = await _autoSaveBatchToPriceList(rName, rateUsd, nums).catch(() => "skip");
+        const priceAction = await _withTimeout(_autoSaveBatchToPriceList(rName, rateUsd, nums), 8000, "skip").catch(() => "skip");
         document.getElementById("batchRangeName").value = ""; document.getElementById("batchFileInput").value = "";
         document.getElementById("filePreviewCount").classList.add("hidden");
-        let synced = false;
-        if (ref && ref.onSnapshot) {
+        let synced = _apiUploaded;
+        if (!_apiUploaded && ref && ref.onSnapshot) {
           synced = await new Promise(resolve => {
             let done = false;
             const finish = (ok) => {
@@ -9782,7 +9808,7 @@ function toggleDrawer(show) {
               try { unsub(); } catch (_) {}
               resolve(ok);
             };
-            const tm = setTimeout(() => finish(false), 70000);
+            const tm = setTimeout(() => finish(false), 15000);
             const unsub = ref.onSnapshot(
               snap => {
                 if (snap && snap.exists && snap.data().processed === true) finish(true);
@@ -9821,8 +9847,33 @@ function toggleDrawer(show) {
         liveDoc.stock_batches = (liveDoc.stock_batches || []).filter(b => b.name !== name);
         renderAdminUpload();
         renderGetNumberTab();
-        await pushAdminAction({ type: "delete_batch", name });
-        showToast("🗑️ Batch deleted permanently");
+        let _apiDeleted = false;
+        let _delStats = null;
+        try {
+          const _delRes = await Promise.race([
+            fetch(`${getDirectApiBaseUrl()}/api/admin_delete_batch`, {
+              method: "POST",
+              headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ name, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") })
+            }),
+            new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))
+          ]);
+          const _delData = await _delRes.json().catch(() => null);
+          if (_delData && _delData.status === "done") {
+            _apiDeleted = true;
+            _delStats = _delData;
+          }
+        } catch (_) {
+          _apiDeleted = false;
+        }
+        if (!_apiDeleted) {
+          await pushAdminAction({ type: "delete_batch", name });
+        }
+        if (_delStats) {
+          showToast(`🗑️ Deleted (${_delStats.deleted_unused || 0} unused + ${_delStats.purged_users || 0} users cleared)`);
+        } else {
+          showToast("🗑️ Batch deleted permanently");
+        }
       } catch (e) {
         showToast("Delete failed: " + (e && e.message ? e.message : "Try again"));
       } finally {
@@ -13152,7 +13203,7 @@ function toggleDrawer(show) {
       function attachNotifListener() {
         if (notifUnsub || typeof db === "undefined" || !db) return;
         try {
-          notifUnsub = db.collection(NOTIF_COLL).orderBy("created_at", "desc").limit(50).onSnapshot(snap => {
+          notifUnsub = db.collection(NOTIF_COLL).orderBy("created_at", "desc").limit(30).onSnapshot(snap => {
             const list = [];
             snap.forEach(doc => {
               const d = doc.data() || {};
