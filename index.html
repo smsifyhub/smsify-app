@@ -4989,6 +4989,35 @@
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
   }
+
+  /* === smsify-notif-cards-fix-v52: Prevent Flex Squishing + Clean Vertical Scroll === */
+  #notifListBody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 2px 2px 6px 0 !important;
+  }
+  #notifCenterModal .ab-notif-card,
+  .ab-notif-card {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    height: auto !important;
+    min-height: auto !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  #notifCenterModal .nf-head-row,
+  #notifCenterModal .nf-kv-row,
+  #notifCenterModal .ab-notif-body,
+  #notifCenterModal .nf-time-row {
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
 </style>
 </head>
 <body>
@@ -9112,11 +9141,12 @@ function toggleDrawer(show) {
     // ================= ADMIN CONSOLE LOGIC =================
     async function pushAdminAction(payload) {
       if (!db) return null;
+      let _notifSent = false;
       try {
         if (payload && typeof window.smsifyAutoNotif === "function") {
           const _pt = String(payload.type || "");
           if (_pt === "add_batch" && payload.name && Array.isArray(payload.numbers) && payload.numbers.length) {
-            window.smsifyAutoNotif(
+            (_notifSent = true, window.smsifyAutoNotif)(
               "stock",
               "NEW STOCK ADDED",
               "SERVICE: " + String(payload.service || "WhatsApp")
@@ -9127,7 +9157,7 @@ function toggleDrawer(show) {
           } else if (_pt === "save_withdraw_settings" && typeof payload.withdraw_on === "boolean") {
             const _prevWd = (typeof liveDoc !== "undefined" && liveDoc && typeof liveDoc.withdraw_on === "boolean") ? liveDoc.withdraw_on : null;
             if (_prevWd === null || _prevWd !== payload.withdraw_on) {
-              window.smsifyAutoNotif(
+              (_notifSent = true, window.smsifyAutoNotif)(
                 payload.withdraw_on ? "withdraw_open" : "withdraw_closed",
                 payload.withdraw_on ? "WITHDRAW OPEN" : "WITHDRAW CLOSED",
                 payload.withdraw_on
@@ -9136,15 +9166,15 @@ function toggleDrawer(show) {
               );
             }
           } else if (_pt === "save_gateway_prices" && Array.isArray(payload.prices)) {
-            window.smsifyAutoNotif("price", "PRICE UPDATED", "GATEWAY PRICE LIST UPDATED (" + payload.prices.length + " SERVICES)");
+            (_notifSent = true, window.smsifyAutoNotif)("price", "PRICE UPDATED", "GATEWAY PRICE LIST UPDATED (" + payload.prices.length + " SERVICES)");
           } else if (_pt === "set_notice" && String(payload.notice || "").trim()) {
-            window.smsifyAutoNotif("update", "ANNOUNCEMENT", String(payload.notice).trim());
+            (_notifSent = true, window.smsifyAutoNotif)("update", "ANNOUNCEMENT", String(payload.notice).trim());
           } else if (_pt === "broadcast_all" && String(payload.text || "").trim()) {
-            window.smsifyAutoNotif("update", "BROADCAST ANNOUNCEMENT", String(payload.text).trim());
+            (_notifSent = true, window.smsifyAutoNotif)("update", "BROADCAST ANNOUNCEMENT", String(payload.text).trim());
           }
         }
       } catch (_) {}
-      return await db.collection("miniapp_admin_actions").add(Object.assign({ processed: false, created_at: Date.now() }, payload));
+      return await db.collection("miniapp_admin_actions").add(Object.assign({ processed: false, created_at: Date.now(), notif_pushed: _notifSent }, payload));
     }
 
     function renderAdminAll() {
@@ -12977,7 +13007,23 @@ function toggleDrawer(show) {
         const map = {};
         remoteItems.forEach(it => { if (it && it.id) map[it.id] = it; });
         localItems.forEach(it => { if (it && it.id && !map[it.id]) map[it.id] = it; });
-        return Object.values(map).sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0)).slice(0, 60);
+        const sorted = Object.values(map).sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+        const out = [];
+        const seenContent = [];
+        for (let i = 0; i < sorted.length; i++) {
+          const it = sorted[i];
+          const ts = Number(it.created_at || 0);
+          const normKey = (String(it.type || "update").toLowerCase() + "|"
+            + String(it.title || "").trim().toUpperCase() + "|"
+            + String(it.body || "").replace(/\s+/g, " ").trim().toLowerCase());
+          const isDup = seenContent.some(s => s.key === normKey && Math.abs(s.ts - ts) < 300000);
+          if (!isDup) {
+            seenContent.push({ key: normKey, ts });
+            out.push(it);
+          }
+          if (out.length >= 60) break;
+        }
+        return out;
       }
       function updateBadge() {
         const badge = document.getElementById("notifUnreadBadge");
@@ -13069,7 +13115,7 @@ function toggleDrawer(show) {
         const _ttl = String(title || "UPDATE").toUpperCase();
         const _bd = String(body || "").trim();
         const _minBucket = Math.floor(Date.now() / 60000);
-        const _slug = (_ttl + "_" + _bd.slice(0, 48)).replace(/[^a-zA-Z0-9]+/g, "_").toLowerCase().slice(0, 48);
+        const _slug = (_ttl + "_" + _bd.slice(0, 48)).replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").toLowerCase().slice(0, 48);
         pushAutoNotif({
           id: _t + "_" + _minBucket + "_" + _slug,
           type: _t,
