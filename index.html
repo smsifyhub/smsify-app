@@ -4959,12 +4959,12 @@
   }
   /* Fix LIVE ticker starting completely offscreen (100% -> 15% so text is immediately visible) */
   @keyframes annScrollLoop {
-    0%   { transform: translate3d(18%, 0, 0); }
+    0%   { transform: translate3d(100%, 0, 0); }
     100% { transform: translate3d(-100%, 0, 0); }
   }
   .ann-marquee, [style*="annScrollLoop"] {
     animation-name: annScrollLoop !important;
-    animation-duration: 20s !important;
+    animation-duration: 12s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
     will-change: transform !important;
@@ -5017,6 +5017,26 @@
   #notifCenterModal .nf-time-row {
     word-break: break-word !important;
     white-space: normal !important;
+  }
+
+  /* === smsify-hide-topbar-on-gate-v53: Hide Topbar & BottomNav on Access/Ban Gate === */
+  .topbar.hidden,
+  #bottomNav.hidden,
+  body.smsify-gate-open .topbar,
+  body.smsify-gate-open #bottomNav,
+  body:has(#accessGate:not(.hidden)) .topbar,
+  body:has(#bannedGate:not(.hidden)) .topbar,
+  body:has(#accessGate:not(.hidden)) #bottomNav,
+  body:has(#bannedGate:not(.hidden)) #bottomNav {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  body.smsify-gate-open,
+  body:has(#accessGate:not(.hidden)),
+  body:has(#bannedGate:not(.hidden)) {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
   }
 </style>
 </head>
@@ -7364,6 +7384,7 @@ function toggleDrawer(show) {
         const _bnWait = document.getElementById("bottomNav"); if (_bnWait) _bnWait.classList.add("hidden");
         const _bgWait = document.getElementById("bannedGate"); if (_bgWait) _bgWait.classList.add("hidden");
         const _agWait = document.getElementById("accessGate"); if (_agWait) _agWait.classList.add("hidden");
+        document.body.classList.add("smsify-gate-open");
         return;
       }
       const banGate = document.getElementById("bannedGate");
@@ -7412,6 +7433,7 @@ function toggleDrawer(show) {
       const approved = _bothLoaded ? _rawApproved : (_cachedApproved || isAdm);
 
       document.getElementById("accessGate").classList.toggle("hidden", !_bothLoaded || approved);
+      document.body.classList.toggle("smsify-gate-open", !approved || document.getElementById("bannedGate") && !document.getElementById("bannedGate").classList.contains("hidden"));
       if (appMode === "user") {
         document.getElementById("mainApp").classList.toggle("hidden", !approved);
         document.getElementById("bottomNav").classList.toggle("hidden", !approved);
