@@ -9112,6 +9112,38 @@ function toggleDrawer(show) {
     // ================= ADMIN CONSOLE LOGIC =================
     async function pushAdminAction(payload) {
       if (!db) return null;
+      try {
+        if (payload && typeof window.smsifyAutoNotif === "function") {
+          const _pt = String(payload.type || "");
+          if (_pt === "add_batch" && payload.name && Array.isArray(payload.numbers) && payload.numbers.length) {
+            window.smsifyAutoNotif(
+              "stock",
+              "NEW STOCK ADDED",
+              "SERVICE: " + String(payload.service || "WhatsApp")
+                + "\nCOUNTRY: " + String(payload.name)
+                + "\nADDED: " + payload.numbers.length + " NUMBERS"
+                + "\nTARGET: " + String(payload.target || "both").toUpperCase()
+            );
+          } else if (_pt === "save_withdraw_settings" && typeof payload.withdraw_on === "boolean") {
+            const _prevWd = (typeof liveDoc !== "undefined" && liveDoc && typeof liveDoc.withdraw_on === "boolean") ? liveDoc.withdraw_on : null;
+            if (_prevWd === null || _prevWd !== payload.withdraw_on) {
+              window.smsifyAutoNotif(
+                payload.withdraw_on ? "withdraw_open" : "withdraw_closed",
+                payload.withdraw_on ? "WITHDRAW OPEN" : "WITHDRAW CLOSED",
+                payload.withdraw_on
+                  ? "WITHDRAW OPTION IS NOW OPEN! YOU CAN SUBMIT YOUR WITHDRAW REQUEST NOW."
+                  : "WITHDRAW OPTION IS NOW CLOSED! DON'T WORRY, YOU CAN WITHDRAW ON THE NEXT SCHEDULE."
+              );
+            }
+          } else if (_pt === "save_gateway_prices" && Array.isArray(payload.prices)) {
+            window.smsifyAutoNotif("price", "PRICE UPDATED", "GATEWAY PRICE LIST UPDATED (" + payload.prices.length + " SERVICES)");
+          } else if (_pt === "set_notice" && String(payload.notice || "").trim()) {
+            window.smsifyAutoNotif("update", "ANNOUNCEMENT", String(payload.notice).trim());
+          } else if (_pt === "broadcast_all" && String(payload.text || "").trim()) {
+            window.smsifyAutoNotif("update", "BROADCAST ANNOUNCEMENT", String(payload.text).trim());
+          }
+        }
+      } catch (_) {}
       return await db.collection("miniapp_admin_actions").add(Object.assign({ processed: false, created_at: Date.now() }, payload));
     }
 
@@ -12830,10 +12862,11 @@ function toggleDrawer(show) {
         const now = Date.now();
         const isAdm = (typeof isAdminUser === "function") && !!isAdminUser();
 
-        const wdRaw = (typeof bc.withdraw_enabled === "boolean") ? bc.withdraw_enabled
+        const wdRaw = (typeof liveDoc.withdraw_on === "boolean") ? liveDoc.withdraw_on
+          : (typeof bc.withdraw_enabled === "boolean") ? bc.withdraw_enabled
           : (typeof bc.withdraw_open === "boolean") ? bc.withdraw_open
           : (typeof bc.wd_open === "boolean") ? bc.wd_open : null;
-        const annText = String(bc.announcement || bc.ann_text || "").trim();
+        const annText = String(liveDoc.miniapp_notice || bc.announcement || bc.ann_text || "").trim();
         const annOn = bc.announcement_enabled !== false && bc.ann_on !== false;
         const ytId = String(bc.youtube_latest_video_id || "").trim();
         const ytTitle = String(bc.youtube_latest_title || "New Video").trim();
@@ -13032,11 +13065,16 @@ function toggleDrawer(show) {
       };
       // Public hook so any Admin Console action can also record an auto notification effortlessly
       window.smsifyAutoNotif = function (type, title, body) {
+        const _t = String(type || "update").toLowerCase();
+        const _ttl = String(title || "UPDATE").toUpperCase();
+        const _bd = String(body || "").trim();
+        const _minBucket = Math.floor(Date.now() / 60000);
+        const _slug = (_ttl + "_" + _bd.slice(0, 48)).replace(/[^a-zA-Z0-9]+/g, "_").toLowerCase().slice(0, 48);
         pushAutoNotif({
-          id: type + "_" + Date.now() + "_" + Math.floor(Math.random() * 999),
-          type: type || "update",
-          title: String(title || "UPDATE").toUpperCase(),
-          body: String(body || ""),
+          id: _t + "_" + _minBucket + "_" + _slug,
+          type: _t,
+          title: _ttl,
+          body: _bd,
           created_at: Date.now()
         }, true);
       };
