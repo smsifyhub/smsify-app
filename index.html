@@ -7838,14 +7838,15 @@ function toggleDrawer(show) {
       const qty = Math.max(1, Math.min(remSelf, rawQty));
       const btn = document.getElementById("gnGenBtn");
       btn.disabled = true; btn.textContent = "⚡ Generating...";
+      const _genReqId = `gn_${UID}_${Date.now()}_${Math.floor(Math.random() * 999999)}`;
       let handledFast = false;
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 3500);
+        const tid = setTimeout(() => ctrl.abort(), 9000);
         const directRes = await fetch(`${getDirectApiBaseUrl()}/api/generate`, {
           method: "POST",
           headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") }),
+          body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty, req_id: _genReqId, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") }),
           signal: ctrl.signal
         });
         clearTimeout(tid);
@@ -7883,7 +7884,7 @@ function toggleDrawer(show) {
       }
       if (!handledFast) {
         try {
-          const ref = await db.collection("miniapp_number_requests").add({ user_id: UID, batch_id: selectedBatchId, qty, status: "pending", created_at: Date.now() });
+          const ref = await db.collection("miniapp_number_requests").add({ user_id: UID, batch_id: selectedBatchId, qty, req_id: _genReqId, status: "pending", created_at: Date.now() });
           showToast("Generating numbers...");
           const unsub = ref.onSnapshot(snap => {
             const d = snap.data() || {};
@@ -8047,14 +8048,15 @@ function toggleDrawer(show) {
         return _deliverTxtToBotFast(fname, list.join("\n"), cap, `📤 ${list.length} fresh number${list.length > 1 ? "s" : ""} sent to your Bot (.TXT)!`);
       };
 
+      const _genReqId = `gn_${UID}_${Date.now()}_${Math.floor(Math.random() * 999999)}`;
       let handledFast = false;
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 4500);
+        const tid = setTimeout(() => ctrl.abort(), 9000);
         const directRes = await fetch(`${getDirectApiBaseUrl()}/api/generate`, {
           method: "POST",
           headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") }),
+          body: JSON.stringify({ user_id: Number(UID), batch_id: selectedBatchId, qty, req_id: _genReqId, init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") }),
           signal: ctrl.signal
         });
         clearTimeout(tid);
@@ -8097,6 +8099,7 @@ function toggleDrawer(show) {
             user_id: UID,
             batch_id: selectedBatchId,
             qty,
+            req_id: _genReqId,
             status: "pending",
             created_at: Date.now()
           });
@@ -8169,7 +8172,7 @@ function toggleDrawer(show) {
     async function _fastClearNumbersApi(payload) {
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 3000);
+        const tid = setTimeout(() => ctrl.abort(), 8000);
         const res = await fetch(`${getDirectApiBaseUrl()}/api/clear_numbers`, {
           method: "POST",
           headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
