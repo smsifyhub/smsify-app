@@ -7124,16 +7124,45 @@
       liveDoc.miniapp_notice = payload.miniapp_notice;
       liveDoc.miniapp_notice_img = payload.miniapp_notice_img;
       liveDoc.miniapp_notice_on = payload.miniapp_notice_on;
+      let savedViaApi = false;
       try {
-        await db.collection("settings").doc("miniapp_live").set(payload, { merge: true });
-        if (typeof pushAdminAction === "function") {
-          await pushAdminAction({ type: "set_notice", notice: payload.miniapp_notice });
+        const base = (typeof getDirectApiBaseUrl === "function") ? getDirectApiBaseUrl() : "";
+        if (base) {
+          const ac = new AbortController();
+          const tm = setTimeout(() => ac.abort(), 12000);
+          const _initDataStr = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "";
+          const resp = await fetch(base + "/api/admin_set_announcement", {
+            method: "POST",
+            headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(Object.assign({}, annObj, { user_id: Number(UID), init_data: _initDataStr })),
+            signal: ac.signal
+          });
+          clearTimeout(tm);
+          if (resp.ok) {
+            const jr = await resp.json().catch(() => ({}));
+            if (jr && jr.status === "ok") savedViaApi = true;
+          }
         }
+      } catch (_) {}
+      try {
+        if (typeof checkAccessAndRender === "function") checkAccessAndRender();
         if (typeof renderAllUser === "function") renderAllUser();
         const _at = document.getElementById("admAnnText"); if (_at) delete _at.dataset.dirty;
+        if (!savedViaApi) {
+          await db.collection("settings").doc("miniapp_live").set(payload, { merge: true });
+          if (typeof pushAdminAction === "function") {
+            await pushAdminAction({ type: "set_notice", notice: payload.miniapp_notice, notice_img: imgVal, notice_on: admAnnOnState, announcement: annObj });
+          }
+        } else {
+          db.collection("settings").doc("miniapp_live").set(payload, { merge: true }).catch(() => {});
+        }
         showToast(admAnnOnState ? "📢 Announcement Published & Synced!" : "🔕 Announcement Hidden!");
       } catch (e) {
-        showToast("❌ Failed: " + (e.message || e));
+        if (savedViaApi) {
+          showToast(admAnnOnState ? "📢 Announcement Published (Fast API)!" : "🔕 Announcement Hidden!");
+        } else {
+          showToast("❌ Failed: " + (e.message || e));
+        }
       }
     }
     function openDiscordGroup() {
@@ -7317,7 +7346,16 @@ function toggleDrawer(show) {
       let _apiLiveBatches = null;
       db.collection("settings").doc("miniapp_live").onSnapshot(snap => {
         if (snap.exists) {
-          const nextLive = Object.assign({}, liveDoc, snap.data());
+          const fsData = snap.data() || {};
+          const nextLive = Object.assign({}, liveDoc, fsData);
+          const _curAnn = (liveDoc.miniapp_announcement && typeof liveDoc.miniapp_announcement === "object") ? liveDoc.miniapp_announcement : null;
+          const _fsAnn = (fsData.miniapp_announcement && typeof fsData.miniapp_announcement === "object") ? fsData.miniapp_announcement : null;
+          if (_curAnn && Number(_curAnn.updated_at || 0) > Number((_fsAnn && _fsAnn.updated_at) || 0)) {
+            nextLive.miniapp_announcement = _curAnn;
+            nextLive.miniapp_notice = _curAnn.on === false ? "" : String(_curAnn.text || "");
+            nextLive.miniapp_notice_img = String(_curAnn.img || "");
+            nextLive.miniapp_notice_on = _curAnn.on !== false;
+          }
           if (_apiLiveBatches && (Date.now() - _apiLiveTs) < 35000) {
             nextLive.stock_batches = _apiLiveBatches;
           }
@@ -7383,9 +7421,20 @@ function toggleDrawer(show) {
               if (typeof d.usdt_bdt_rate === "number") liveDoc.usdt_bdt_rate = d.usdt_bdt_rate;
               if (typeof d.api_system_on === "boolean") liveDoc.api_system_on = d.api_system_on;
               if (typeof d.miniapp_approval_required === "boolean") liveDoc.miniapp_approval_required = d.miniapp_approval_required;
-              if (typeof d.miniapp_notice === "string") liveDoc.miniapp_notice = d.miniapp_notice;
-              if (typeof d.miniapp_notice_on === "boolean") liveDoc.miniapp_notice_on = d.miniapp_notice_on;
-              if (typeof d.miniapp_announcement === "string") liveDoc.miniapp_announcement = d.miniapp_announcement;
+              const _apiAnnObj = (d.miniapp_announcement && typeof d.miniapp_announcement === "object") ? d.miniapp_announcement : null;
+              const _curAnnObj = (liveDoc.miniapp_announcement && typeof liveDoc.miniapp_announcement === "object") ? liveDoc.miniapp_announcement : null;
+              if (_apiAnnObj && (Number(_apiAnnObj.updated_at || 0) >= Number((_curAnnObj && _curAnnObj.updated_at) || 0))) {
+                if (typeof _apiAnnObj.text === "string" || typeof _apiAnnObj.img === "string" || typeof _apiAnnObj.on === "boolean") {
+                  liveDoc.miniapp_announcement = _apiAnnObj;
+                  liveDoc.miniapp_notice = _apiAnnObj.on === false ? "" : String(_apiAnnObj.text || "");
+                  liveDoc.miniapp_notice_img = String(_apiAnnObj.img || "");
+                  liveDoc.miniapp_notice_on = _apiAnnObj.on !== false;
+                }
+              } else if (!_curAnnObj) {
+                if (typeof d.miniapp_notice === "string" && d.miniapp_notice) liveDoc.miniapp_notice = d.miniapp_notice;
+                if (typeof d.miniapp_notice_img === "string" && d.miniapp_notice_img) liveDoc.miniapp_notice_img = d.miniapp_notice_img;
+                if (typeof d.miniapp_notice_on === "boolean" && d.miniapp_notice_on) liveDoc.miniapp_notice_on = d.miniapp_notice_on;
+              }
               if (typeof renderAdminUpload === "function") renderAdminUpload();
             }
             userDoc = _filterStaleUserNums(merged);
@@ -11163,9 +11212,11 @@ function toggleDrawer(show) {
       <div id="tmPaneGmailLive" class="hidden">
         <div class="tm-addr-box" style="border-color:rgba(251,191,36,0.48);">
           <div style="font-size:10px; font-weight:900; color:#fde047; margin-bottom:6px; letter-spacing:0.35px;">REAL @GMAIL.COM · OTP &amp; VERIFY LINK READY</div>
-          <div id="gmModeRow" style="display:flex; gap:6px; margin-bottom:7px;">
-            <button type="button" class="copy-btn gm-mode-btn active" data-gmmode="dot_gmail" onclick="window._setGmMode('dot_gmail')" style="flex:1; padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">Dot @gmail.com</button>
-            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="googlemail" onclick="window._setGmMode('googlemail')" style="flex:1; padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">@googlemail.com</button>
+          <div id="gmModeRow" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:7px;">
+            <button type="button" class="copy-btn gm-mode-btn active" data-gmmode="dot_gmail" onclick="window._setGmMode('dot_gmail')" style="padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">Dot @gmail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="googlemail" onclick="window._setGmMode('googlemail')" style="padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">@googlemail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="plus_gmail" onclick="window._setGmMode('plus_gmail')" style="padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">+Plus @gmail.com</button>
+            <button type="button" class="copy-btn gm-mode-btn" data-gmmode="plus_googlemail" onclick="window._setGmMode('plus_googlemail')" style="padding:6px 8px; font-size:10px; font-weight:900; border-radius:9px;">+Plus @googlemail</button>
           </div>
           <div id="gmLiveAddr" class="tm-addr-text" style="font-size:12.5px;word-break:break-word;letter-spacing:0.1px;">Tap "New Gmail"</div>
           <div style="display:flex; gap:6px; margin-top:8px;">
@@ -13795,7 +13846,7 @@ function toggleDrawer(show) {
   var _gmMode = "dot_gmail";
   try {
     var _savedGmMode = localStorage.getItem("smsify_gm_mode");
-    if (_savedGmMode === "dot_gmail" || _savedGmMode === "googlemail") _gmMode = _savedGmMode;
+    if (_savedGmMode === "dot_gmail" || _savedGmMode === "googlemail" || _savedGmMode === "plus_gmail" || _savedGmMode === "plus_googlemail") _gmMode = _savedGmMode;
     else _gmMode = "dot_gmail";
   } catch(e){}
   function _syncGmModeButtons(){
@@ -13804,7 +13855,7 @@ function toggleDrawer(show) {
     });
   }
   window._setGmMode = function(mode){
-    if (mode !== "dot_gmail" && mode !== "googlemail") mode = "dot_gmail";
+    if (mode !== "dot_gmail" && mode !== "googlemail" && mode !== "plus_gmail" && mode !== "plus_googlemail") mode = "dot_gmail";
     _gmMode = mode;
     try { localStorage.setItem("smsify_gm_mode", _gmMode); } catch(e){}
     _syncGmModeButtons();
@@ -14228,7 +14279,7 @@ function toggleDrawer(show) {
         _excl = JSON.parse(localStorage.getItem("smsify_gm_seen_aliases") || "[]");
         if (!Array.isArray(_excl)) _excl = [];
       } catch(e){ _excl = []; }
-      var _exclParam = _excl.slice(-30).join(",");
+      var _exclParam = _excl.slice(-80).join(",");
       var _gmUrl = getApiBase() + "/api/gmail_alias_new?mode=" + encodeURIComponent(_gmMode || "dot_gmail")
         + (_exclParam ? ("&exclude=" + encodeURIComponent(_exclParam)) : "");
       var r = await fetch(_gmUrl, { method: "GET", mode: "cors" });
@@ -14245,7 +14296,7 @@ function toggleDrawer(show) {
         localStorage.setItem("smsify_gm_alias_ts", String(_nowSec));
         if (_gmCurAlias) {
           _excl.push(String(_gmCurAlias).toLowerCase());
-          if (_excl.length > 100) _excl = _excl.slice(-100);
+          if (_excl.length > 300) _excl = _excl.slice(-300);
           localStorage.setItem("smsify_gm_seen_aliases", JSON.stringify(_excl));
         }
       } catch(e){}
