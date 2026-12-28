@@ -7313,9 +7313,14 @@ function toggleDrawer(show) {
       if (!firebase.apps.length) firebase.initializeApp(cfg);
       db = firebase.firestore();
 
+      let _apiLiveTs = 0;
+      let _apiLiveBatches = null;
       db.collection("settings").doc("miniapp_live").onSnapshot(snap => {
         if (snap.exists) {
           const nextLive = Object.assign({}, liveDoc, snap.data());
+          if (_apiLiveBatches && (Date.now() - _apiLiveTs) < 35000) {
+            nextLive.stock_batches = _apiLiveBatches;
+          }
           if (typeof _recentlyDeletedBatches !== "undefined" && _recentlyDeletedBatches.size && Array.isArray(nextLive.stock_batches)) {
             const nowTs = Date.now();
             for (const [dk, ts] of _recentlyDeletedBatches.entries()) {
@@ -7367,6 +7372,22 @@ function toggleDrawer(show) {
               miniapp_status: d.miniapp_status || (userDoc && userDoc.miniapp_status) || "approved",
               banned: Boolean(d.banned)
             });
+            if (Array.isArray(d.stock_batches)) {
+              _apiLiveBatches = d.stock_batches;
+              _apiLiveTs = Date.now();
+              liveDoc.stock_batches = d.stock_batches;
+              if (typeof d.numbers_count === "number") liveDoc.numbers_count = d.numbers_count;
+              if (typeof d.withdraw_on === "boolean") liveDoc.withdraw_on = d.withdraw_on;
+              if (typeof d.min_withdraw === "number") liveDoc.min_withdraw = d.min_withdraw;
+              if (typeof d.otp_reward === "number") liveDoc.otp_reward = d.otp_reward;
+              if (typeof d.usdt_bdt_rate === "number") liveDoc.usdt_bdt_rate = d.usdt_bdt_rate;
+              if (typeof d.api_system_on === "boolean") liveDoc.api_system_on = d.api_system_on;
+              if (typeof d.miniapp_approval_required === "boolean") liveDoc.miniapp_approval_required = d.miniapp_approval_required;
+              if (typeof d.miniapp_notice === "string") liveDoc.miniapp_notice = d.miniapp_notice;
+              if (typeof d.miniapp_notice_on === "boolean") liveDoc.miniapp_notice_on = d.miniapp_notice_on;
+              if (typeof d.miniapp_announcement === "string") liveDoc.miniapp_announcement = d.miniapp_announcement;
+              if (typeof renderAdminUpload === "function") renderAdminUpload();
+            }
             userDoc = _filterStaleUserNums(merged);
             _accessLoaded.user = true;
             if (typeof checkAccessAndRender === "function") checkAccessAndRender();
