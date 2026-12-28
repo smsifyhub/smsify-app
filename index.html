@@ -5452,12 +5452,15 @@
               <button class="act-btn r" style="font-weight:800;" onclick="clearUserOtpNums()">Clear Used</button>
             </div>
           </div>
-          <div id="gnUsedRangeChips" class="chip-row" style="margin-bottom:8px;"></div>
-          <div id="gnOtpList"></div>
+          <div id="gnUsedRangeChips" class="chip-row" style="margin-bottom:10px;"></div>
+          <div style="border-top:1px solid rgba(52,211,153,0.28); padding-top:10px; margin-top:4px; margin-bottom:10px;">
+            <input id="gnUsedSearch" class="search-box" style="padding:9px 12px; margin-bottom:0; border-color:rgba(16,185,129,0.45);" placeholder="🔍 Search used number, app, or OTP..." oninput="renderGetNumberTab()" />
+          </div>
+          <div id="gnOtpList" style="display:flex; flex-direction:column; gap:12px; border-top:1px solid rgba(148,163,184,0.22); padding-top:12px;"></div>
         </div>
       </div>
 
-      <div class="card" style="border:1px solid rgba(52,211,153,0.58); background:linear-gradient(145deg,rgba(10,20,42,0.98),rgba(6,78,59,0.36) 55%,rgba(14,116,144,0.28)); contain:layout style;">
+      <div id="gnRecOtpCard" class="card" style="margin-top:16px; border:1px solid rgba(52,211,153,0.58); background:linear-gradient(145deg,rgba(10,20,42,0.98),rgba(6,78,59,0.36) 55%,rgba(14,116,144,0.28)); contain:layout style;">
         <div class="card-header"><span style="font-weight:900; color:#6ee7b7;"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#10b981"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> Received OTPs (<span id="gnRecOtpCount">0</span>)</span><button class="act-btn r" style="font-weight:800;" onclick="clearUserOtpNums()">Clear OTPs</button></div>
         <input id="gnRecOtpSearch" class="search-box" style="padding:9px 12px; margin-bottom:10px; border-color:rgba(16,185,129,0.38);" placeholder="🔍 Search number, app, or OTP..." oninput="renderGetNumberTab()" />
         <div id="gnRecOtpList"></div>
@@ -7332,12 +7335,68 @@ function toggleDrawer(show) {
         _accessLoaded.live = true;
         checkAccessAndRender();
       });
+      let _apiMeRev = -1;
+      let _apiMeBusy = false;
+      async function _syncMeFromDirectApi() {
+        if (!UID || _apiMeBusy || document.hidden) return;
+        _apiMeBusy = true;
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 7000);
+          const res = await fetch(`${getDirectApiBaseUrl()}/api/me_sync`, {
+            method: "POST",
+            headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ user_id: Number(UID), init_data: ((window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "") }),
+            signal: ctrl.signal
+          });
+          clearTimeout(tid);
+          const d = await res.json().catch(() => null);
+          if (d && d.status === "done") {
+            const incomingRev = Number(d.num_rev || 0);
+            _apiMeRev = Math.max(_apiMeRev, incomingRev);
+            const merged = Object.assign({}, userDoc || {}, {
+              user_id: Number(UID),
+              balance: d.balance,
+              total_otps: d.total_otps,
+              total_earn: d.total_earn,
+              daily_stats: d.daily_stats || (userDoc && userDoc.daily_stats) || {},
+              my_numbers: Array.isArray(d.my_numbers) ? d.my_numbers : [],
+              otp_numbers: Array.isArray(d.otp_numbers) ? d.otp_numbers : [],
+              self_range_counts: d.self_range_counts || {},
+              num_rev: incomingRev,
+              miniapp_status: d.miniapp_status || (userDoc && userDoc.miniapp_status) || "approved",
+              banned: Boolean(d.banned)
+            });
+            userDoc = _filterStaleUserNums(merged);
+            _accessLoaded.user = true;
+            if (typeof checkAccessAndRender === "function") checkAccessAndRender();
+            if (typeof renderDashboard === "function") renderDashboard();
+            if (typeof renderGetNumberTab === "function") renderGetNumberTab();
+          }
+        } catch (_) {
+        } finally {
+          _apiMeBusy = false;
+        }
+      }
+      window._syncMeFromDirectApi = _syncMeFromDirectApi;
+      window._bumpApiMeRev = function(rev) {
+        const r = Number(rev || 0);
+        if (r > _apiMeRev) _apiMeRev = r;
+        if (userDoc && r > Number(userDoc.num_rev || 0)) userDoc.num_rev = r;
+      };
       db.collection("users").doc(UID).onSnapshot(snap => {
         const nextDoc = snap.exists ? snap.data() : { user_id: Number(UID), first_name: FULL_NAME, balance: 0, total_otps: 0, total_earn: 0, miniapp_status: "none" };
+        const fsRev = Number(nextDoc.num_rev || 0);
+        // Never let a stale Firestore snapshot overwrite fresher numbers/OTPs from Bot.py Direct API
+        if (_apiMeRev >= 0 && fsRev < _apiMeRev) {
+          return;
+        }
         userDoc = _filterStaleUserNums(nextDoc);
         _accessLoaded.user = true;
         checkAccessAndRender();
       });
+      setTimeout(_syncMeFromDirectApi, 800);
+      setInterval(_syncMeFromDirectApi, 10000);
       let _botWdList = [], _maWdList = [];
       function _mergeUserWds() {
         const seenReq = new Set(_botWdList.map(w => String(w.id)));
@@ -7732,7 +7791,22 @@ function toggleDrawer(show) {
       document.getElementById("gnUnusedRangeChips").innerHTML = buildRangeChipsHtml(gnUnRes.entries, gnUnusedRangeFilter, "setGnUnusedRange");
       document.getElementById("gnUsedRangeChips").innerHTML = buildRangeChipsHtml(gnUsRes.entries, gnUsedRangeFilter, "setGnUsedRange");
       const fTaken = gnUnusedRangeFilter ? taken.filter(x => getNumRangeLabel(x) === gnUnusedRangeFilter) : [];
-      const fOtps = gnUsedRangeFilter ? otps.filter(x => getNumRangeLabel(x) === gnUsedRangeFilter) : [];
+      const usedQ = ((document.getElementById("gnUsedSearch") || {}).value || "").trim().toLowerCase();
+      const usedQDig = usedQ.replace(/\D/g, "");
+      const _matchUsed = (x) => {
+        if (!usedQ) return true;
+        const numS = String(x.num || "").toLowerCase();
+        const numDig = numS.replace(/\D/g, "");
+        const appS = String(x.app || "").toLowerCase();
+        const rngS = String(getNumRangeLabel(x) || "").toLowerCase();
+        const otpS = String(x.last_otp || "").toLowerCase();
+        const msgS = String(x.msg || "").toLowerCase();
+        const extraS = Array.isArray(x.otps) ? x.otps.map(o => String((o && (o.otp || o.app)) || "")).join(" ").toLowerCase() : "";
+        return (usedQDig && numDig.includes(usedQDig)) || numS.includes(usedQ) || appS.includes(usedQ) || rngS.includes(usedQ) || otpS.includes(usedQ) || msgS.includes(usedQ) || extraS.includes(usedQ);
+      };
+      const fOtps = usedQ ? otps.filter(_matchUsed) : (gnUsedRangeFilter ? otps.filter(x => getNumRangeLabel(x) === gnUsedRangeFilter) : []);
+      const _recCard = document.getElementById("gnRecOtpCard");
+      if (_recCard) _recCard.classList.toggle("hidden", Boolean(usedQ));
 
       const gnUnSelCnt = fTaken.filter(x => selectedNumSet.has(String(x.num || ""))).length;
       const gnUsSelCnt = fOtps.filter(x => selectedNumSet.has(String(x.num || ""))).length;
@@ -7753,7 +7827,17 @@ function toggleDrawer(show) {
         return `<div class="meta-row" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px; box-sizing:border-box; overflow:hidden;"><div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;"><input type="checkbox" ${chk} onchange="toggleNumSelect('${rawEsc}', false)" style="width:16px; height:16px; flex-shrink:0; accent-color:var(--accent1);" /><div style="min-width:0; flex:1;"><div style="font-weight:800; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"><code>${cn}</code></div><div style="font-size:10.5px; color:var(--muted); line-height:1.25; overflow:hidden; text-overflow:ellipsis;">${getNumRangeLabel(x)} · ${x.time || ""}</div></div></div><div style="display:flex; align-items:center; gap:5px; flex-shrink:0;"><button class="copy-btn" style="padding:6px 8px; font-size:11.5px; white-space:nowrap;" onclick="copyText('${cn}')">📋 Copy</button><button class="act-btn r" style="padding:6px 8px; min-width:32px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;" onclick="deleteUserTakenNum('${rawEsc}')">🗑</button></div></div>`;
       }).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px;">No unused numbers. Tap Generate Number above!</div>`;
       document.getElementById("gnOtpCnt").textContent = otps.length;
-      document.getElementById("gnOtpList").innerHTML = fOtps.length ? fOtps.map((x, idx) => {
+      const _usedDisplayList = usedQ ? fOtps.flatMap(x => {
+        const sub = (Array.isArray(x.otps) && x.otps.length) ? x.otps : [{ app: x.app, otp: x.last_otp, msg: x.msg, time: x.time }];
+        return sub.map(o => Object.assign({}, x, {
+          app: (o && o.app) || x.app || "SMS",
+          last_otp: (o && o.otp) || x.last_otp || "",
+          msg: (o && o.msg) || x.msg || `OTP Code: ${(o && o.otp) || x.last_otp || ""}`,
+          time: (o && o.time) || x.time || "",
+          _expandedSingle: true
+        }));
+      }) : fOtps;
+      document.getElementById("gnOtpList").innerHTML = _usedDisplayList.length ? _usedDisplayList.map((x, idx) => {
         const cnt = Number(x.otp_count || (Array.isArray(x.otps) ? x.otps.length : 1));
         const cn = formatNumByCc(x.num);
         const chk = selectedNumSet.has(String(x.num || "")) ? "checked" : "";
@@ -7761,8 +7845,8 @@ function toggleDrawer(show) {
         const rwUsd = x.reward ? `+$${(Number(x.reward)/rate).toFixed(4)}` : "";
         const safeMsg = (x.msg || `OTP Code: ${x.last_otp||""}`).replace(/</g,"&lt;").replace(/>/g,"&gt;");
         const hlMsg = x.last_otp ? safeMsg.replace(x.last_otp, `<span class="otp-hl" onclick="copyText('${x.last_otp}')">${x.last_otp}</span>`) : safeMsg;
-        const extraOtps = (Array.isArray(x.otps) && x.otps.length > 1) ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${x.otps.slice(1, 10).map(o => `<span class="otp-hl" style="font-size:11px; padding:2px 7px;" onclick="copyText('${o.otp||""}')">${o.app||"SMS"}: ${o.otp||""}</span>`).join("")}</div>` : "";
-        return `<div class="sms-card" style="border:1px solid rgba(52,211,153,0.48); border-left:4px solid var(--accent2); background:linear-gradient(145deg,rgba(11,20,44,0.97),rgba(17,40,64,0.55) 60%,rgba(6,78,59,0.28)); content-visibility:auto; contain-intrinsic-size:auto 145px; contain:layout style;"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;"><div style="display:flex; align-items:center; gap:6px; min-width:0;"><input type="checkbox" ${chk} onchange="toggleNumSelect('${rawEsc}', false)" style="width:16px; height:16px; flex-shrink:0; accent-color:var(--accent1);" /><span class="panel-tag">#${idx+1}</span> <b style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${x.app||"SMS"}</b> <span class="chip ok" style="padding:2px 7px; font-size:10px; white-space:nowrap;">📩 ${cnt} OTP${cnt>1?"s":""}</span></div>${rwUsd?`<span class="price-pill" style="flex-shrink:0;">${rwUsd}</span>`:""}</div><div class="meta-row" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="min-width:0; flex:1 1 130px;"><div style="font-weight:800; cursor:pointer; font-variant-numeric:tabular-nums;" onclick="copyText('${cn}')"><code>${cn}</code></div><div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${getNumRangeLabel(x)}</div></div><div style="display:flex; gap:5px; flex-shrink:0; margin-left:auto;"><button class="copy-btn" style="padding:6px 9px; white-space:nowrap;" onclick="copyText('${cn}')">📋 Num</button><button class="copy-btn" style="padding:6px 10px; white-space:nowrap; border-color:rgba(59,130,246,0.55); color:#bfdbfe; font-variant-numeric:tabular-nums;" onclick="copyText('${String(x.last_otp||"").replace(/'/g,"\\'")}')">Copy: ${x.last_otp||""}</button></div></div><div class="sms-body" style="background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(46,16,101,0.42)); border:1px solid rgba(168,85,247,0.36); border-left:3px solid var(--accent1); color:#f8fafc;">${hlMsg}</div>${extraOtps}<div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;"><span style="font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;">🕒 ${x.time||""}</span><button class="act-btn r" onclick="deleteUserOtpNum('${rawEsc}')">🗑 Delete</button></div></div>`;
+        const extraOtps = (!x._expandedSingle && Array.isArray(x.otps) && x.otps.length > 1) ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${x.otps.slice(1, 10).map(o => `<span class="otp-hl" style="font-size:11px; padding:2px 7px;" onclick="copyText('${o.otp||""}')">${o.app||"SMS"}: ${o.otp||""}</span>`).join("")}</div>` : "";
+        return `<div class="sms-card" style="margin-bottom:0; border:1px solid rgba(52,211,153,0.48); border-left:4px solid var(--accent2); background:linear-gradient(145deg,rgba(11,20,44,0.97),rgba(17,40,64,0.55) 60%,rgba(6,78,59,0.28)); content-visibility:auto; contain-intrinsic-size:auto 145px; contain:layout style;"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;"><div style="display:flex; align-items:center; gap:6px; min-width:0;"><input type="checkbox" ${chk} onchange="toggleNumSelect('${rawEsc}', false)" style="width:16px; height:16px; flex-shrink:0; accent-color:var(--accent1);" /><span class="panel-tag">#${idx+1}</span> <b style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${x.app||"SMS"}</b> <span class="chip ok" style="padding:2px 7px; font-size:10px; white-space:nowrap;">📩 ${cnt} OTP${cnt>1?"s":""}</span></div>${rwUsd?`<span class="price-pill" style="flex-shrink:0;">${rwUsd}</span>`:""}</div><div class="meta-row" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;"><div style="min-width:0; flex:1 1 130px;"><div style="font-weight:800; cursor:pointer; font-variant-numeric:tabular-nums;" onclick="copyText('${cn}')"><code>${cn}</code></div><div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${getNumRangeLabel(x)}</div></div><div style="display:flex; gap:5px; flex-shrink:0; margin-left:auto;"><button class="copy-btn" style="padding:6px 9px; white-space:nowrap;" onclick="copyText('${cn}')">📋 Num</button><button class="copy-btn" style="padding:6px 10px; white-space:nowrap; border-color:rgba(59,130,246,0.55); color:#bfdbfe; font-variant-numeric:tabular-nums;" onclick="copyText('${String(x.last_otp||"").replace(/'/g,"\\'")}')">Copy: ${x.last_otp||""}</button></div></div><div class="sms-body" style="background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(46,16,101,0.42)); border:1px solid rgba(168,85,247,0.36); border-left:3px solid var(--accent1); color:#f8fafc;">${hlMsg}</div>${extraOtps}<div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px;"><span style="font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;">🕒 ${x.time||""}</span><button class="act-btn r" onclick="deleteUserOtpNum('${rawEsc}')">🗑 Delete</button></div></div>`;
       }).join("") : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px;">No OTPs received on your numbers yet.</div>`;
 
       const flatGnOtps = [];
@@ -7853,6 +7937,7 @@ function toggleDrawer(show) {
         const d = await directRes.json().catch(() => null);
         if (d && d.status === "done" && Array.isArray(d.numbers)) {
           handledFast = true;
+          if (typeof window._bumpApiMeRev === "function") window._bumpApiMeRev(d.num_rev);
           if (!userDoc.self_range_counts) userDoc.self_range_counts = {};
           if (typeof d.self_range_count === "number") {
             userDoc.self_range_counts[selectedBatchId] = d.self_range_count;
@@ -8063,6 +8148,7 @@ function toggleDrawer(show) {
         const d = await directRes.json().catch(() => null);
         if (d && d.status === "done" && Array.isArray(d.numbers) && d.numbers.length) {
           handledFast = true;
+          if (typeof window._bumpApiMeRev === "function") window._bumpApiMeRev(d.num_rev);
           if (!userDoc.self_range_counts) userDoc.self_range_counts = {};
           if (typeof d.self_range_count === "number") {
             userDoc.self_range_counts[selectedBatchId] = d.self_range_count;
