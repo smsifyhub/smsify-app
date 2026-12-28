@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SMSify Hub — Mini App</title>
   <link rel="preconnect" href="https://telegram.org" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
@@ -268,19 +268,25 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #f0f9ff;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
-      animation: annScrollLoop 14s linear infinite;
+      text-shadow: none;
+      animation: annScrollLoop 22s linear infinite;
       will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
     }
     .ann-banner:active .ann-marquee { animation-play-state: paused; }
     .ann-full-img {
       width: 100%;
-      max-height: 150px;
-      object-fit: cover;
-      border-radius: 11px;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      background: #070d19;
+      border-radius: 12px;
       margin-top: 8px;
       border: 1px solid rgba(56,189,248,0.35);
       display: block;
+      cursor: pointer;
     }
     .admin-subpill {
       display: block;
@@ -4438,7 +4444,7 @@
   /* Restore ONLY lightweight functional animations (ticker scroll, live indicator dot, spinners) */
   .ann-marquee, [style*="annScrollLoop"] {
     animation-name: annScrollLoop !important;
-    animation-duration: 24s !important;
+    animation-duration: 22s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
   }
@@ -4530,7 +4536,7 @@
     white-space: nowrap !important;
     will-change: transform !important;
     animation-name: annScrollLoop !important;
-    animation-duration: 18s !important;
+    animation-duration: 22s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
   }
@@ -4964,10 +4970,14 @@
   }
   .ann-marquee, [style*="annScrollLoop"] {
     animation-name: annScrollLoop !important;
-    animation-duration: 12s !important;
+    animation-duration: 22s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
     will-change: transform !important;
+    text-shadow: none !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    contain: layout style !important;
   }
   /* Keep Drawer always above fixed Topbar (200) & BottomNav (120) */
   .drawer-backdrop, #drawerBackdrop {
@@ -5037,6 +5047,206 @@
   body:has(#bannedGate:not(.hidden)) {
     padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* === smsify-universal-responsive-v46: Seamless Auto-Fit Across All Phones, Tablets & PCs === */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+  }
+  img, video, canvas, iframe {
+    max-width: 100%;
+  }
+  .container, #mainApp, #adminApp {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* Prevent long emails/numbers/URLs from overflowing cards on narrow phones */
+  .tm-addr-text, .card, .dash-kpi-card, .num-row, .sms-card, .gw-card {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  /* Fluid Dashboard KPI values & Hero typography */
+  .dash-kpi-val {
+    font-size: clamp(16px, 4.6vw, 22px) !important;
+    line-height: 1.18 !important;
+  }
+  .dash-kpi-lbl {
+    font-size: clamp(9.5px, 2.5vw, 11.5px) !important;
+  }
+  .dash-kpi-sub {
+    font-size: clamp(9.5px, 2.4vw, 11px) !important;
+  }
+  /* Modals / Popups stay neatly inside any screen height (phones, landscape, PC) */
+  .modal-card,
+  #tempMailOverlay > div,
+  #poolModal > div,
+  #supportModal > div {
+    max-height: calc(100dvh - 28px) !important;
+    overflow-y: auto !important;
+    width: min(94vw, 520px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* Announcement banner image scales cleanly without ever cropping */
+  .ann-full-img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: min(460px, 60vh) !important;
+    object-fit: contain !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* 1. Extra-Small Phones (<= 359px) */
+  @media (max-width: 359px) {
+    .container, #mainApp, #adminApp { padding-left: 7px !important; padding-right: 7px !important; }
+    .topbar {
+      padding-left: max(5px, env(safe-area-inset-left, 0px)) !important;
+      padding-right: max(5px, env(safe-area-inset-right, 0px)) !important;
+      gap: 3px !important;
+    }
+    .menu-btn { width: 30px !important; height: 30px !important; min-width: 30px !important; font-size: 14px !important; }
+    .brand-icon { width: 32px !important; height: 32px !important; min-width: 32px !important; }
+    .dash-hero-card { padding: 12px !important; border-radius: 15px !important; }
+    .dash-kpi-grid { gap: 7px !important; }
+    .dash-kpi-card { padding: 10px 9px !important; border-radius: 13px !important; }
+    .card { padding: 11px 10px !important; border-radius: 14px !important; }
+    #gmModeRow { gap: 5px !important; }
+    #gmModeRow .gm-mode-btn { font-size: 9.5px !important; padding: 6px 4px !important; }
+    #bottomNav { padding-left: 2px !important; padding-right: 2px !important; }
+    #bottomNav .nav-item, #bottomNav .nav-btn, #bottomNav .bnav-btn { font-size: 9px !important; padding: 4px 1px !important; min-width: 0 !important; }
+  }
+
+  /* 2. Standard Phones (360px - 479px) */
+  @media (min-width: 360px) and (max-width: 479px) {
+    .container, #mainApp, #adminApp { padding-left: 10px !important; padding-right: 10px !important; }
+    .topbar {
+      padding-left: max(8px, env(safe-area-inset-left, 0px)) !important;
+      padding-right: max(8px, env(safe-area-inset-right, 0px)) !important;
+    }
+  }
+
+  /* 3. Large Phones / Phablets (480px - 767px) */
+  @media (min-width: 480px) and (max-width: 767px) {
+    .container, #mainApp, #adminApp {
+      max-width: 600px !important;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .topbar {
+      padding-left: max(12px, calc((100vw - 600px) / 2)) !important;
+      padding-right: max(12px, calc((100vw - 600px) / 2)) !important;
+    }
+    #bottomNav {
+      max-width: 600px !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 auto !important;
+      border-radius: 16px 16px 0 0 !important;
+      border-left: 1px solid rgba(148, 163, 184, 0.16) !important;
+      border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
+    }
+  }
+
+  /* 4. Tablets (768px - 1023px) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .container, #mainApp, #adminApp {
+      max-width: 820px !important;
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+    }
+    .topbar {
+      padding-left: max(18px, calc((100vw - 820px) / 2)) !important;
+      padding-right: max(18px, calc((100vw - 820px) / 2)) !important;
+    }
+    .dash-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .dash-kpi-val { font-size: 19px !important; }
+    .ann-full-img { max-width: 620px !important; }
+    #bottomNav {
+      max-width: 740px !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 auto !important;
+      border-radius: 16px 16px 0 0 !important;
+      border-left: 1px solid rgba(148, 163, 184, 0.22) !important;
+      border-right: 1px solid rgba(148, 163, 184, 0.22) !important;
+    }
+  }
+
+  /* 5. Laptops & Desktop PCs (>= 1024px) */
+  @media (min-width: 1024px) {
+    .container, #mainApp, #adminApp {
+      max-width: 1120px !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+    .topbar {
+      padding-left: max(24px, calc((100vw - 1120px) / 2)) !important;
+      padding-right: max(24px, calc((100vw - 1120px) / 2)) !important;
+    }
+    .dash-hero-card {
+      padding: 20px 24px !important;
+      border-radius: 20px !important;
+    }
+    .dash-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .dash-kpi-card {
+      padding: 16px 18px !important;
+      border-radius: 16px !important;
+    }
+    .dash-kpi-val { font-size: 23px !important; }
+    .card {
+      padding: 16px 18px !important;
+      border-radius: 16px !important;
+    }
+    .ann-full-img {
+      max-width: 560px !important;
+      max-height: 460px !important;
+    }
+    #bottomNav {
+      max-width: 720px !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 auto !important;
+      border-left: 1px solid rgba(148, 163, 184, 0.24) !important;
+      border-right: 1px solid rgba(148, 163, 184, 0.24) !important;
+      border-top: 1px solid rgba(148, 163, 184, 0.24) !important;
+      border-radius: 18px 18px 0 0 !important;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42) !important;
+    }
+    #tempMailOverlay > div,
+    #poolModal > div,
+    #supportModal > div {
+      max-width: 540px !important;
+    }
+  }
+
+  /* 6. Wide PC Monitors (>= 1360px) */
+  @media (min-width: 1360px) {
+    .container, #mainApp, #adminApp { max-width: 1240px !important; }
+    .topbar {
+      padding-left: max(24px, calc((100vw - 1240px) / 2)) !important;
+      padding-right: max(24px, calc((100vw - 1240px) / 2)) !important;
+    }
+  }
+
+  /* 7. Short Landscape Phones */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .ann-full-img { max-height: 220px !important; }
+    .topbar { padding-top: 4px !important; padding-bottom: 4px !important; }
+    .dash-hero-card { padding: 10px 14px !important; }
   }
 </style>
 </head>
@@ -7597,9 +7807,10 @@ function toggleDrawer(show) {
           const nt = document.getElementById("noticeText");
           const th = document.getElementById("noticeThumb");
           const fi = document.getElementById("noticeFullImg");
-          if (nt) nt.textContent = nText || "📢 New Update from SMSify Hub";
-          if (th) { if (nImg) { th.src = nImg; th.classList.remove("hidden"); } else th.classList.add("hidden"); }
-          if (fi) { if (nImg) { fi.src = nImg; } else { fi.classList.add("hidden"); } }
+          const _nextTxt = nText || "📢 New Update from SMSify Hub";
+          if (nt && nt.textContent !== _nextTxt) nt.textContent = _nextTxt;
+          if (th) { if (nImg) { if (th.getAttribute("src") !== nImg) th.src = nImg; th.classList.remove("hidden"); } else th.classList.add("hidden"); }
+          if (fi) { if (nImg) { if (fi.getAttribute("src") !== nImg) fi.src = nImg; } else { fi.classList.add("hidden"); } }
           nb.classList.remove("hidden");
         } else {
           nb.classList.add("hidden");
