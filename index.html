@@ -269,13 +269,12 @@
       font-weight: 800;
       color: #f0f9ff;
       text-shadow: none;
-      animation: annScrollLoop 22s linear infinite;
+      animation: annScrollLoop 16s linear infinite;
       will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform: translate3d(0, 0, 0);
     }
-    .ann-banner:active .ann-marquee { animation-play-state: paused; }
     .ann-full-img {
       width: 100%;
       height: auto;
@@ -4444,7 +4443,7 @@
   /* Restore ONLY lightweight functional animations (ticker scroll, live indicator dot, spinners) */
   .ann-marquee, [style*="annScrollLoop"] {
     animation-name: annScrollLoop !important;
-    animation-duration: 22s !important;
+    animation-duration: 16s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
   }
@@ -4536,7 +4535,7 @@
     white-space: nowrap !important;
     will-change: transform !important;
     animation-name: annScrollLoop !important;
-    animation-duration: 22s !important;
+    animation-duration: 16s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
   }
@@ -4965,19 +4964,29 @@
   }
   /* Fix LIVE ticker starting completely offscreen (100% -> 15% so text is immediately visible) */
   @keyframes annScrollLoop {
-    0%   { transform: translate3d(100%, 0, 0); }
+    0%   { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(-100%, 0, 0); }
   }
+  .ann-track {
+    contain: layout paint !important;
+    transform: translateZ(0) !important;
+    overflow: hidden !important;
+  }
   .ann-marquee, [style*="annScrollLoop"] {
+    display: inline-block !important;
+    padding-left: 100% !important;
+    white-space: nowrap !important;
     animation-name: annScrollLoop !important;
-    animation-duration: 22s !important;
+    animation-duration: 16s !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
+    animation-fill-mode: none !important;
     will-change: transform !important;
     text-shadow: none !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
-    contain: layout style !important;
+    -webkit-font-smoothing: antialiased !important;
+    perspective: 1000px !important;
   }
   /* Keep Drawer always above fixed Topbar (200) & BottomNav (120) */
   .drawer-backdrop, #drawerBackdrop {
