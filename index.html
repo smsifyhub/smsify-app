@@ -11811,6 +11811,10 @@ function toggleDrawer(show) {
           </div>
           <span id="meetingSpeakerBadge" style="font-size:9.5px; font-weight:800; color:#6ee7b7; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis;">Ready</span>
         </div>
+        <div id="meetingSpeakerModeRow" class="hidden" style="display:flex; gap:6px; margin-top:6px;">
+          <button type="button" id="meetingSpeakerBtn" onclick="setStageAudioMode('speaker')" style="flex:1; padding:7px 8px; border-radius:9px; border:1px solid rgba(56,189,248,0.45); background:rgba(15,23,42,0.85); color:#bae6fd; font-size:10.5px; font-weight:900; cursor:pointer;">📢 Speaker</button>
+          <button type="button" id="meetingSpeakBtn" onclick="setStageAudioMode('speak')" style="flex:1; padding:7px 8px; border-radius:9px; border:1px solid rgba(16,185,129,0.7); background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-size:10.5px; font-weight:900; cursor:pointer;">🎤 Speak</button>
+        </div>
         <div id="meetingRemoteAudios" style="display:none;"></div>
         <div id="meetingDiscordFallback" class="hidden" style="margin-top:8px; padding:7px 9px; border-radius:10px; border:1px solid rgba(251,191,36,0.52); background:rgba(120,53,15,0.3); text-align:center;">
           <div id="meetingFallbackReason" style="font-size:10px; font-weight:800; color:#fde68a;">Stage Live busy — switch to SMSify Open Hall below.</div>
@@ -11896,6 +11900,10 @@ function toggleDrawer(show) {
           </div>
           <span id="p2pVoiceHint" style="font-size:9.5px; font-weight:800; color:#fde68a; white-space:nowrap;">Voice ready</span>
         </div>
+        <div id="p2pSpeakerModeRow" class="hidden" style="display:flex; gap:6px; margin-top:6px;">
+          <button type="button" id="p2pSpeakerBtn" onclick="setP2PAudioMode('speaker')" style="flex:1; padding:7px 8px; border-radius:9px; border:1px solid rgba(251,146,60,0.45); background:rgba(15,23,42,0.85); color:#fed7aa; font-size:10.5px; font-weight:900; cursor:pointer;">📢 Speaker</button>
+          <button type="button" id="p2pSpeakBtn" onclick="setP2PAudioMode('speak')" style="flex:1; padding:7px 8px; border-radius:9px; border:1px solid rgba(16,185,129,0.7); background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-size:10.5px; font-weight:900; cursor:pointer;">🎤 Speak</button>
+        </div>
         <div id="p2pRemoteAudios" style="display:none;"></div>
       </div>
 
@@ -11920,12 +11928,27 @@ function toggleDrawer(show) {
           <button type="button" id="mrMusicLocalMuteBtn" onclick="mrToggleLocalMusicMute()" style="padding:5px 8px; border-radius:8px; border:1px solid rgba(56,189,248,0.4); background:rgba(14,116,144,0.28); color:#e0f2fe; font-size:10px; font-weight:800; cursor:pointer; flex-shrink:0;">🔊</button>
         </div>
 
-        <!-- Local Volume Slider (Every listener controls their own volume) -->
-        <div style="display:flex; align-items:center; gap:7px; margin-top:6px;">
+        <!-- Seek Bar (Drag for Admin/DJ, live progress for everyone) -->
+        <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+          <span id="mrMusicCurTime" style="font-size:9px; font-weight:800; color:#94a3b8; width:30px;">0:00</span>
+          <input type="range" id="mrMusicSeek" min="0" max="100" value="0" onchange="mrDjSeekMusic(this.value)" oninput="mrPreviewSeek(this.value)" style="flex:1; accent-color:#10b981; cursor:pointer;">
+          <span id="mrMusicDurTime" style="font-size:9px; font-weight:800; color:#94a3b8; width:30px; text-align:right;">0:00</span>
+        </div>
+
+        <!-- Local Volume Slider + Voice Ducking toggle -->
+        <div style="display:flex; align-items:center; gap:6px; margin-top:5px;">
           <span style="font-size:9.5px; font-weight:800; color:#94a3b8; white-space:nowrap;">VOL</span>
           <input type="range" id="mrMusicVol" min="0" max="100" value="45" oninput="mrSetLocalMusicVol(this.value)" style="flex:1; accent-color:#38bdf8; cursor:pointer;">
           <span id="mrMusicVolTxt" style="font-size:9.5px; font-weight:800; color:#7dd3fc; width:28px; text-align:right;">45%</span>
+          <button type="button" id="mrDuckBtn" onclick="mrToggleDucking()" title="Auto-lower music when someone speaks" style="padding:3px 6px; border-radius:7px; border:1px solid rgba(52,211,153,0.55); background:rgba(16,185,129,0.22); color:#6ee7b7; font-size:9px; font-weight:900; cursor:pointer; white-space:nowrap;">Duck ON</button>
         </div>
+
+        <!-- Quick Room Actions: Raise Hand (All) + Mute All (Admin) -->
+        <div style="display:flex; align-items:center; gap:5px; margin-top:6px;">
+          <button type="button" id="mrRaiseHandBtn" onclick="mrToggleRaiseHand()" style="flex:1; padding:5px 8px; border-radius:8px; border:1px solid rgba(251,191,36,0.45); background:rgba(15,23,42,0.85); color:#fde68a; font-size:9.8px; font-weight:800; cursor:pointer;">✋ Raise Hand</button>
+          <button type="button" id="mrAdminMuteAllBtn" class="hidden" onclick="mrAdminMuteAll()" style="flex:1; padding:5px 8px; border-radius:8px; border:1px solid rgba(248,113,113,0.55); background:rgba(185,28,28,0.32); color:#fecaca; font-size:9.8px; font-weight:900; cursor:pointer;">🔇 Mute All</button>
+        </div>
+        <div id="mrHandsList" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;"></div>
 
         <!-- Hidden/Compact YouTube IFrame host (official player) -->
         <div id="mrYtPlayerWrap" style="width:1px; height:1px; overflow:hidden; opacity:0.01; position:fixed; bottom:0; left:0; pointer-events:none;">
@@ -11940,8 +11963,10 @@ function toggleDrawer(show) {
           </div>
           <div style="display:flex; gap:5px; margin-top:6px;">
             <button type="button" id="mrMusicPlayPauseBtn" onclick="mrDjTogglePlay()" style="flex:1; padding:6px; border-radius:8px; border:1px solid rgba(52,211,153,0.45); background:rgba(5,150,105,0.28); color:#d1fae5; font-size:10px; font-weight:800; cursor:pointer;">▶ Play / Pause</button>
-            <button type="button" onclick="mrDjStopMusic()" style="padding:6px 12px; border-radius:8px; border:1px solid rgba(248,113,113,0.45); background:rgba(185,28,28,0.28); color:#fecaca; font-size:10px; font-weight:800; cursor:pointer;">■ Stop</button>
+            <button type="button" onclick="mrDjNextTrack()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(56,189,248,0.45); background:rgba(2,132,199,0.28); color:#bae6fd; font-size:10px; font-weight:800; cursor:pointer;">⏭ Next</button>
+            <button type="button" onclick="mrDjStopMusic()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(248,113,113,0.45); background:rgba(185,28,28,0.28); color:#fecaca; font-size:10px; font-weight:800; cursor:pointer;">■ Stop</button>
           </div>
+          <div id="mrMusicQueueBox" style="margin-top:6px; display:flex; flex-direction:column; gap:3px;"></div>
           <div id="mrMusicResults" style="margin-top:6px; display:flex; flex-direction:column; gap:5px; max-height:175px; overflow-y:auto;"></div>
         </div>
 
@@ -12555,6 +12580,101 @@ function toggleDrawer(show) {
           tick();
         } catch (_) {}
       }
+      function _mrSyncModeBtns(mode) {
+        const spk = document.getElementById("meetingSpeakerBtn");
+        const mic = document.getElementById("meetingSpeakBtn");
+        if (spk) {
+          const on = (mode === "speaker");
+          spk.style.background = on ? "linear-gradient(135deg,#0284c7,#2563eb)" : "rgba(15,23,42,0.85)";
+          spk.style.color = on ? "#fff" : "#bae6fd";
+          spk.style.borderColor = on ? "rgba(56,189,248,0.9)" : "rgba(56,189,248,0.4)";
+        }
+        if (mic) {
+          const on = (mode === "speak");
+          mic.style.background = on ? "linear-gradient(135deg,#059669,#10b981)" : "rgba(15,23,42,0.85)";
+          mic.style.color = on ? "#fff" : "#a7f3d0";
+          mic.style.borderColor = on ? "rgba(52,211,153,0.9)" : "rgba(16,185,129,0.4)";
+        }
+      }
+      async function _trySelectLoudspeaker(roomObj, containerId) {
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+            const devs = await navigator.mediaDevices.enumerateDevices();
+            const outs = devs.filter(d => d.kind === "audiooutput");
+            const spkDev = outs.find(d => /speaker|loud|default/i.test(d.label || ""));
+            if (spkDev && spkDev.deviceId) {
+              if (roomObj && typeof roomObj.switchActiveDevice === "function") {
+                try { await roomObj.switchActiveDevice("audiooutput", spkDev.deviceId); } catch (_) {}
+              }
+              const box = document.getElementById(containerId);
+              if (box) {
+                box.querySelectorAll("audio").forEach(a => {
+                  if (typeof a.setSinkId === "function") a.setSinkId(spkDev.deviceId).catch(() => {});
+                });
+              }
+            }
+          }
+        } catch (_) {}
+      }
+      window.setStageAudioMode = async function (mode) {
+        if (!mrJoined) return;
+        if (mode === "speaker") {
+          _mrStopMicMeter();
+          mrMicOn = false;
+          if (lkRoom && lkRoom.localParticipant) {
+            try {
+              const pubs = lkRoom.localParticipant.audioTrackPublications || new Map();
+              for (const pub of pubs.values()) {
+                try {
+                  if (pub && pub.track) {
+                    if (pub.track.mediaStreamTrack) pub.track.mediaStreamTrack.stop();
+                    await lkRoom.localParticipant.unpublishTrack(pub.track, true);
+                  }
+                } catch (_) {}
+              }
+              await lkRoom.localParticipant.setMicrophoneEnabled(false);
+            } catch (_) {}
+            await _trySelectLoudspeaker(lkRoom, "meetingRemoteAudios");
+            try { if (typeof lkRoom.startAudio === "function") await lkRoom.startAudio(); } catch (_) {}
+          }
+          try {
+            const box = document.getElementById("meetingRemoteAudios");
+            if (box) box.querySelectorAll("audio").forEach(el => { el.muted = false; el.play().catch(() => {}); });
+          } catch (_) {}
+          _mrSyncModeBtns("speaker");
+          _mrSetSpeakerLabel("📢 Speaker mode", "#7dd3fc");
+          updateMicBtnUI();
+          writeMrPresence().catch(() => {});
+          notify("Speaker mode ON (mic released)");
+        } else {
+          if (lkRoom && lkRoom.localParticipant) {
+            try {
+              await lkRoom.localParticipant.setMicrophoneEnabled(true, {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+              });
+              mrMicOn = true;
+              try {
+                const pubs = lkRoom.localParticipant.audioTrackPublications || new Map();
+                pubs.forEach((pub) => {
+                  const mt = pub && pub.track && pub.track.mediaStreamTrack;
+                  if (mt) _mrStartMicMeter(new MediaStream([mt]));
+                });
+              } catch (_) {}
+              _mrSyncModeBtns("speak");
+              _mrSetSpeakerLabel("Mic ready", "#6ee7b7");
+              notify("Speak mode ON (Mic active)");
+            } catch (_) {
+              mrMicOn = false;
+              _mrSyncModeBtns("speaker");
+              notify("Mic unavailable — staying in Speaker mode");
+            }
+          }
+          updateMicBtnUI();
+          writeMrPresence().catch(() => {});
+        }
+      };
       window.unlockStageAudio = async function () {
         const btn = document.getElementById("meetingUnlockAudioBtn");
         try {
@@ -12588,6 +12708,8 @@ function toggleDrawer(show) {
         _mrSetMediaSession("", false);
         const vm = document.getElementById("meetingVoiceMeta");
         if (vm) vm.classList.add("hidden");
+        const smr = document.getElementById("meetingSpeakerModeRow");
+        if (smr) smr.classList.add("hidden");
         const ub = document.getElementById("meetingUnlockAudioBtn");
         if (ub) ub.classList.add("hidden");
         if (lkRoom) {
@@ -12710,6 +12832,7 @@ function toggleDrawer(show) {
           const isMe = top && room.localParticipant && top.identity === room.localParticipant.identity;
           const sName = isMe ? "You speaking" : (String((top && (top.name || top.identity)) || "Speaking").slice(0, 14) + " speaking");
           _mrSetSpeakerLabel("● " + sName, isMe ? "#38bdf8" : "#4ade80");
+          if (typeof window.mrNotifyVoiceActivity === "function") window.mrNotifyVoiceActivity(true);
         });
         room.on(RoomEvent.ConnectionQualityChanged, (quality, participant) => {
           if (participant && room.localParticipant && participant.identity === room.localParticipant.identity) {
@@ -12763,6 +12886,9 @@ function toggleDrawer(show) {
         }
         const vm = document.getElementById("meetingVoiceMeta");
         if (vm) vm.classList.remove("hidden");
+        const smr2 = document.getElementById("meetingSpeakerModeRow");
+        if (smr2) smr2.classList.remove("hidden");
+        _mrSyncModeBtns(mrMicOn ? "speak" : "speaker");
         _mrSetSpeakerLabel(mrMicOn ? "Mic ready" : "Listen-only", mrMicOn ? "#6ee7b7" : "#fde68a");
         _mrRequestWakeLock();
         _mrSetMediaSession("SMSify Stage Live", true);
@@ -12938,6 +13064,7 @@ function toggleDrawer(show) {
             let s = 0;
             for (let i = 0; i < data.length; i++) s += data[i];
             const pct = p2pMicOn ? Math.min(100, Math.round(((s / data.length) / 68) * 100)) : 0;
+            if (pct > 18 && typeof window.mrNotifyVoiceActivity === "function") window.mrNotifyVoiceActivity(true);
             const b = document.getElementById("p2pMicBar");
             if (b) b.style.width = pct + "%";
             p2pMeterRaf = requestAnimationFrame(tick);
@@ -12945,6 +13072,91 @@ function toggleDrawer(show) {
           tick();
         } catch (_) {}
       }
+      function _p2pSyncModeBtns(mode) {
+        const spk = document.getElementById("p2pSpeakerBtn");
+        const mic = document.getElementById("p2pSpeakBtn");
+        if (spk) {
+          const on = (mode === "speaker");
+          spk.style.background = on ? "linear-gradient(135deg,#0284c7,#2563eb)" : "rgba(15,23,42,0.85)";
+          spk.style.color = on ? "#fff" : "#fed7aa";
+          spk.style.borderColor = on ? "rgba(56,189,248,0.9)" : "rgba(251,146,60,0.4)";
+        }
+        if (mic) {
+          const on = (mode === "speak");
+          mic.style.background = on ? "linear-gradient(135deg,#059669,#10b981)" : "rgba(15,23,42,0.85)";
+          mic.style.color = on ? "#fff" : "#a7f3d0";
+          mic.style.borderColor = on ? "rgba(52,211,153,0.9)" : "rgba(16,185,129,0.4)";
+        }
+      }
+      window.setP2PAudioMode = async function (mode) {
+        if (!p2pJoined) return;
+        if (mode === "speaker") {
+          _p2pStopMeter();
+          p2pMicOn = false;
+          // Replace outgoing mic tracks with null so peers stay connected while mic hardware releases
+          Object.keys(p2pPeers).forEach(pid => {
+            const pc = p2pPeers[pid];
+            if (!pc || !pc.getSenders) return;
+            pc.getSenders().forEach(sd => {
+              if (sd && sd.track && sd.track.kind === "audio") {
+                try { sd.replaceTrack(null).catch(() => {}); } catch (_) {}
+              }
+            });
+          });
+          if (p2pLocalStream) {
+            try { p2pLocalStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            p2pLocalStream = null;
+          }
+          try {
+            const box = document.getElementById("p2pRemoteAudios");
+            if (box) box.querySelectorAll("audio").forEach(a => { a.muted = false; a.play().catch(() => {}); });
+          } catch (_) {}
+          _p2pSyncModeBtns("speaker");
+          _p2pSetHint("📢 Speaker mode", "#7dd3fc");
+          updateBtnUI();
+          writePresence().catch(() => {});
+          notify("Speaker mode ON (mic released)");
+        } else {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            notify("Microphone unavailable");
+            return;
+          }
+          try {
+            const newStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+              video: false
+            });
+            if (p2pLocalStream) {
+              try { p2pLocalStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            }
+            p2pLocalStream = newStream;
+            const newTrack = newStream.getAudioTracks()[0];
+            if (newTrack) {
+              Object.keys(p2pPeers).forEach(pid => {
+                const pc = p2pPeers[pid];
+                if (!pc) return;
+                const audioSender = (pc.getSenders ? pc.getSenders() : []).find(sd => !sd.track || sd.track.kind === "audio");
+                if (audioSender && typeof audioSender.replaceTrack === "function") {
+                  try { audioSender.replaceTrack(newTrack).catch(() => {}); } catch (_) {}
+                } else {
+                  try { pc.addTrack(newTrack, newStream); } catch (_) {}
+                }
+              });
+            }
+            p2pMicOn = true;
+            _p2pStartMeter(newStream);
+            _p2pSyncModeBtns("speak");
+            _p2pSetHint("Mic ready", "#6ee7b7");
+            updateBtnUI();
+            writePresence().catch(() => {});
+            notify("Speak mode ON (Mic active)");
+          } catch (_) {
+            p2pMicOn = false;
+            _p2pSyncModeBtns("speaker");
+            notify("Mic blocked — staying in Speaker mode");
+          }
+        }
+      };
       window.unlockP2PAudio = function () {
         const box = document.getElementById("p2pRemoteAudios");
         if (box) box.querySelectorAll("audio").forEach(a => { a.muted = false; a.play().catch(() => {}); });
@@ -13234,6 +13446,8 @@ function toggleDrawer(show) {
         _p2pStopMeter();
         const _pvm = document.getElementById("p2pVoiceMeta");
         if (_pvm) _pvm.classList.add("hidden");
+        const _psmr = document.getElementById("p2pSpeakerModeRow");
+        if (_psmr) _psmr.classList.add("hidden");
         const _pub = document.getElementById("p2pUnlockAudioBtn");
         if (_pub) _pub.classList.add("hidden");
         if (p2pLocalStream) { try { p2pLocalStream.getTracks().forEach(t => t.stop()); } catch (_) {} p2pLocalStream = null; }
@@ -13298,6 +13512,9 @@ function toggleDrawer(show) {
           if (brBtn) brBtn.classList.toggle("hidden", micOk);
           const _pvm2 = document.getElementById("p2pVoiceMeta");
           if (_pvm2) _pvm2.classList.remove("hidden");
+          const _psmr2 = document.getElementById("p2pSpeakerModeRow");
+          if (_psmr2) _psmr2.classList.remove("hidden");
+          _p2pSyncModeBtns(micOk ? "speak" : "speaker");
           if (micOk && p2pLocalStream) _p2pStartMeter(p2pLocalStream);
           _p2pSetHint(micOk ? "Mic ready" : "Listen-only", micOk ? "#6ee7b7" : "#fde68a");
           setStatus(micOk ? "Waiting peer..." : "Listen-only (WebView mic)", micOk ? "#fed7aa" : "#fde68a");
@@ -15493,10 +15710,22 @@ function toggleDrawer(show) {
       let _ytLoading = false;
       let _localMuted = false;
       let _localVol = 45;
+      let _duckEnabled = true;
+      let _duckActive = false;
+      let _duckTimer = 0;
       let _lastVid = "";
+      let _seekDragging = false;
+      let _lastSeenMuteTs = 0;
+      let _progressTimer = 0;
 
       function _esc(s) {
         return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+      function _fmtTime(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + ":" + (r < 10 ? "0" + r : r);
       }
       function _notify(m) { if (typeof showToast === "function") showToast(m); }
       function _myUid() {
@@ -15507,17 +15736,49 @@ function toggleDrawer(show) {
         } catch (_) {}
         return "";
       }
+      function _myName() {
+        try {
+          const u = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+          if (u && (u.first_name || u.username)) return String(u.first_name || u.username).slice(0, 18);
+        } catch (_) {}
+        if (typeof currentUserData !== "undefined" && currentUserData && currentUserData.name) return String(currentUserData.name).slice(0, 18);
+        return "Member";
+      }
       function _isAdmin() {
         try { return (typeof isAdminUser === "function") && !!isAdminUser(); } catch (_) { return false; }
       }
       function _djIds() {
         return Array.isArray(_musicState && _musicState.dj_ids) ? _musicState.dj_ids.map(String) : [];
       }
+      function _queueArr() {
+        return Array.isArray(_musicState && _musicState.queue) ? _musicState.queue : [];
+      }
+      function _handsMap() {
+        const h = _musicState && _musicState.hands;
+        return (h && typeof h === "object") ? h : {};
+      }
       function _canDj() {
         if (_isAdmin()) return true;
         const u = _myUid();
         return !!(u && _djIds().includes(u));
       }
+      function _effectiveVol() {
+        if (_localMuted) return 0;
+        return (_duckEnabled && _duckActive) ? Math.max(5, Math.round(_localVol * 0.25)) : _localVol;
+      }
+      function _applyVolumeNow() {
+        try { if (_ytReady && _ytPlayer && typeof _ytPlayer.setVolume === "function") _ytPlayer.setVolume(_effectiveVol()); } catch (_) {}
+      }
+      // Public hook called by voice rooms when someone starts speaking
+      window.mrNotifyVoiceActivity = function (speaking) {
+        if (!_duckEnabled) return;
+        if (speaking) {
+          _duckActive = true;
+          clearTimeout(_duckTimer);
+          _applyVolumeNow();
+          _duckTimer = setTimeout(() => { _duckActive = false; _applyVolumeNow(); }, 1300);
+        }
+      };
       function _extractYtId(raw) {
         const s = String(raw || "").trim();
         if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
@@ -15550,19 +15811,47 @@ function toggleDrawer(show) {
             events: {
               onReady: function () {
                 _ytReady = true;
-                try { _ytPlayer.setVolume(_localMuted ? 0 : _localVol); } catch (_) {}
+                _applyVolumeNow();
                 _applyMusicToPlayer();
+                _startProgressLoop();
+              },
+              onStateChange: function (ev) {
+                // Auto-next when current track finishes (only 1 DJ/Admin triggers write to avoid race)
+                if (ev && window.YT && ev.data === window.YT.PlayerState.ENDED && _canDj()) {
+                  if (_queueArr().length > 0) window.mrDjNextTrack();
+                }
               }
             }
           });
         } catch (_) {}
+      }
+      function _startProgressLoop() {
+        if (_progressTimer) return;
+        _progressTimer = setInterval(() => {
+          if (!_ytReady || !_ytPlayer || _seekDragging || document.hidden) return;
+          const st = _musicState || {};
+          if (!st.video_id) return;
+          try {
+            const cur = Number(_ytPlayer.getCurrentTime() || 0);
+            const dur = Number(_ytPlayer.getDuration() || 0);
+            const cEl = document.getElementById("mrMusicCurTime");
+            const dEl = document.getElementById("mrMusicDurTime");
+            const sEl = document.getElementById("mrMusicSeek");
+            if (cEl) cEl.textContent = _fmtTime(cur);
+            if (dEl) dEl.textContent = _fmtTime(dur);
+            if (sEl && dur > 0) {
+              sEl.max = Math.floor(dur);
+              sEl.value = Math.min(Math.floor(dur), Math.floor(cur));
+            }
+          } catch (_) {}
+        }, 1000);
       }
       function _applyMusicToPlayer() {
         const st = _musicState || {};
         const vid = String(st.video_id || "").trim();
         if (!_ytReady || !_ytPlayer) { if (vid) _loadYtApi(); return; }
         try {
-          _ytPlayer.setVolume(_localMuted ? 0 : _localVol);
+          _applyVolumeNow();
           if (!vid) {
             _lastVid = "";
             if (typeof _ytPlayer.stopVideo === "function") _ytPlayer.stopVideo();
@@ -15589,6 +15878,19 @@ function toggleDrawer(show) {
           }
         } catch (_) {}
       }
+      function _checkAdminMuteAll(st) {
+        const mts = Number((st && st.mute_all_ts) || 0);
+        if (!mts) return;
+        if (!_lastSeenMuteTs) { _lastSeenMuteTs = mts; return; }
+        if (mts > _lastSeenMuteTs) {
+          _lastSeenMuteTs = mts;
+          if (!_isAdmin()) {
+            try { if (typeof window.setStageAudioMode === "function") window.setStageAudioMode("speaker"); } catch (_) {}
+            try { if (typeof window.setP2PAudioMode === "function") window.setP2PAudioMode("speaker"); } catch (_) {}
+            _notify("Admin muted all mics (Speaker mode)");
+          }
+        }
+      }
       function _renderMusicUI() {
         const st = _musicState || {};
         const vid = String(st.video_id || "").trim();
@@ -15600,7 +15902,12 @@ function toggleDrawer(show) {
         const badge = document.getElementById("mrMusicPermBadge");
         const djPanel = document.getElementById("mrMusicDjPanel");
         const adminBox = document.getElementById("mrMusicAdminDjBox");
+        const muteAllBtn = document.getElementById("mrAdminMuteAllBtn");
         const djList = document.getElementById("mrDjList");
+        const qBox = document.getElementById("mrMusicQueueBox");
+        const seekEl = document.getElementById("mrMusicSeek");
+        const handBtn = document.getElementById("mrRaiseHandBtn");
+        const handsBox = document.getElementById("mrHandsList");
 
         if (titleEl) titleEl.textContent = vid ? String(st.title || "Playing track") : "No song playing";
         if (subEl) subEl.textContent = vid ? (String(st.channel || "YouTube Audio") + (st.updated_by ? " · by " + st.updated_by : "")) : "Admin / DJ can search Bangla, English, Hindi";
@@ -15620,8 +15927,44 @@ function toggleDrawer(show) {
           badge.style.background = can ? "rgba(16,185,129,0.25)" : "rgba(56,189,248,0.18)";
           badge.style.color = can ? "#6ee7b7" : "#7dd3fc";
         }
+        if (seekEl) seekEl.disabled = !can;
         if (djPanel) djPanel.classList.toggle("hidden", !can);
         if (adminBox) adminBox.classList.toggle("hidden", !adm);
+        if (muteAllBtn) muteAllBtn.classList.toggle("hidden", !adm);
+
+        // Render Queue
+        if (qBox) {
+          const q = _queueArr();
+          qBox.innerHTML = q.length
+            ? ('<div style="font-size:9px; font-weight:800; color:#7dd3fc; margin-bottom:2px;">UP NEXT (' + q.length + ')</div>' +
+               q.map((it, idx) =>
+                 '<div style="display:flex; align-items:center; justify-content:space-between; gap:5px; padding:3px 6px; border-radius:6px; background:rgba(2,6,23,0.72); border:1px solid rgba(56,189,248,0.18);">'
+                 + '<span style="font-size:9.3px; color:#e2e8f0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + (idx + 1) + '. ' + _esc(it.title) + '</span>'
+                 + '<button type="button" onclick="mrDjRemoveQueue(' + idx + ')" style="background:none; border:none; color:#fca5a5; font-weight:900; cursor:pointer; padding:0 3px;">×</button>'
+                 + '</div>'
+               ).join(""))
+            : "";
+        }
+
+        // Render Raised Hands
+        const hands = _handsMap();
+        const myUid = _myUid();
+        const myHandUp = !!(myUid && hands[myUid]);
+        if (handBtn) {
+          handBtn.textContent = myHandUp ? "✋ Lower Hand" : "✋ Raise Hand";
+          handBtn.style.background = myHandUp ? "rgba(217,119,6,0.45)" : "rgba(15,23,42,0.85)";
+        }
+        if (handsBox) {
+          const now = Date.now();
+          const entries = Object.entries(hands).filter(([, v]) => v && (now - Number(v.at || 0)) < 180000);
+          handsBox.innerHTML = entries.map(([uid, v]) =>
+            '<span style="display:inline-flex; align-items:center; gap:3px; font-size:9px; font-weight:800; color:#fef3c7; background:rgba(217,119,6,0.28); border:1px solid rgba(251,191,36,0.45); border-radius:99px; padding:2px 7px;">✋ ' + _esc(v.name || uid) +
+            (adm ? ' <button type="button" data-huid="' + _esc(uid) + '" onclick="mrAdminClearHand(this.dataset.huid)" style="background:none; border:none; color:#fca5a5; cursor:pointer; font-weight:900; padding:0;">×</button>' : '') +
+            '</span>'
+          ).join("");
+        }
+
+        // Render DJ list (Admin only)
         if (djList && adm) {
           const ids = _djIds();
           djList.innerHTML = ids.length
@@ -15634,16 +15977,48 @@ function toggleDrawer(show) {
         if (!ref || _musicUnsub) return;
         _musicUnsub = ref.onSnapshot(snap => {
           _musicState = (snap && snap.exists) ? (snap.data() || {}) : {};
+          _checkAdminMuteAll(_musicState);
           _renderMusicUI();
           _applyMusicToPlayer();
         }, () => {});
       }
 
+      window.mrToggleDucking = function () {
+        _duckEnabled = !_duckEnabled;
+        if (!_duckEnabled) _duckActive = false;
+        const b = document.getElementById("mrDuckBtn");
+        if (b) {
+          b.textContent = _duckEnabled ? "Duck ON" : "Duck OFF";
+          b.style.background = _duckEnabled ? "rgba(16,185,129,0.22)" : "rgba(30,41,59,0.85)";
+          b.style.color = _duckEnabled ? "#6ee7b7" : "#94a3b8";
+          b.style.borderColor = _duckEnabled ? "rgba(52,211,153,0.55)" : "rgba(148,163,184,0.3)";
+        }
+        _applyVolumeNow();
+      };
+      window.mrPreviewSeek = function (val) {
+        if (!_canDj()) return;
+        _seekDragging = true;
+        const cEl = document.getElementById("mrMusicCurTime");
+        if (cEl) cEl.textContent = _fmtTime(val);
+      };
+      window.mrDjSeekMusic = async function (val) {
+        _seekDragging = false;
+        if (!_canDj()) return;
+        const ref = MUSIC_DOC();
+        const st = _musicState || {};
+        if (!ref || !st.video_id) return;
+        const sec = Math.max(0, Number(val) || 0);
+        try { if (_ytReady && _ytPlayer) _ytPlayer.seekTo(sec, true); } catch (_) {}
+        const patch = st.is_playing
+          ? { started_at: Date.now() - sec * 1000, paused_at: 0, updated_at: Date.now() }
+          : { paused_at: sec, updated_at: Date.now() };
+        await ref.set(patch, { merge: true }).catch(() => {});
+      };
       window.mrToggleLocalMusicMute = function () {
         _localMuted = !_localMuted;
         const btn = document.getElementById("mrMusicLocalMuteBtn");
         if (btn) btn.textContent = _localMuted ? "🔇" : "🔊";
-        try { if (_ytReady && _ytPlayer) _ytPlayer.setVolume(_localMuted ? 0 : _localVol); } catch (_) {}
+        _applyVolumeNow();
       };
       window.mrSetLocalMusicVol = function (v) {
         _localVol = Math.max(0, Math.min(100, Number(v) || 0));
@@ -15652,13 +16027,12 @@ function toggleDrawer(show) {
         if (t) t.textContent = _localVol + "%";
         const btn = document.getElementById("mrMusicLocalMuteBtn");
         if (btn) btn.textContent = _localMuted ? "🔇" : "🔊";
-        try { if (_ytReady && _ytPlayer) _ytPlayer.setVolume(_localVol); } catch (_) {}
+        _applyVolumeNow();
       };
       window.mrDjPlayTrack = async function (vid, title, channel, thumb) {
         if (!_canDj()) { _notify("Only Admin or permitted DJ can play songs"); return; }
         const ref = MUSIC_DOC();
         if (!ref) return;
-        const uName = (typeof currentUserData !== "undefined" && currentUserData && currentUserData.name) ? String(currentUserData.name).slice(0, 18) : "DJ";
         try {
           await ref.set({
             video_id: String(vid || ""),
@@ -15668,13 +16042,56 @@ function toggleDrawer(show) {
             is_playing: true,
             started_at: Date.now(),
             paused_at: 0,
-            updated_by: uName,
+            updated_by: _myName(),
             updated_at: Date.now()
           }, { merge: true });
           _notify("Playing: " + String(title || "track").slice(0, 32));
         } catch (_) {
           _notify("Failed to update music (check Firestore rules)");
         }
+      };
+      window.mrDjAddQueue = async function (vid, title, channel, thumb) {
+        if (!_canDj()) return;
+        const ref = MUSIC_DOC();
+        if (!ref) return;
+        const q = _queueArr().slice(0, 11);
+        q.push({
+          video_id: String(vid || ""),
+          title: String(title || "Track").slice(0, 80),
+          channel: String(channel || "YouTube").slice(0, 40),
+          thumb: String(thumb || ("https://i.ytimg.com/vi/" + vid + "/mqdefault.jpg"))
+        });
+        await ref.set({ queue: q, updated_at: Date.now() }, { merge: true }).catch(() => {});
+        _notify("Added to queue (" + q.length + ")");
+      };
+      window.mrDjRemoveQueue = async function (idx) {
+        if (!_canDj()) return;
+        const ref = MUSIC_DOC();
+        if (!ref) return;
+        const q = _queueArr().slice();
+        q.splice(Number(idx), 1);
+        await ref.set({ queue: q, updated_at: Date.now() }, { merge: true }).catch(() => {});
+      };
+      window.mrDjNextTrack = async function () {
+        if (!_canDj()) return;
+        const ref = MUSIC_DOC();
+        if (!ref) return;
+        const q = _queueArr().slice();
+        if (!q.length) { _notify("Queue is empty"); return; }
+        const nxt = q.shift();
+        await ref.set({
+          video_id: nxt.video_id,
+          title: nxt.title,
+          channel: nxt.channel,
+          thumb: nxt.thumb,
+          queue: q,
+          is_playing: true,
+          started_at: Date.now(),
+          paused_at: 0,
+          updated_by: _myName(),
+          updated_at: Date.now()
+        }, { merge: true }).catch(() => {});
+        _notify("Next: " + String(nxt.title || "").slice(0, 28));
       };
       window.mrDjTogglePlay = async function () {
         if (!_canDj()) return;
@@ -15695,6 +16112,32 @@ function toggleDrawer(show) {
         if (!ref) return;
         await ref.set({ video_id: "", title: "", channel: "", thumb: "", is_playing: false, paused_at: 0, updated_at: Date.now() }, { merge: true }).catch(() => {});
       };
+      window.mrToggleRaiseHand = async function () {
+        const ref = MUSIC_DOC();
+        const uid = _myUid();
+        if (!ref || !uid) return;
+        const hands = Object.assign({}, _handsMap());
+        if (hands[uid]) { delete hands[uid]; _notify("Hand lowered"); }
+        else { hands[uid] = { name: _myName(), at: Date.now() }; _notify("✋ Hand raised!"); }
+        await ref.set({ hands: hands, updated_at: Date.now() }, { merge: true }).catch(() => {});
+      };
+      window.mrAdminClearHand = async function (uid) {
+        if (!_isAdmin()) return;
+        const ref = MUSIC_DOC();
+        if (!ref) return;
+        const hands = Object.assign({}, _handsMap());
+        delete hands[String(uid)];
+        await ref.set({ hands: hands, updated_at: Date.now() }, { merge: true }).catch(() => {});
+      };
+      window.mrAdminMuteAll = async function () {
+        if (!_isAdmin()) return;
+        const ref = MUSIC_DOC();
+        if (!ref) return;
+        const ts = Date.now();
+        _lastSeenMuteTs = ts;
+        await ref.set({ mute_all_ts: ts, updated_at: ts }, { merge: true }).catch(() => {});
+        _notify("Sent Mute All to all members");
+      };
       window.mrSearchMusic = async function () {
         if (!_canDj()) { _notify("DJ permission required"); return; }
         const inp = document.getElementById("mrMusicQuery");
@@ -15714,7 +16157,7 @@ function toggleDrawer(show) {
           const d = await r.json();
           if (!d || !d.ok) {
             const msg = (d && d.error === "not_configured")
-              ? "Add YOUTUBE_API_KEY in hosting env to enable search (YouTube link works right now)."
+              ? "Add YOUTUBE_API_KEY in Bot.py line 82 to enable search (YouTube link works right now)."
               : ("Search error: " + _esc((d && d.error) || "unavailable"));
             box.innerHTML = '<div style="font-size:9.8px; color:#fde68a; padding:6px; border-radius:8px; background:rgba(120,53,15,0.28);">' + msg + '</div>';
             return;
@@ -15726,11 +16169,12 @@ function toggleDrawer(show) {
           }
           box.innerHTML = items.map(it => {
             const v = _esc(it.video_id), t = _esc(it.title), c = _esc(it.channel), th = _esc(it.thumb);
-            return '<div style="display:flex; align-items:center; gap:7px; padding:5px; border-radius:8px; background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.2);">'
-              + '<img src="' + th + '" alt="" style="width:44px; height:32px; border-radius:5px; object-fit:cover; flex-shrink:0;">'
-              + '<div style="min-width:0; flex:1;"><div style="font-size:10px; font-weight:800; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + t + '</div>'
-              + '<div style="font-size:8.8px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c + '</div></div>'
-              + '<button type="button" data-vid="' + v + '" data-title="' + t + '" data-ch="' + c + '" data-th="' + th + '" onclick="mrDjPlayTrack(this.dataset.vid,this.dataset.title,this.dataset.ch,this.dataset.th)" style="padding:5px 9px; border-radius:7px; border:none; background:#10b981; color:#052e16; font-size:9.8px; font-weight:900; cursor:pointer;">▶ Play</button>'
+            return '<div style="display:flex; align-items:center; gap:6px; padding:5px; border-radius:8px; background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.2);">'
+              + '<img src="' + th + '" alt="" style="width:42px; height:30px; border-radius:5px; object-fit:cover; flex-shrink:0;">'
+              + '<div style="min-width:0; flex:1;"><div style="font-size:9.8px; font-weight:800; color:#f1f5f9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + t + '</div>'
+              + '<div style="font-size:8.6px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c + '</div></div>'
+              + '<button type="button" data-vid="' + v + '" data-title="' + t + '" data-ch="' + c + '" data-th="' + th + '" onclick="mrDjAddQueue(this.dataset.vid,this.dataset.title,this.dataset.ch,this.dataset.th)" style="padding:5px 7px; border-radius:7px; border:1px solid rgba(56,189,248,0.45); background:rgba(2,132,199,0.25); color:#bae6fd; font-size:9.2px; font-weight:900; cursor:pointer;">+Q</button>'
+              + '<button type="button" data-vid="' + v + '" data-title="' + t + '" data-ch="' + c + '" data-th="' + th + '" onclick="mrDjPlayTrack(this.dataset.vid,this.dataset.title,this.dataset.ch,this.dataset.th)" style="padding:5px 8px; border-radius:7px; border:none; background:#10b981; color:#052e16; font-size:9.4px; font-weight:900; cursor:pointer;">▶</button>'
               + '</div>';
           }).join("");
         } catch (_) {
@@ -15758,7 +16202,6 @@ function toggleDrawer(show) {
         _notify("DJ access removed for " + uid);
       };
 
-      // Attach listener whenever Meeting Room opens or after Firebase init
       const _origOpen = window.openMeetingRoomModal;
       if (typeof _origOpen === "function") {
         window.openMeetingRoomModal = function () {
