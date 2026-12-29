@@ -9586,7 +9586,33 @@ function toggleDrawer(show) {
     }
 
     // ================= ADMIN CONSOLE LOGIC =================
+    const _DIRECT_ADMIN_ACTION_TYPES = new Set([
+      "set_user_balance", "update_balance",
+      "approve_miniapp", "reject_miniapp", "revoke_miniapp",
+      "toggle_ban", "delete_user", "toggle_user_api",
+      "reset_user_range_limit", "reset_user_numbers",
+      "toggle_api_system", "toggle_approval_gate", "set_system_rates",
+      "save_pool_target", "reset_pool_balance", "save_gateway_prices",
+      "save_brand_logo", "save_bot_toggles", "save_bot_rules", "save_bot_links",
+      "add_promo_code", "del_promo_code", "add_bot_admin", "del_bot_admin"
+    ]);
     async function pushAdminAction(payload) {
+      if (!payload) return null;
+      const _ptDirect = String(payload.type || "");
+      if (_DIRECT_ADMIN_ACTION_TYPES.has(_ptDirect) && typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
+        try {
+          const dr = await fetch(`${getDirectApiBaseUrl()}/api/admin_action`, {
+            method: "POST",
+            mode: "cors",
+            headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload)
+          });
+          const dj = await dr.json().catch(() => null);
+          if (dr.ok && dj && dj.ok) {
+            return { direct: true, data: dj };
+          }
+        } catch (_) {}
+      }
       if (!db) return null;
       let _notifSent = false;
       try {
@@ -9886,10 +9912,24 @@ function toggleDrawer(show) {
         return showToast("Enter a valid amount");
       }
       const { newBdt, delta } = calcBalModalTarget();
-      await db.collection("users").doc(String(balModalUid)).set({ balance: newBdt }, { merge: true });
-      await pushAdminAction({ type: "set_user_balance", target_uid: balModalUid, new_balance: newBdt, delta });
+      const _tUid = String(balModalUid);
+      // Optimistic instant UI update before network roundtrip
+      if (Array.isArray(allUsers)) {
+        const _iu = allUsers.findIndex(x => String(x.id) === _tUid);
+        if (_iu >= 0) allUsers[_iu].balance = newBdt;
+      }
+      if (userDoc && String(userDoc.id || UID) === _tUid) {
+        userDoc.balance = newBdt;
+        if (typeof renderTopBalance === "function") renderTopBalance();
+      }
+      if (typeof renderAdminUsers === "function") renderAdminUsers();
+      if (typeof renderAdminDashboard === "function") renderAdminDashboard();
       closeModal("balModal");
       showToast("Balance updated!");
+      const _res = await pushAdminAction({ type: "set_user_balance", target_uid: _tUid, new_balance: newBdt, delta });
+      if ((!_res || !_res.direct) && db) {
+        db.collection("users").doc(_tUid).set({ balance: newBdt }, { merge: true }).catch(() => {});
+      }
     }
 
     function setAdmNumTab(t) {
