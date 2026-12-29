@@ -7070,7 +7070,9 @@
     let db = null;
     let appMode = "user";
     let userDoc = {};
-    let liveDoc = { live_otps: [], cli_ranges: {}, gateway_prices: [], stock_batches: [], admin_ids: ["7343636699"], withdraw_on: true, min_withdraw: 10, usdt_bdt_rate: 125, otp_reward: 0.1, miniapp_approval_required: true, miniapp_notice: "" };
+    let liveDoc = { live_otps: [], cli_ranges: {}, gateway_prices: [], stock_batches: [], admin_ids: ["7343636699"], withdraw_on: true, withdraw_updated_at: 0, min_withdraw: 10, usdt_bdt_rate: 125, otp_reward: 0.1, miniapp_approval_required: true, miniapp_notice: "" };
+    let _localWdLock = null;
+    let _admWdToggleBusy = false;
     let userWithdrawals = [];
     let allUsers = [];
     let allWithdrawals = [];
@@ -7575,6 +7577,15 @@ function toggleDrawer(show) {
             nextLive.miniapp_notice_img = String(_curAnn.img || "");
             nextLive.miniapp_notice_on = _curAnn.on !== false;
           }
+          const _fsWdTs = Number(fsData.withdraw_updated_at || 0);
+          const _curWdTs = Number(liveDoc.withdraw_updated_at || 0);
+          if (_localWdLock && (Date.now() - _localWdLock.ts) < 20000 && _fsWdTs < _localWdLock.ts) {
+            nextLive.withdraw_on = _localWdLock.val;
+            nextLive.withdraw_updated_at = _localWdLock.ts;
+          } else if (_curWdTs > _fsWdTs && typeof liveDoc.withdraw_on === "boolean") {
+            nextLive.withdraw_on = liveDoc.withdraw_on;
+            nextLive.withdraw_updated_at = _curWdTs;
+          }
           if (_apiLiveBatches && (Date.now() - _apiLiveTs) < 35000) {
             nextLive.stock_batches = _apiLiveBatches;
           }
@@ -7634,7 +7645,13 @@ function toggleDrawer(show) {
               _apiLiveTs = Date.now();
               liveDoc.stock_batches = d.stock_batches;
               if (typeof d.numbers_count === "number") liveDoc.numbers_count = d.numbers_count;
-              if (typeof d.withdraw_on === "boolean") liveDoc.withdraw_on = d.withdraw_on;
+              const _apiWdTs = Number(d.withdraw_updated_at || 0);
+              const _curWdTsApi = Number(liveDoc.withdraw_updated_at || 0);
+              const _wdLocked = _localWdLock && (Date.now() - _localWdLock.ts) < 20000 && _apiWdTs < _localWdLock.ts;
+              if (typeof d.withdraw_on === "boolean" && !_wdLocked && _apiWdTs >= _curWdTsApi) {
+                liveDoc.withdraw_on = d.withdraw_on;
+                if (_apiWdTs > 0) liveDoc.withdraw_updated_at = _apiWdTs;
+              }
               if (typeof d.min_withdraw === "number") liveDoc.min_withdraw = d.min_withdraw;
               if (typeof d.otp_reward === "number") liveDoc.otp_reward = d.otp_reward;
               if (typeof d.usdt_bdt_rate === "number") liveDoc.usdt_bdt_rate = d.usdt_bdt_rate;
@@ -10322,19 +10339,107 @@ function toggleDrawer(show) {
     }
 
     async function toggleAdminWithdraw() {
-      const newOn = liveDoc.withdraw_on === false;
-      liveDoc.withdraw_on = newOn;
-      renderAdminAll(); renderWithdrawals();
-      await db.collection("settings").doc("miniapp_live").set({ withdraw_on: newOn }, { merge: true });
-      await pushAdminAction({ type: "save_withdraw_settings", withdraw_on: newOn, min_withdraw: liveDoc.min_withdraw || 10 });
-      showToast(`Withdraw: ${newOn ? 'ON' : 'OFF'}`);
+      if (_admWdToggleBusy) return;
+      _admWdToggleBusy = true;
+      try {
+        const newOn = liveDoc.withdraw_on !== false ? false : true;
+        const _wdTs = Date.now();
+        const curMinW = Number(liveDoc.min_withdraw || 10);
+        liveDoc.withdraw_on = newOn;
+        liveDoc.withdraw_updated_at = _wdTs;
+        _localWdLock = { val: newOn, ts: _wdTs };
+        renderAdminAll(); renderWithdrawals();
+        try {
+          if (typeof window.smsifyAutoNotif === "function") {
+            window.smsifyAutoNotif(
+              newOn ? "withdraw_open" : "withdraw_closed",
+              newOn ? "WITHDRAW OPEN" : "WITHDRAW CLOSED",
+              newOn
+                ? "WITHDRAW OPTION IS NOW OPEN! YOU CAN SUBMIT YOUR WITHDRAW REQUEST NOW."
+                : "WITHDRAW OPTION IS NOW CLOSED! DON'T WORRY, YOU CAN WITHDRAW ON THE NEXT SCHEDULE."
+            );
+          }
+        } catch (_) {}
+        let handledDirect = false;
+        if (typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
+          try {
+            const dr = await fetch(`${getDirectApiBaseUrl()}/api/admin_withdraw_settings`, {
+              method: "POST",
+              mode: "cors",
+              headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ withdraw_on: newOn, min_withdraw: curMinW, updated_at: _wdTs, notif_pushed: true })
+            });
+            const dj = await dr.json().catch(() => null);
+            if (dr.ok && dj && dj.ok) {
+              handledDirect = true;
+              const serverTs = Number(dj.withdraw_updated_at || _wdTs);
+              liveDoc.withdraw_on = Boolean(dj.withdraw_on);
+              liveDoc.withdraw_updated_at = serverTs;
+              _localWdLock = { val: Boolean(dj.withdraw_on), ts: serverTs };
+            }
+          } catch (_) {}
+        }
+        try {
+          await db.collection("settings").doc("miniapp_live").set({ withdraw_on: newOn, withdraw_updated_at: _wdTs }, { merge: true });
+        } catch (_) {}
+        if (!handledDirect) {
+          await db.collection("miniapp_admin_actions").add({
+            processed: false,
+            created_at: _wdTs,
+            updated_at: _wdTs,
+            notif_pushed: true,
+            type: "save_withdraw_settings",
+            withdraw_on: newOn,
+            min_withdraw: curMinW
+          });
+        }
+        renderAdminAll(); renderWithdrawals();
+        showToast(`Withdraw: ${newOn ? 'ON' : 'OFF'}`);
+      } finally {
+        _admWdToggleBusy = false;
+      }
     }
     async function saveAdminWdSettings() {
       const minW = parseFloat(document.getElementById("admMinWdInput").value || "10");
+      const curOn = _localWdLock ? Boolean(_localWdLock.val) : (liveDoc.withdraw_on !== false);
+      const _wdTs = Date.now();
       liveDoc.min_withdraw = minW;
+      liveDoc.withdraw_on = curOn;
+      liveDoc.withdraw_updated_at = _wdTs;
+      _localWdLock = { val: curOn, ts: _wdTs };
       renderAdminWithdraws(); renderWithdrawals();
-      await db.collection("settings").doc("miniapp_live").set({ min_withdraw: minW }, { merge: true });
-      await pushAdminAction({ type: "save_withdraw_settings", withdraw_on: liveDoc.withdraw_on !== false, min_withdraw: minW });
+      let handledDirect = false;
+      if (typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
+        try {
+          const dr = await fetch(`${getDirectApiBaseUrl()}/api/admin_withdraw_settings`, {
+            method: "POST",
+            mode: "cors",
+            headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ withdraw_on: curOn, min_withdraw: minW, updated_at: _wdTs, notif_pushed: true })
+          });
+          const dj = await dr.json().catch(() => null);
+          if (dr.ok && dj && dj.ok) {
+            handledDirect = true;
+            const serverTs = Number(dj.withdraw_updated_at || _wdTs);
+            liveDoc.withdraw_updated_at = serverTs;
+            _localWdLock = { val: Boolean(dj.withdraw_on), ts: serverTs };
+          }
+        } catch (_) {}
+      }
+      try {
+        await db.collection("settings").doc("miniapp_live").set({ min_withdraw: minW, withdraw_on: curOn, withdraw_updated_at: _wdTs }, { merge: true });
+      } catch (_) {}
+      if (!handledDirect) {
+        await db.collection("miniapp_admin_actions").add({
+          processed: false,
+          created_at: _wdTs,
+          updated_at: _wdTs,
+          notif_pushed: true,
+          type: "save_withdraw_settings",
+          withdraw_on: curOn,
+          min_withdraw: minW
+        });
+      }
       showToast("Withdraw settings saved!");
     }
     async function toggleAdminPoolTarget() {
