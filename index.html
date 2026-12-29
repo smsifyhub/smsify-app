@@ -6310,9 +6310,9 @@
             <div style="font-weight:800; font-size:14px;"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#ef4444"/><circle cx="12" cy="12" r="5.8" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#ef4444"/></svg> Global Withdraw Target (Pool)</div>
             <div id="admPoolCurTxt" style="font-size:11px; color:#93c5fd; margin-top:2px;">Current Pool: $0.0000</div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="admPoolStatPill" class="chip ok">ON</span>
-            <button id="admPoolToggleBtn" class="act-btn b" onclick="toggleAdminPoolTarget()">Toggle ON/OFF</button>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span id="admPoolStatPill" class="chip ok" style="white-space:nowrap; flex-shrink:0;">ON</span>
+            <button id="admPoolToggleBtn" class="act-btn b" style="white-space:nowrap; flex-shrink:0;" onclick="toggleAdminPoolTarget()">Toggle ON/OFF</button>
           </div>
         </div>
         <span class="label">TARGET AMOUNT ($ USD)</span>
@@ -9343,10 +9343,39 @@ function toggleDrawer(show) {
       if (amtBdt > Number(userDoc.balance || 0) + 0.01) return showToast("Insufficient balance!");
       _wdSubmitting = true;
       try {
-        await db.collection("miniapp_withdrawals").add({ user_id: UID, full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt, status: "pending_bot", created_at: Date.now() });
-        document.getElementById("wdAccount").value = ""; document.getElementById("wdAmount").value = "";
-        updateWdBdtPreview();
-        showToast("Withdraw request submitted!");
+        let handledDirect = false;
+        if (typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
+          try {
+            const dr = await fetch(`${getDirectApiBaseUrl()}/api/withdraw_submit`, {
+              method: "POST",
+              mode: "cors",
+              headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt })
+            });
+            const dj = await dr.json().catch(() => null);
+            if (dr.ok && dj && dj.ok) {
+              handledDirect = true;
+              if (userDoc && typeof dj.balance === "number") userDoc.balance = dj.balance;
+              if (Array.isArray(allWithdrawals)) {
+                allWithdrawals.unshift({ id: dj.req_id, user_id: String(UID), full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt, status: "pending", created_at: Date.now() });
+                try { renderAdminWithdraws(); } catch (_) {}
+              }
+              try { renderWithdrawals(); renderDashboard(); } catch (_) {}
+              document.getElementById("wdAccount").value = ""; document.getElementById("wdAmount").value = "";
+              updateWdBdtPreview();
+              showToast(`✓ Submitted (${dj.req_id})!`);
+            } else if (dr.status === 400 || dr.status === 403) {
+              showToast(`⚠️ ${(dj && dj.error) || "Withdraw rejected"}`);
+              return;
+            }
+          } catch (_) { handledDirect = false; }
+        }
+        if (!handledDirect) {
+          await db.collection("miniapp_withdrawals").add({ user_id: UID, full_name: FULL_NAME, method: selectedMethod, number: acc, amount: amtBdt, status: "pending_bot", created_at: Date.now() });
+          document.getElementById("wdAccount").value = ""; document.getElementById("wdAmount").value = "";
+          updateWdBdtPreview();
+          showToast("Withdraw request submitted!");
+        }
       } catch (e) {
         showToast("⚠️ Failed to submit withdrawal. Try again.");
       } finally {
@@ -10368,8 +10397,33 @@ function toggleDrawer(show) {
       if (!ok) return;
       _admWdBusy.add(reqId);
       try {
-        await pushAdminAction({ type, req_id: reqId, user_id: uid, amount: amt });
-        showToast(isApp ? "Approval sent to Bot!" : "Rejection & refund sent to Bot!");
+        let handledDirect = false;
+        if (typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
+          try {
+            const dr = await fetch(`${getDirectApiBaseUrl()}/api/admin_withdraw_action`, {
+              method: "POST",
+              mode: "cors",
+              headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ type, req_id: reqId, user_id: uid, amount: amt })
+            });
+            const dj = await dr.json().catch(() => null);
+            if (dr.ok && dj && dj.ok) {
+              handledDirect = true;
+              const newSt = isApp ? "approved" : "rejected";
+              const idx = Array.isArray(allWithdrawals) ? allWithdrawals.findIndex(w => w.id === reqId) : -1;
+              if (idx >= 0) allWithdrawals[idx].status = newSt;
+              try { renderAdminWithdraws(); renderWithdrawals(); } catch (_) {}
+              showToast(isApp ? "✓ Approved & User Notified!" : "✓ Rejected & Refunded!");
+            } else if (dr.status === 409 || dr.status === 400 || dr.status === 403 || dr.status === 404) {
+              showToast(`⚠️ ${(dj && dj.error) || "Action failed"}`);
+              return;
+            }
+          } catch (_) { handledDirect = false; }
+        }
+        if (!handledDirect) {
+          await pushAdminAction({ type, req_id: reqId, user_id: uid, amount: amt });
+          showToast(isApp ? "Approval sent to Bot!" : "Rejection & refund sent to Bot!");
+        }
       } catch (e) {
         showToast("⚠️ Failed to send action. Try again.");
       } finally {
