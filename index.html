@@ -4962,31 +4962,38 @@
     opacity: 1 !important;
     visibility: visible !important;
   }
-  /* Fix LIVE ticker starting completely offscreen (100% -> 15% so text is immediately visible) */
+  /* Buttery-smooth 60/120fps seamless GPU marquee (zero jump, zero re-rasterize) */
   @keyframes annScrollLoop {
     0%   { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-100%, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
   }
   .ann-track {
-    contain: layout paint !important;
-    transform: translateZ(0) !important;
+    contain: layout style paint !important;
     overflow: hidden !important;
+    transform: translateZ(0) !important;
+    white-space: nowrap !important;
   }
   .ann-marquee, [style*="annScrollLoop"] {
-    display: inline-block !important;
-    padding-left: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    width: max-content !important;
+    padding-left: 0 !important;
     white-space: nowrap !important;
     animation-name: annScrollLoop !important;
-    animation-duration: 16s !important;
+    animation-duration: var(--ann-dur, 18s) !important;
     animation-timing-function: linear !important;
     animation-iteration-count: infinite !important;
     animation-fill-mode: none !important;
     will-change: transform !important;
+    transform: translate3d(0, 0, 0);
     text-shadow: none !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
     -webkit-font-smoothing: antialiased !important;
-    perspective: 1000px !important;
+  }
+  .ann-marquee .ann-dup {
+    display: inline-block;
+    padding-right: 52px;
   }
   /* Keep Drawer always above fixed Topbar (200) & BottomNav (120) */
   .drawer-backdrop, #drawerBackdrop {
@@ -5411,7 +5418,8 @@
         <img id="noticeThumb" class="ann-thumb hidden" alt="Announcement" onclick="toggleNoticeImgExpand()" />
         <div class="ann-track">
           <div id="noticeMarquee" class="ann-marquee">
-            <span id="noticeText"></span>
+            <span id="noticeText" class="ann-dup"></span>
+            <span id="noticeTextDup" class="ann-dup" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -7032,7 +7040,24 @@
       ["brandIcon", "drawerBrandIcon", "adminDrawerBrandIcon"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.innerHTML = `<img src="${url.replace(/"/g, '&quot;')}" alt="SMSify Hub" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+        let img = el.querySelector("img");
+        if (img && img.dataset.logoSrc === url) return;
+        if (!img) {
+          el.innerHTML = "";
+          img = document.createElement("img");
+          img.alt = "SMSify Hub";
+          img.decoding = "sync";
+          img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;";
+          img.onerror = function() {
+            if (this.dataset.logoSrc !== DEFAULT_BRAND_LOGO) {
+              this.dataset.logoSrc = DEFAULT_BRAND_LOGO;
+              this.src = DEFAULT_BRAND_LOGO;
+            }
+          };
+          el.appendChild(img);
+        }
+        img.dataset.logoSrc = url;
+        img.src = url;
       });
     }
     function handleBrandLogoUpload(inp) {
@@ -7293,12 +7318,20 @@
       const fi = document.getElementById("noticeFullImg");
       if (fi && fi.src) fi.classList.toggle("hidden");
     }
-    function toggleAdminAnnState() {
-      admAnnOnState = !admAnnOnState;
-      const b = document.getElementById("admAnnToggleBtn");
-      if (b) {
-        b.textContent = admAnnOnState ? "● ON" : "○ OFF";
-        b.className = "chip " + (admAnnOnState ? "ok" : "warn");
+    let _admAnnBusy = false;
+    async function toggleAdminAnnState() {
+      if (_admAnnBusy) return;
+      _admAnnBusy = true;
+      try {
+        admAnnOnState = !admAnnOnState;
+        const b = document.getElementById("admAnnToggleBtn");
+        if (b) {
+          b.textContent = admAnnOnState ? "● ON" : "○ OFF";
+          b.className = "chip " + (admAnnOnState ? "ok" : "warn");
+        }
+        await saveAdminAnnouncement();
+      } finally {
+        _admAnnBusy = false;
       }
     }
     function handleAdmAnnFile(inp) {
@@ -7345,6 +7378,9 @@
       liveDoc.miniapp_notice = payload.miniapp_notice;
       liveDoc.miniapp_notice_img = payload.miniapp_notice_img;
       liveDoc.miniapp_notice_on = payload.miniapp_notice_on;
+      try {
+        if (typeof checkAccessAndRender === "function") checkAccessAndRender();
+      } catch (_) {}
       let savedViaApi = false;
       try {
         const base = (typeof getDirectApiBaseUrl === "function") ? getDirectApiBaseUrl() : "";
@@ -7354,6 +7390,7 @@
           const _initDataStr = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) ? String(Telegram.WebApp.initData) : "";
           const resp = await fetch(base + "/api/admin_set_announcement", {
             method: "POST",
+            mode: "cors",
             headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
             body: JSON.stringify(Object.assign({}, annObj, { user_id: Number(UID), init_data: _initDataStr })),
             signal: ac.signal
@@ -7834,7 +7871,16 @@ function toggleDrawer(show) {
           const th = document.getElementById("noticeThumb");
           const fi = document.getElementById("noticeFullImg");
           const _nextTxt = nText || "📢 New Update from SMSify Hub";
-          if (nt && nt.textContent !== _nextTxt) nt.textContent = _nextTxt;
+          if (nt && nt.textContent !== _nextTxt) {
+            nt.textContent = _nextTxt;
+            const ntd = document.getElementById("noticeTextDup");
+            if (ntd) ntd.textContent = _nextTxt;
+            const nmq = document.getElementById("noticeMarquee");
+            if (nmq) {
+              const _dur = Math.max(14, Math.min(34, Math.round(_nextTxt.length * 0.24)));
+              nmq.style.setProperty("--ann-dur", _dur + "s");
+            }
+          }
           if (th) { if (nImg) { if (th.getAttribute("src") !== nImg) th.src = nImg; th.classList.remove("hidden"); } else th.classList.add("hidden"); }
           if (fi) { if (nImg) { if (fi.getAttribute("src") !== nImg) fi.src = nImg; } else { fi.classList.add("hidden"); } }
           nb.classList.remove("hidden");
@@ -11061,9 +11107,13 @@ function toggleDrawer(show) {
       const bc = Object.assign({}, liveDoc.bot_controls || {});
       const cur = bc[key] !== false;
       bc[key] = !cur;
-      await db.collection("settings").doc("miniapp_live").set({ bot_controls: bc }, { merge: true });
-      await pushAdminAction({ type: "save_bot_toggles", [key]: !cur });
+      liveDoc.bot_controls = bc;
+      if (typeof renderAdminBotControls === "function") renderAdminBotControls();
       showToast(`${key}: ${!cur ? "ON" : "OFF"}`);
+      const _res = await pushAdminAction({ type: "save_bot_toggles", [key]: !cur });
+      if (db && (!_res || !_res.direct)) {
+        db.collection("settings").doc("miniapp_live").set({ bot_controls: bc }, { merge: true }).catch(() => {});
+      }
     }
     async function saveBotCtrlRules() {
       const num_req = parseInt(document.getElementById("bcNumReq").value || "5", 10);
@@ -11127,9 +11177,13 @@ function toggleDrawer(show) {
     }
     async function toggleApprovalGateAdmin() {
       const newEn = liveDoc.miniapp_approval_required === false;
-      await db.collection("settings").doc("miniapp_live").set({ miniapp_approval_required: newEn }, { merge: true });
-      await pushAdminAction({ type: "toggle_approval_gate", enabled: newEn });
+      liveDoc.miniapp_approval_required = newEn;
+      if (typeof renderAdminSystem === "function") renderAdminSystem();
       showToast(`Approval Gate: ${newEn ? 'ON' : 'OFF'}`);
+      const _res = await pushAdminAction({ type: "toggle_approval_gate", enabled: newEn });
+      if (db && (!_res || !_res.direct)) {
+        db.collection("settings").doc("miniapp_live").set({ miniapp_approval_required: newEn }, { merge: true }).catch(() => {});
+      }
     }
     async function saveSystemRatesAdmin() {
       const ur = parseFloat(document.getElementById("admUsdtRateInput").value || "130");
