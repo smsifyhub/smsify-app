@@ -5335,6 +5335,22 @@
     white-space: nowrap;
   }
 
+
+  #adminDrawerMenu .drawer-item.perm-locked {
+    opacity: 0.48;
+    filter: grayscale(0.45);
+  }
+  #adminDrawerMenu .perm-lock-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(239,68,68,0.22);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #fca5a5;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -7645,7 +7661,7 @@ function toggleDrawer(show) {
       document.getElementById("userLivePill").classList.toggle("hidden", isAdm);
       const asp = document.getElementById("adminSyncPill"); if (asp) asp.classList.toggle("hidden", !isAdm);
       applyBrandLogo();
-      if (isAdm) { loadAdminStreams(); switchAdminTab(tab || "dashboard"); }
+      if (isAdm) { loadAdminStreams(); applyAdminPermLocks(); loadMyAdminPerms(); switchAdminTab(tab || "dashboard"); }
       else switchUserTab(tab || "profile");
     }
 
@@ -7675,9 +7691,114 @@ function toggleDrawer(show) {
       }
     }
 
+
+    const _ATAB_PERM_MAP = {
+      upload: "upload_num",
+      withdraw: "withdraw_ctrl",
+      prices: "global_settings",
+      botctrl: "global_settings",
+      system: "global_settings",
+      pending: "global_settings",
+      admteam: "__owner_only__"
+    };
+    const _ATYPE_CLIENT_PERM_MAP = {
+      toggle_ban: "ban_user",
+      delete_user: "delete_user",
+      reset_user_range_limit: "reset_nums",
+      reset_user_numbers: "reset_nums",
+      set_user_balance: "balance_edit",
+      update_balance: "balance_edit",
+      save_withdraw_settings: "withdraw_ctrl",
+      approve_withdraw: "withdraw_ctrl",
+      reject_withdraw: "withdraw_ctrl",
+      add_batch: "upload_num",
+      delete_batch: "upload_num",
+      approve_miniapp: "global_settings",
+      reject_miniapp: "global_settings",
+      revoke_miniapp: "global_settings",
+      toggle_user_api: "global_settings",
+      toggle_api_system: "global_settings",
+      toggle_approval_gate: "global_settings",
+      set_system_rates: "global_settings",
+      save_pool_target: "global_settings",
+      reset_pool_balance: "global_settings",
+      save_gateway_prices: "global_settings",
+      save_brand_logo: "global_settings",
+      save_bot_toggles: "global_settings",
+      save_bot_rules: "global_settings",
+      save_bot_links: "global_settings",
+      add_promo_code: "global_settings",
+      del_promo_code: "global_settings",
+      set_notice: "global_settings",
+      broadcast_all: "global_settings",
+      add_bot_admin: "__owner_only__",
+      del_bot_admin: "__owner_only__"
+    };
+    let _myAdminPerms = null;
+
+    function _effectiveMyPerms() {
+      if (String(UID) === "7343636699") {
+        return { upload_num:true, reset_nums:true, lamix_scan:true, ban_user:true, delete_user:true, balance_edit:true, withdraw_ctrl:true, global_settings:true };
+      }
+      if (_myAdminPerms && typeof _myAdminPerms === "object") return _myAdminPerms;
+      const fromLive = liveDoc && liveDoc.admin_perms && liveDoc.admin_perms[String(UID)];
+      if (fromLive && typeof fromLive === "object") return fromLive;
+      return { upload_num:true, reset_nums:true, lamix_scan:false, ban_user:false, delete_user:false, balance_edit:false, withdraw_ctrl:false, global_settings:false };
+    }
+
+    function hasMyPerm(permKey) {
+      if (!permKey) return true;
+      if (String(UID) === "7343636699") return true;
+      if (permKey === "__owner_only__") return false;
+      const p = _effectiveMyPerms();
+      return Boolean(p && p[permKey] === true);
+    }
+
+    async function loadMyAdminPerms() {
+      if (!isAdminUser()) return;
+      if (String(UID) === "7343636699") { applyAdminPermLocks(); return; }
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/my_admin_perms`, {
+          method: "GET", mode: "cors", cache: "no-store", headers: getTgAuthHeaders()
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok && data.perms) {
+          _myAdminPerms = data.perms;
+          applyAdminPermLocks();
+        }
+      } catch (_) {}
+    }
+
+    function applyAdminPermLocks() {
+      const isOwn = String(UID) === "7343636699";
+      document.querySelectorAll("#adminDrawerMenu [data-atab]").forEach(btn => {
+        const t = btn.getAttribute("data-atab");
+        const req = _ATAB_PERM_MAP[t];
+        const locked = Boolean(req && !isOwn && !hasMyPerm(req));
+        btn.classList.toggle("perm-locked", locked);
+        let badge = btn.querySelector(".perm-lock-badge");
+        if (locked) {
+          if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "perm-lock-badge";
+            badge.textContent = "🔒";
+            btn.appendChild(badge);
+          }
+        } else if (badge) {
+          badge.remove();
+        }
+      });
+    }
+
     function switchAdminTab(tab) {
       if (tab === "admteam" && String(UID) !== "7343636699") {
-        tab = "dashboard";
+        if (typeof showToast === "function") showToast("🔒 Owner Only");
+        return;
+      }
+      const _reqTabPerm = _ATAB_PERM_MAP[tab];
+      if (_reqTabPerm && !hasMyPerm(_reqTabPerm)) {
+        if (typeof showToast === "function") showToast("🔒 Locked by Owner");
+        return;
       }
       ["dashboard", "pending", "users", "search", "upload", "chat", "withdraw", "prices", "botctrl", "system", "admteam"].forEach(t => {
         const el = document.getElementById("atab-" + t);
@@ -9787,6 +9908,11 @@ function toggleDrawer(show) {
     async function pushAdminAction(payload) {
       if (!payload) return null;
       const _ptDirect = String(payload.type || "");
+      const _reqActPerm = _ATYPE_CLIENT_PERM_MAP[_ptDirect];
+      if (_reqActPerm && typeof hasMyPerm === "function" && !hasMyPerm(_reqActPerm)) {
+        if (typeof showToast === "function") showToast("🔒 Locked by Owner");
+        return { blocked: true, error: "locked" };
+      }
       if (_DIRECT_ADMIN_ACTION_TYPES.has(_ptDirect) && typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
         try {
           const dr = await fetch(`${getDirectApiBaseUrl()}/api/admin_action`, {
@@ -9798,6 +9924,10 @@ function toggleDrawer(show) {
           const dj = await dr.json().catch(() => null);
           if (dr.ok && dj && dj.ok) {
             return { direct: true, data: dj };
+          }
+          if (dr.status === 403) {
+            if (typeof showToast === "function") showToast("🔒 " + ((dj && dj.error) || "Locked by Owner"));
+            return { blocked: true, status: 403, error: (dj && dj.error) || "forbidden" };
           }
         } catch (_) {}
       }
@@ -9839,6 +9969,7 @@ function toggleDrawer(show) {
     }
 
     function renderAdminAll() {
+      if (typeof applyAdminPermLocks === "function") applyAdminPermLocks();
       applyBrandLogo();
       renderAdminDashboard(); renderAdminPending(); renderAdminUsers(); renderAdminUpload(); renderAdminPrices(); renderAdminBotControls(); renderAdminSystem(); renderAdminWithdraws();
       document.getElementById("admWdStatTxt").textContent = liveDoc.withdraw_on !== false ? "ON" : "OFF";
@@ -10056,6 +10187,7 @@ function toggleDrawer(show) {
       }
     }
     function openBalModal(uid) {
+      if (typeof hasMyPerm === "function" && !hasMyPerm("balance_edit")) { showToast("🔒 Locked by Owner"); return; }
       const u = allUsers.find(x => String(x.id) === String(uid));
       if (!u) return;
       balModalUid = uid; balModalMode = 1;
@@ -10183,6 +10315,7 @@ function toggleDrawer(show) {
       copyText(list.join("\n"));
     }
     async function resetUserLimitAdmin(uid) {
+      if (typeof hasMyPerm === "function" && !hasMyPerm("reset_nums")) { showToast("🔒 Locked by Owner"); return; }
       if (!uid) return;
       const u = (allUsers || []).find(x => String(x.id) === String(uid));
       if (u) u.self_range_counts = {};
@@ -10234,15 +10367,21 @@ function toggleDrawer(show) {
     }
 
     async function toggleBanAdmin(uid, curBan) {
+      if (typeof hasMyPerm === "function" && !hasMyPerm("ban_user")) { showToast("🔒 Locked by Owner"); return; }
       const nextBan = !Boolean(curBan);
       await db.collection("users").doc(String(uid)).set({ banned: nextBan }, { merge: true });
       await pushAdminAction({ type: "toggle_ban", target_uid: uid, banned: nextBan });
       showToast(nextBan ? "🚫 User Banned" : "✅ User Unbanned");
     }
     async function deleteUserAdmin(uid) {
+      if (typeof hasMyPerm === "function" && !hasMyPerm("delete_user")) {
+        showToast("🔒 Locked by Owner");
+        return;
+      }
       if (!(await tgConfirm("Delete this user?"))) return;
-      await db.collection("users").doc(String(uid)).delete();
-      await pushAdminAction({ type: "delete_user", target_uid: uid });
+      const res = await pushAdminAction({ type: "delete_user", target_uid: uid });
+      if (res && res.blocked) return;
+      try { await db.collection("users").doc(String(uid)).delete(); } catch (_) {}
       showToast("User deleted!");
     }
 
@@ -10567,27 +10706,16 @@ function toggleDrawer(show) {
     }
 
     async function toggleAdminWithdraw() {
+      if (typeof hasMyPerm === "function" && !hasMyPerm("withdraw_ctrl")) {
+        if (typeof showToast === "function") showToast("🔒 Locked by Owner");
+        return;
+      }
       if (_admWdToggleBusy) return;
       _admWdToggleBusy = true;
       try {
         const newOn = liveDoc.withdraw_on !== false ? false : true;
         const _wdTs = Date.now();
         const curMinW = Number(liveDoc.min_withdraw || 10);
-        liveDoc.withdraw_on = newOn;
-        liveDoc.withdraw_updated_at = _wdTs;
-        _localWdLock = { val: newOn, ts: _wdTs };
-        renderAdminAll(); renderWithdrawals();
-        try {
-          if (typeof window.smsifyAutoNotif === "function") {
-            window.smsifyAutoNotif(
-              newOn ? "withdraw_open" : "withdraw_closed",
-              newOn ? "WITHDRAW OPEN" : "WITHDRAW CLOSED",
-              newOn
-                ? "WITHDRAW OPTION IS NOW OPEN! YOU CAN SUBMIT YOUR WITHDRAW REQUEST NOW."
-                : "WITHDRAW OPTION IS NOW CLOSED! DON'T WORRY, YOU CAN WITHDRAW ON THE NEXT SCHEDULE."
-            );
-          }
-        } catch (_) {}
         let handledDirect = false;
         if (typeof getDirectApiBaseUrl === "function" && typeof getTgAuthHeaders === "function") {
           try {
@@ -10595,7 +10723,7 @@ function toggleDrawer(show) {
               method: "POST",
               mode: "cors",
               headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
-              body: JSON.stringify({ withdraw_on: newOn, min_withdraw: curMinW, updated_at: _wdTs, notif_pushed: true })
+              body: JSON.stringify({ withdraw_on: newOn, min_withdraw: curMinW, updated_at: _wdTs, notif_pushed: false })
             });
             const dj = await dr.json().catch(() => null);
             if (dr.ok && dj && dj.ok) {
