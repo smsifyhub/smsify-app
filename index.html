@@ -889,8 +889,19 @@
     .radar-ring {
       position: absolute; top: 50%; left: 50%;
       width: 96px; height: 96px; border-radius: 50%;
-      border: 1.5px solid rgba(56,189,248,0.58);
-      animation: smRadarRing 2.6s ease-out infinite;
+      border: 1.5px solid rgba(56,189,248,0.62);
+      transform: translate(-50%, -50%) scale(0.65);
+      opacity: 0;
+      pointer-events: none;
+      animation: smRadarRing 2.6s ease-out infinite both;
+    }
+    .radar-stage::before {
+      content: "";
+      position: absolute; top: 50%; left: 50%;
+      width: 132px; height: 132px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(56,189,248,0.28);
+      pointer-events: none;
     }
     .radar-ring.r2 { animation-delay: 0.9s; border-color: rgba(52,211,153,0.55); }
     .radar-ring.r3 { animation-delay: 1.8s; border-color: rgba(129,140,248,0.5); }
@@ -13468,7 +13479,7 @@ function toggleDrawer(show) {
       function getName() {
         try {
           const u = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-          if (u && (u.first_name || u.username)) return (u.first_name || u.username).slice(0, 22);
+          if (u && (u.first_name || u.username)) return Array.from(String(u.first_name || u.username)).slice(0, 24).join("");
         } catch (_) {}
         if (typeof currentUserData !== "undefined" && currentUserData && currentUserData.name) return String(currentUserData.name).slice(0, 22);
         return "Admin " + getUid().slice(-4);
@@ -16009,9 +16020,9 @@ function toggleDrawer(show) {
       function _myName() {
         try {
           const u = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-          if (u && (u.first_name || u.username)) return String(u.first_name || u.username).slice(0, 18);
+          if (u && (u.first_name || u.username)) return Array.from(String(u.first_name || u.username)).slice(0, 24).join("");
         } catch (_) {}
-        if (typeof currentUserData !== "undefined" && currentUserData && currentUserData.name) return String(currentUserData.name).slice(0, 18);
+        if (typeof currentUserData !== "undefined" && currentUserData && currentUserData.name) return Array.from(String(currentUserData.name)).slice(0, 24).join("");
         return "Member";
       }
       function _isAdmin() {
