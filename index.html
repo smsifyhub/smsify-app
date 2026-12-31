@@ -5264,6 +5264,77 @@
     .topbar { padding-top: 4px !important; padding-bottom: 4px !important; }
     .dash-hero-card { padding: 10px 14px !important; }
   }
+
+  /* Owner-Only Admin Team & Dynamic Perms */
+  .admt-card {
+    background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(30,41,59,0.78));
+    border: 1px solid rgba(96,165,250,0.22);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .admt-card.owner-card {
+    border-color: rgba(251,191,36,0.42);
+    background: linear-gradient(145deg, rgba(30,27,15,0.9), rgba(15,23,42,0.9));
+  }
+  .admt-perm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .admt-perm-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(148,163,184,0.24);
+    background: rgba(15,23,42,0.72);
+    color: #cbd5e1;
+    font-size: 11.2px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .1s ease, border-color .15s ease, background .15s ease;
+  }
+  .admt-perm-btn:active { transform: scale(0.98); }
+  .admt-perm-btn.on {
+    border-color: rgba(16,185,129,0.65);
+    background: rgba(16,185,129,0.16);
+    color: #a7f3d0;
+  }
+  .admt-perm-btn.locked {
+    opacity: 0.9;
+    cursor: default;
+  }
+  .admt-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+  .admt-perm-btn.on .admt-dot { background: #10b981; }
+  .admt-range-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: rgba(15,23,42,0.65);
+    border: 1px solid rgba(148,163,184,0.14);
+    font-size: 11.5px;
+    margin-top: 5px;
+  }
+  .admt-range-cnt {
+    font-weight: 800;
+    color: #93c5fd;
+    white-space: nowrap;
+  }
+
 </style>
 </head>
 <body>
@@ -5370,6 +5441,7 @@
       <button class="drawer-item" data-atab="withdraw" onclick="switchAdminTab('withdraw')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#22c55e,#15803d); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><span>Withdraw</span></span></button>
       <button class="drawer-item" data-atab="prices" onclick="switchAdminTab('prices')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#b45309); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M14.5 9.5c0-1-1-1.5-2.5-1.5s-2.5.5-2.5 1.5 1 1.5 2.5 2 2.5 1 2.5 2-1 1.5-2.5 1.5-2.5-.5-2.5-1.5"/></svg></span><span>Price Update</span></span></button>
       <button class="drawer-item" data-atab="botctrl" onclick="switchAdminTab('botctrl')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#0ea5e9,#6366f1); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span>Bot Controls</span></span><span class="chip ok" style="padding:1px 7px; font-size:9.5px;">ALL</span></button>
+      <button class="drawer-item hidden" id="admDrawerTeamBtn" data-atab="admteam" onclick="switchAdminTab('admteam')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#ef4444); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin Team</span></span><span class="chip warn" style="padding:1px 7px; font-size:9.5px;">OWNER</span></button>
       <button class="drawer-item" data-atab="system" onclick="switchAdminTab('system')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#64748b,#475569); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>System &amp; Broadcast</span></span></button>
 
       <button class="drawer-item" style="margin-top:14px; background:linear-gradient(135deg,rgba(59,130,246,0.22),rgba(30,58,138,0.15)); border-color:rgba(59,130,246,0.5); color:#93c5fd;" onclick="switchMode('user','profile')"><span class="d-left"><span class="d-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8); border:none; box-shadow:0 3px 10px rgba(0,0,0,0.35);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></span><span>Back to User App</span></span><span>→</span></button>
@@ -5599,6 +5671,17 @@
 
     <!-- USER TAB: GET NUMBER (NUMBER GENERATOR) -->
     <div id="utab-getnum" class="hidden anim-in">
+      <div class="card" style="margin-bottom:10px; border-color:rgba(251,191,36,0.35); background:linear-gradient(145deg,rgba(30,27,15,0.72),rgba(15,23,42,0.88));">
+        <div class="card-header" style="margin-bottom:6px;">
+          <span>⭐ Favorite Range Alerts</span>
+          <span class="chip warn" style="padding:1px 7px; font-size:9.5px;">AUTO DM</span>
+        </div>
+        <div style="display:flex; gap:7px; margin-bottom:7px;">
+          <input id="favRangeInput" type="text" class="search-box" placeholder="e.g. Tanzania, Kenya, Nigeria" style="flex:1; margin-bottom:0; padding:8px 10px; font-size:12px;" />
+          <button type="button" class="copy-btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c); border:none; color:#fff; font-weight:800; padding:0 12px;" onclick="addFavRange()">+ Save</button>
+        </div>
+        <div id="favRangeChips" style="display:flex; flex-wrap:wrap; gap:6px; font-size:11px; color:var(--muted);">Loading...</div>
+      </div>
       <div class="stat-grid-3">
         <div class="stat-box" style="background:linear-gradient(135deg,#1d4ed8,#0284c7); border:1px solid rgba(56,189,248,0.45); box-shadow:0 6px 18px rgba(2,132,199,0.28); text-align:center;">
           <div class="stat-lbl" style="color:#bae6fd; font-weight:800;"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="#0ea5e9"/><rect x="2.5" y="9" width="19" height="3" fill="#0f172a"/><rect x="5.5" y="14" width="5" height="2" rx="0.8" fill="#fde047"/></svg> WALLET</div>
@@ -6517,6 +6600,44 @@
         <div id="bcAdminList"></div>
       </div>
     </div>
+
+    <!-- ADMIN 11: OWNER-ONLY ADMIN TEAM & PERMISSIONS -->
+    <div id="atab-admteam" class="hidden anim-in">
+      <div class="hero-card" style="display:flex; align-items:center; gap:11px; padding:13px 14px; background:linear-gradient(135deg,#f59e0b,#ea580c,#7c2d12); margin-bottom:12px;">
+        <div class="hero-ico" style="flex-shrink:0; margin:0;"><svg class="s3d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#fde047" stroke="#fff" stroke-width="1.2"/><path d="m9 12 2 2 4-4" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:16px; font-weight:900; line-height:1.2;">Admin Team &amp; Permissions</div>
+          <div style="font-size:11px; opacity:0.92; margin-top:2px; line-height:1.3;">Per-admin OTP by range &amp; live permission toggles</div>
+        </div>
+        <button class="copy-btn" style="flex-shrink:0; background:rgba(15,23,42,0.55); border-color:rgba(255,255,255,0.42); color:#fff; font-weight:800; padding:6px 11px; white-space:nowrap;" onclick="loadOwnerAdminTeam(true)">↻ Sync</button>
+      </div>
+
+      <div class="stat-grid-3" style="margin-bottom:12px;">
+        <div class="card" style="padding:10px; text-align:center; margin-bottom:0;">
+          <div style="font-size:10px; color:var(--muted); font-weight:700;">TOTAL ADMINS</div>
+          <div id="admtStatCount" style="font-size:19px; font-weight:900; color:#fde047; margin-top:2px;">—</div>
+        </div>
+        <div class="card" style="padding:10px; text-align:center; margin-bottom:0;">
+          <div style="font-size:10px; color:var(--muted); font-weight:700;">TOTAL OTPs</div>
+          <div id="admtStatOtps" style="font-size:19px; font-weight:900; color:#6ee7b7; margin-top:2px;">—</div>
+        </div>
+        <div class="card" style="padding:10px; text-align:center; margin-bottom:0;">
+          <div style="font-size:10px; color:var(--muted); font-weight:700;">ACTIVE RANGES</div>
+          <div id="admtStatRanges" style="font-size:19px; font-weight:900; color:#93c5fd; margin-top:2px;">—</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-header"><span>➕ Add New Admin (UID)</span><span class="chip ok" style="padding:1px 8px; font-size:9.5px;">LIVE</span></div>
+        <div style="display:flex; gap:8px;">
+          <input id="admtAddUidInput" type="number" class="search-box" placeholder="Enter Telegram User ID (e.g. 123456789)" style="flex:1; margin-bottom:0;" />
+          <button class="copy-btn" style="background:linear-gradient(135deg,#10b981,#059669); border:none; color:#fff; padding:0 15px; font-weight:800;" onclick="ownerTeamAddAdmin()">+ Add</button>
+        </div>
+      </div>
+
+      <div id="admTeamStatus" style="font-size:11.5px; color:var(--muted); margin:0 2px 8px;"></div>
+      <div id="admTeamList"></div>
+    </div>
   </div>
 
   <!-- BOTTOM NAV (USER MODE) -->
@@ -6866,9 +6987,18 @@
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : { id: 7343636699, first_name: "SMSify Owner" };
+    const _HAS_REAL_TG_USER = Boolean(tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id);
+    const tgUser = _HAS_REAL_TG_USER ? tg.initDataUnsafe.user : { id: 0, first_name: "Guest" };
     const UID = String(tgUser.id);
     const FULL_NAME = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "User";
+    if (!_HAS_REAL_TG_USER) {
+      document.addEventListener("DOMContentLoaded", () => {
+        const _blk = document.createElement("div");
+        _blk.style.cssText = "position:fixed;inset:0;z-index:999999;background:#070d1a;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif;";
+        _blk.innerHTML = '<div style="max-width:340px;background:#0f172a;border:1px solid rgba(96,165,250,0.35);border-radius:18px;padding:24px;"><div style="font-size:34px;margin-bottom:10px;">🔒</div><div style="font-size:18px;font-weight:900;margin-bottom:8px;">Open Inside Telegram</div><div style="font-size:13px;color:#94a3b8;line-height:1.5;">For security, SMSify Hub Mini App can only be accessed inside Telegram (@SMSify_Hub_Bot).</div></div>';
+        document.body.appendChild(_blk);
+      });
+    }
 
     // Theme restore
     const savedTheme = localStorage.getItem("smsify_theme") || "";
@@ -7508,6 +7638,8 @@ function toggleDrawer(show) {
       document.getElementById("adminApp").classList.toggle("hidden", !isAdm);
       document.getElementById("userDrawerMenu").classList.toggle("hidden", isAdm);
       document.getElementById("adminDrawerMenu").classList.toggle("hidden", !isAdm);
+      const _teamBtn = document.getElementById("admDrawerTeamBtn");
+      if (_teamBtn) _teamBtn.classList.toggle("hidden", !(isAdm && String(UID) === "7343636699"));
       document.getElementById("adminBadgePill").classList.toggle("hidden", !isAdm);
       const _usp = document.getElementById("userSubPill"); if (_usp) _usp.classList.toggle("hidden", isAdm);
       document.getElementById("userLivePill").classList.toggle("hidden", isAdm);
@@ -7535,17 +7667,27 @@ function toggleDrawer(show) {
       } else {
         stopTestPanelAutoRefresh();
       }
+      if (tab === "getnum" && typeof loadFavRanges === "function") {
+        loadFavRanges();
+      }
       if (tab === "guides" && typeof renderProfileAppGuides === "function") {
         renderProfileAppGuides();
       }
     }
 
     function switchAdminTab(tab) {
-      ["dashboard", "pending", "users", "search", "upload", "chat", "withdraw", "prices", "botctrl", "system"].forEach(t => {
-        document.getElementById("atab-" + t).classList.toggle("hidden", t !== tab);
+      if (tab === "admteam" && String(UID) !== "7343636699") {
+        tab = "dashboard";
+      }
+      ["dashboard", "pending", "users", "search", "upload", "chat", "withdraw", "prices", "botctrl", "system", "admteam"].forEach(t => {
+        const el = document.getElementById("atab-" + t);
+        if (el) el.classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll("[data-atab]").forEach(el => el.classList.toggle("active", el.dataset.atab === tab));
       toggleDrawer(false);
+      if (tab === "admteam" && typeof loadOwnerAdminTeam === "function") {
+        loadOwnerAdminTeam(false);
+      }
     }
 
     function togglePayOverview() {
@@ -16212,6 +16354,260 @@ function toggleDrawer(show) {
       }
       setTimeout(_attachMusicListener, 2200);
     })();
+  
+    // === OWNER-ONLY ADMIN TEAM & DYNAMIC PERMISSIONS ===
+    let _ownerTeamCache = null;
+    let _ownerTeamBusy = false;
+
+    const _FALLBACK_PERM_META = [
+      { key: "upload_num", label: "Upload / Send Numbers", short: "Upload/Send" },
+      { key: "reset_nums", label: "Reset Numbers & Limits", short: "Reset/Stock" },
+      { key: "lamix_scan", label: "LAMIX Scanner & Ranges", short: "LAMIX Scan" },
+      { key: "ban_user", label: "Ban / Unban Users", short: "Ban/Unban" },
+      { key: "delete_user", label: "Delete Users", short: "Delete User" },
+      { key: "balance_edit", label: "Edit User Balance", short: "Balance Edit" },
+      { key: "withdraw_ctrl", label: "Withdrawals & Settings", short: "Withdrawals" },
+      { key: "global_settings", label: "Global Settings & Promos", short: "Global Settings" }
+    ];
+
+    function _escHtmlTeam(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadOwnerAdminTeam(forceToast) {
+      if (String(UID) !== "7343636699") return;
+      const stEl = document.getElementById("admTeamStatus");
+      const listEl = document.getElementById("admTeamList");
+      if (stEl) stEl.textContent = "Loading live admin stats & permissions...";
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/owner_admin_otp_stats`, {
+          method: "GET",
+          mode: "cors",
+          cache: "no-store",
+          headers: getTgAuthHeaders()
+        });
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (_) {
+          throw new Error(res.status === 404
+            ? "New Bot.py route not live yet (upload latest Bot.py & restart server)"
+            : `Server returned HTML/invalid response (HTTP ${res.status})`);
+        }
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || `HTTP ${res.status}`);
+        }
+        _ownerTeamCache = data;
+        renderOwnerAdminTeam(data);
+        if (stEl) stEl.textContent = `Live synced · ${(data.admins || []).length} admin(s) loaded`;
+        if (forceToast && typeof showToast === "function") showToast("Admin Team synced ✅");
+      } catch (err) {
+        if (stEl) stEl.textContent = `Sync error: ${err.message || err}`;
+        if (listEl && !_ownerTeamCache) {
+          listEl.innerHTML = `<div class="card" style="text-align:center;color:#fca5a5;">Could not load live stats. Check bot server connection.</div>`;
+        }
+      }
+    }
+
+    function renderOwnerAdminTeam(data) {
+      const listEl = document.getElementById("admTeamList");
+      if (!listEl) return;
+      const admins = Array.isArray(data && data.admins) ? data.admins : [];
+      const permMeta = Array.isArray(data && data.perm_meta) && data.perm_meta.length ? data.perm_meta : _FALLBACK_PERM_META;
+
+      let totalOtps = 0;
+      const rangeSet = new Set();
+      admins.forEach(a => {
+        totalOtps += Number(a.total_otps || 0);
+        (a.ranges || []).forEach(r => { if (r && r.range) rangeSet.add(r.range); });
+      });
+      const cEl = document.getElementById("admtStatCount");
+      const oEl = document.getElementById("admtStatOtps");
+      const rEl = document.getElementById("admtStatRanges");
+      if (cEl) cEl.textContent = String(admins.length);
+      if (oEl) oEl.textContent = String(totalOtps);
+      if (rEl) rEl.textContent = String(rangeSet.size);
+
+      if (!admins.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No admins added yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = admins.map(a => {
+        const isOwn = !!a.is_owner;
+        const uname = a.username ? `@${_escHtmlTeam(a.username)}` : "No username";
+        const perms = a.perms || {};
+        const ranges = Array.isArray(a.ranges) ? a.ranges : [];
+        const onCount = permMeta.filter(m => isOwn || !!perms[m.key]).length;
+
+        const rangesHtml = ranges.length
+          ? ranges.map(rg => `<div class="admt-range-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_escHtmlTeam(rg.range)}</span><span class="admt-range-cnt">${Number(rg.count || 0)} OTP</span></div>`).join("")
+          : `<div style="font-size:11px;color:var(--muted);padding:6px 2px;">No OTP range history recorded yet.</div>`;
+
+        const permsHtml = permMeta.map(m => {
+          const isOn = isOwn || !!perms[m.key];
+          const clickAttr = isOwn ? "" : `onclick="ownerTeamTogglePerm(${Number(a.uid)}, '${_escHtmlTeam(m.key)}', ${!isOn})"`;
+          return `<button type="button" class="admt-perm-btn ${isOn ? 'on' : ''} ${isOwn ? 'locked' : ''}" ${clickAttr}><span>${_escHtmlTeam(m.short || m.label)}</span><span class="admt-dot"></span></button>`;
+        }).join("");
+
+        const actionBtns = isOwn
+          ? `<span class="chip warn" style="padding:2px 8px;font-size:9.5px;font-weight:900;">OWNER · ALL ON</span>`
+          : `<div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="copy-btn" style="padding:3px 7px;font-size:10px;background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.5);color:#a7f3d0;" onclick="ownerTeamSetAllPerms(${Number(a.uid)}, true)">All ON</button>
+              <button type="button" class="copy-btn" style="padding:3px 7px;font-size:10px;background:rgba(100,116,139,0.2);border-color:rgba(148,163,184,0.35);color:#cbd5e1;" onclick="ownerTeamSetAllPerms(${Number(a.uid)}, false)">All OFF</button>
+              <button type="button" class="copy-btn" style="padding:3px 8px;font-size:10px;background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.5);color:#fca5a5;" onclick="ownerTeamRemoveAdmin(${Number(a.uid)})">Remove</button>
+            </div>`;
+
+        return `
+          <div class="admt-card ${isOwn ? 'owner-card' : ''}">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div style="min-width:0;">
+                <div style="font-size:14.5px;font-weight:900;color:#f8fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_escHtmlTeam(a.name || 'Admin')}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:1px;">${uname} · UID <code>${Number(a.uid)}</code></div>
+              </div>
+              ${actionBtns}
+            </div>
+
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;">
+              <span class="chip ok" style="padding:2px 8px;font-size:10.5px;">Total OTP: <b>${Number(a.total_otps || 0)}</b></span>
+              <span class="chip" style="padding:2px 8px;font-size:10.5px;">Tracked: <b>${Number(a.recorded_otps || 0)}</b></span>
+              <span class="chip" style="padding:2px 8px;font-size:10.5px;">Ranges: <b>${Number(a.all_ranges_count || ranges.length)}</b></span>
+              <span class="chip" style="padding:2px 8px;font-size:10.5px;">Perms: <b>${onCount}/${permMeta.length}</b></span>
+            </div>
+
+            <div style="margin-top:10px;">
+              <div style="font-size:10.5px;font-weight:800;color:#93c5fd;letter-spacing:0.3px;">PERMISSIONS (TAP TO TOGGLE)</div>
+              <div class="admt-perm-grid">${permsHtml}</div>
+            </div>
+
+            <details style="margin-top:10px;" ${ranges.length && ranges.length <= 5 ? 'open' : ''}>
+              <summary style="font-size:11px;font-weight:800;color:#fde047;cursor:pointer;user-select:none;">📊 Range-by-Range OTP Breakdown (${ranges.length})</summary>
+              <div style="margin-top:5px;">${rangesHtml}</div>
+            </details>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function _ownerTeamMutate(payload, okMsg) {
+      if (_ownerTeamBusy || String(UID) !== "7343636699") return;
+      _ownerTeamBusy = true;
+      const stEl = document.getElementById("admTeamStatus");
+      if (stEl) stEl.textContent = "Saving...";
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/owner_admin_perms`, {
+          method: "POST",
+          mode: "cors",
+          headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify(payload)
+        });
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (_) {
+          throw new Error(res.status === 404
+            ? "New Bot.py route not live yet (upload latest Bot.py & restart server)"
+            : `Server returned HTML/invalid response (HTTP ${res.status})`);
+        }
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || `HTTP ${res.status}`);
+        }
+        _ownerTeamCache = data;
+        renderOwnerAdminTeam(data);
+        if (stEl) stEl.textContent = okMsg || "Saved live ✅";
+        if (typeof showToast === "function") showToast(okMsg || "Updated ✅");
+      } catch (err) {
+        if (stEl) stEl.textContent = `Error: ${err.message || err}`;
+        if (typeof showToast === "function") showToast(`Failed: ${err.message || err}`);
+      } finally {
+        _ownerTeamBusy = false;
+      }
+    }
+
+    async function ownerTeamTogglePerm(targetUid, permKey, enabled) {
+      await _ownerTeamMutate(
+        { action: "set_perm", target_uid: String(targetUid), perm: permKey, enabled: !!enabled },
+        `${permKey}: ${enabled ? 'ON ✅' : 'OFF 🔒'}`
+      );
+    }
+
+    async function ownerTeamSetAllPerms(targetUid, enabled) {
+      await _ownerTeamMutate(
+        { action: "set_all_perms", target_uid: String(targetUid), enabled: !!enabled },
+        `All permissions ${enabled ? 'ON ✅' : 'OFF 🔒'}`
+      );
+    }
+
+    async function ownerTeamAddAdmin() {
+      const inp = document.getElementById("admtAddUidInput");
+      const uidVal = String((inp && inp.value) || "").trim();
+      if (!/^\d+$/.test(uidVal)) {
+        if (typeof showToast === "function") showToast("Enter a valid numeric Telegram UID");
+        return;
+      }
+      await _ownerTeamMutate({ action: "add_admin", target_uid: uidVal }, `Admin ${uidVal} added ✅`);
+      if (inp) inp.value = "";
+    }
+
+    async function ownerTeamRemoveAdmin(targetUid) {
+      if (!confirm(`Remove Admin UID ${targetUid}?`)) return;
+      await _ownerTeamMutate({ action: "remove_admin", target_uid: String(targetUid) }, `Admin ${targetUid} removed`);
+    }
+
+  
+    // === USER FAVORITE RANGE ALERTS ===
+    async function loadFavRanges() {
+      const el = document.getElementById("favRangeChips");
+      if (!el || !_HAS_REAL_TG_USER) return;
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/fav_ranges`, { method: "GET", mode: "cors", cache: "no-store", headers: getTgAuthHeaders() });
+        const raw = await res.text();
+        let data = null; try { data = JSON.parse(raw); } catch (_) { return; }
+        if (data && data.ok) renderFavRanges(data.fav_ranges || []);
+      } catch (_) {}
+    }
+    function renderFavRanges(list) {
+      const el = document.getElementById("favRangeChips");
+      if (!el) return;
+      if (!list.length) { el.innerHTML = '<span style="opacity:0.75;">No favorite ranges saved yet.</span>'; return; }
+      el.innerHTML = list.map(r => {
+        const safe = String(r).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        const jsArg = String(r).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+        return `<span class="chip warn" style="padding:3px 8px;font-size:10.5px;display:inline-flex;align-items:center;gap:5px;">⭐ ${safe} <button type="button" style="background:none;border:none;color:#fca5a5;font-weight:900;cursor:pointer;padding:0;font-size:12px;line-height:1;" onclick="removeFavRange('${jsArg}')">×</button></span>`;
+      }).join("");
+    }
+    async function addFavRange() {
+      const inp = document.getElementById("favRangeInput");
+      const val = String((inp && inp.value) || "").trim();
+      if (val.length < 2) { if (typeof showToast === "function") showToast("Enter a range name (2+ chars)"); return; }
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/fav_ranges`, {
+          method: "POST", mode: "cors", headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ action: "add", range: val })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { if (typeof showToast === "function") showToast((data && data.error) || "Failed"); return; }
+        renderFavRanges(data.fav_ranges || []);
+        if (inp) inp.value = "";
+        if (typeof showToast === "function") showToast(`Saved: ${val} ⭐`);
+      } catch (e) { if (typeof showToast === "function") showToast("Connection error"); }
+    }
+    async function removeFavRange(val) {
+      try {
+        const res = await fetch(`${getDirectApiBaseUrl()}/api/fav_ranges`, {
+          method: "POST", mode: "cors", headers: getTgAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ action: "remove", range: val })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          renderFavRanges(data.fav_ranges || []);
+          if (typeof showToast === "function") showToast(`Removed: ${val}`);
+        }
+      } catch (_) {}
+    }
+
   </script>
   <!-- === /smsify-synced-yt-music-v1 === -->
 
