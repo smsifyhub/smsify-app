@@ -8367,8 +8367,9 @@ function toggleDrawer(show) {
       const list = getMiniAppBatches().filter(b => !q || (b.country||"").toLowerCase().includes(q) || (b.service||"").toLowerCase().includes(q) || (b.filename||"").toLowerCase().includes(q));
       document.getElementById("rangePickerList").innerHTML = list.length ? list.map(b => {
         const title = b.country || b.filename || b.name;
+        const _fl = _flagEmojiForRange(title, b.sample_num ? [b.sample_num] : []);
         const usd = (Number(b.rate || 0) / rate).toFixed(4);
-        return `<div class="meta-row" style="margin-bottom:8px; ${selectedBatchId===b.name?'border-color:var(--accent1);':''}"><div><div style="font-weight:800; font-size:14px;">${title}</div><div style="font-size:11px; color:var(--muted);">Stock: ${b.count} • Rate: $${usd}</div></div><button class="act-btn b" style="padding:7px 14px;" onclick="selectRangeBatch('${b.name.replace(/'/g,"\\'")}')">Select</button></div>`;
+        return `<div class="meta-row" style="margin-bottom:8px; ${selectedBatchId===b.name?'border-color:var(--accent1);':''}"><div><div style="font-weight:800; font-size:14px;">${_fl} ${title}</div><div style="font-size:11px; color:var(--muted);">Stock: ${b.count} • Rate: $${usd}</div></div><button class="act-btn b" style="padding:7px 14px;" onclick="selectRangeBatch('${b.name.replace(/'/g,"\\'")}')">Select</button></div>`;
       }).join("") : `<div style="text-align:center; color:var(--muted); padding:20px;">No Mini App stock ranges available.</div>`;
     }
     function selectRangeBatch(bid) {
@@ -8391,7 +8392,8 @@ function toggleDrawer(show) {
         selectedBatchId = sel.name;
         const usedSelf = Number(((userDoc.self_range_counts || {})[sel.name]) || 0);
         const remSelf = Math.max(0, 50 - usedSelf);
-        document.getElementById("gnSelTitle").textContent = sel.country || sel.filename || sel.name;
+        const _selTitle = sel.country || sel.filename || sel.name;
+        document.getElementById("gnSelTitle").textContent = `${_flagEmojiForRange(_selTitle, sel.sample_num ? [sel.sample_num] : [])} ${_selTitle}`;
         document.getElementById("gnSelRate").textContent = `Rate per OTP: $${(Number(sel.rate||0)/rate).toFixed(4)} · Left: ${remSelf}/50`;
         document.getElementById("gnSelStock").textContent = `Stock: ${sel.count}`;
       } else {
@@ -10489,10 +10491,11 @@ function toggleDrawer(show) {
       document.getElementById("admBatchNums").textContent = batches.reduce((a, b) => a + Number(b.count || 0), 0).toLocaleString();
       document.getElementById("admBatchList").innerHTML = batches.length ? batches.map((b, i) => {
         const titleTxt = b.country || b.filename || b.name;
+        const _bFlag = _flagEmojiForRange(titleTxt, b.sample_num ? [b.sample_num] : []);
         const svcTxt = b.service || "SMS";
         const tgtLbl = b.target === "bot" ? "🤖 Bot" : (b.target === "miniapp" ? "📱 Mini App" : "🌐 Both");
         const fnameTxt = b.filename ? ` · 📄 ${b.filename}` : "";
-        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div><span class="panel-tag">#${i+1}</span> <span class="panel-tag">${svcTxt}</span> <span class="panel-tag">${tgtLbl}</span><span style="font-size:11px; color:var(--muted);">${fnameTxt}</span><div style="font-weight:800; font-size:15px; margin-top:6px;">${titleTxt}</div><div style="display:flex; gap:6px; margin-top:6px;"><span class="chip ok" style="padding:2px 8px; font-size:11px;">📱 ${b.count}</span><span class="chip warn" style="padding:2px 8px; font-size:11px;">🏷️ ৳${b.rate}</span></div></div><button class="act-btn r" onclick="deleteBatchAdmin('${b.name.replace(/'/g,"\\'")}')">🗑 Delete</button></div></div>`;
+        return `<div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div><span class="panel-tag">#${i+1}</span> <span class="panel-tag">${svcTxt}</span> <span class="panel-tag">${tgtLbl}</span><span style="font-size:11px; color:var(--muted);">${fnameTxt}</span><div style="font-weight:800; font-size:15px; margin-top:6px;">${_bFlag} ${titleTxt}</div><div style="display:flex; gap:6px; margin-top:6px;"><span class="chip ok" style="padding:2px 8px; font-size:11px;">📱 ${b.count}</span><span class="chip warn" style="padding:2px 8px; font-size:11px;">🏷️ ৳${b.rate}</span></div></div><button class="act-btn r" onclick="deleteBatchAdmin('${b.name.replace(/'/g,"\\'")}')">🗑 Delete</button></div></div>`;
       }).join("") : `<div class="card" style="text-align:center; color:var(--muted);">No uploaded batches.</div>`;
     }
     function _detectCountryForBatch(rangeName, sampleNums) {
@@ -10517,6 +10520,18 @@ function toggleDrawer(show) {
       }
       const fallbackCountry = String(rangeName || "").trim().split(/\s+/)[0] || "Other";
       return { country: fallbackCountry, iso: "", code: "" };
+    }
+    function _flagEmojiForRange(rangeName, sampleNums) {
+      try {
+        const rLow = String(rangeName || "").toLowerCase();
+        if (/\bghana\s*bissau\b|\bguinea\s*bissau\b/.test(rLow)) return "🇬🇼";
+        const det = _detectCountryForBatch(rangeName, sampleNums);
+        const iso = String((det && det.iso) || "").trim().toUpperCase();
+        if (/^[A-Z]{2}$/.test(iso)) {
+          return String.fromCodePoint(127397 + iso.charCodeAt(0), 127397 + iso.charCodeAt(1));
+        }
+      } catch (_) {}
+      return "🌍";
     }
     async function _autoSaveBatchToPriceList(rName, rateUsd, nums) {
       const cleanRange = String(rName || "").trim();
