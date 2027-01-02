@@ -7848,7 +7848,7 @@ function toggleDrawer(show) {
     function loadAdminStreams() {
       if (adminStreamsLoaded || !db || !isAdminUser()) return;
       adminStreamsLoaded = true;
-      db.collection("users").onSnapshot(snap => {
+      db.collection("users").limit(300).onSnapshot(snap => {
         allUsers = [];
         snap.forEach(d => allUsers.push(Object.assign({ id: d.id }, d.data())));
         renderAdminAll();
@@ -7859,7 +7859,7 @@ function toggleDrawer(show) {
         renderAdminWithdraws();
         renderAdminDashboard();
       });
-      db.collection("support_chats").onSnapshot(snap => {
+      db.collection("support_chats").limit(100).onSnapshot(snap => {
         supportChats = [];
         snap.forEach(d => supportChats.push(Object.assign({ id: d.id }, d.data())));
         renderAdminChats();
